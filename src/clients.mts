@@ -354,8 +354,8 @@ export class Bot {
             }
         return handleError(response);
     }
-    async updateMyApplication(body: Types.ApplicationFormPartial) {
-        const response = await request("update_application", null, "PATCH", "/applications/@me", this.#authorization, Types.toRawApplicationFormPartial(body), undefined);
+    async updateMyApplication(body: Types.ApplicationUpdateFormPartial) {
+        const response = await request("update_application", null, "PATCH", "/applications/@me", this.#authorization, Types.toRawApplicationUpdateFormPartial(body), undefined);
         if (response.status === 200)
             switch (response.headers.get("Content-Type")) {
                 case "application/json":
@@ -376,8 +376,8 @@ export class Bot {
             }
         return handleError(response);
     }
-    async updateApplication(applicationId: RawTypes.SnowflakeType, body: Types.ApplicationFormPartial) {
-        const response = await request("update_application", null, "PATCH", `/applications/${applicationId}`, this.#authorization, Types.toRawApplicationFormPartial(body), undefined);
+    async updateApplication(applicationId: RawTypes.SnowflakeType, body: Types.ApplicationUpdateFormPartial) {
+        const response = await request("update_application", null, "PATCH", `/applications/${applicationId}`, this.#authorization, Types.toRawApplicationUpdateFormPartial(body), undefined);
         if (response.status === 200)
             switch (response.headers.get("Content-Type")) {
                 case "application/json":
@@ -1004,6 +1004,38 @@ export class Bot {
                 case "application/json":
                     const json = await response.json() as RawTypes.ThreadResponse;
                     return Types.fromRawThreadResponse(json);
+                default: throw new Error();
+            }
+        return handleError(response);
+    }
+    /**
+     * Returns the fully cascaded permissions for a member in this channel, applying their roles and the channel's permission overwrites.
+     */
+    async getChannelMemberPermissions(channelId: RawTypes.SnowflakeType, userId: RawTypes.SnowflakeType, parameters?: {
+        implicit?: boolean;
+    }) {
+        const response = await request("get_channel_member_permissions", channelId, "GET", `/channels/${channelId}/permissions/member/${userId}`, this.#authorization, undefined, parameters);
+        if (response.status === 200)
+            switch (response.headers.get("Content-Type")) {
+                case "application/json":
+                    const json = await response.json() as RawTypes.PermissionsResponse;
+                    return Types.fromRawPermissionsResponse(json);
+                default: throw new Error();
+            }
+        return handleError(response);
+    }
+    /**
+     * Returns the permissions a role grants in this channel, applying the channel's permission overwrites on top of the role's guild-level permissions.
+     */
+    async getChannelRolePermissions(channelId: RawTypes.SnowflakeType, roleId: RawTypes.SnowflakeType, parameters?: {
+        implicit?: boolean;
+    }) {
+        const response = await request("get_channel_role_permissions", channelId, "GET", `/channels/${channelId}/permissions/role/${roleId}`, this.#authorization, undefined, parameters);
+        if (response.status === 200)
+            switch (response.headers.get("Content-Type")) {
+                case "application/json":
+                    const json = await response.json() as RawTypes.PermissionsResponse;
+                    return Types.fromRawPermissionsResponse(json);
                 default: throw new Error();
             }
         return handleError(response);
@@ -1859,6 +1891,34 @@ export class Bot {
             }
         return handleError(response);
     }
+    /**
+     * Returns the fully cascaded guild-level permissions for a member, applying all of their roles including @everyone's
+     */
+    async getGuildMemberPermissions(guildId: RawTypes.SnowflakeType, userId: RawTypes.SnowflakeType) {
+        const response = await request("get_guild_member_permissions", guildId, "GET", `/guilds/${guildId}/permissions/member/${userId}`, this.#authorization, undefined, undefined);
+        if (response.status === 200)
+            switch (response.headers.get("Content-Type")) {
+                case "application/json":
+                    const json = await response.json() as RawTypes.PermissionsResponse;
+                    return Types.fromRawPermissionsResponse(json);
+                default: throw new Error();
+            }
+        return handleError(response);
+    }
+    /**
+     * Returns the permissions a role grants at the guild level, combining the role's own permissions with @everyone's.
+     */
+    async getGuildRolePermissions(guildId: RawTypes.SnowflakeType, roleId: RawTypes.SnowflakeType) {
+        const response = await request("get_guild_role_permissions", guildId, "GET", `/guilds/${guildId}/permissions/role/${roleId}`, this.#authorization, undefined, undefined);
+        if (response.status === 200)
+            switch (response.headers.get("Content-Type")) {
+                case "application/json":
+                    const json = await response.json() as RawTypes.PermissionsResponse;
+                    return Types.fromRawPermissionsResponse(json);
+                default: throw new Error();
+            }
+        return handleError(response);
+    }
     async getGuildPreview(guildId: RawTypes.SnowflakeType) {
         const response = await request("get_guild_preview", guildId, "GET", `/guilds/${guildId}/preview`, this.#authorization, undefined, undefined);
         if (response.status === 200)
@@ -2598,13 +2658,15 @@ export class Bot {
         memberMetadata?: Map<string, string> | null;
         secret: string;
         flags?: null | 1;
+        name?: string | null;
     }) {
         const response = await request("create_or_join_lobby", null, "PUT", "/lobbies", this.#authorization, {
             idle_timeout_seconds: body.idleTimeoutSeconds,
             lobby_metadata: body.lobbyMetadata == null ? body.lobbyMetadata : Object.fromEntries(body.lobbyMetadata),
             member_metadata: body.memberMetadata == null ? body.memberMetadata : Object.fromEntries(body.memberMetadata),
             secret: body.secret,
-            flags: body.flags
+            flags: body.flags,
+            name: body.name
         }, undefined);
         if (response.status === 200)
             switch (response.headers.get("Content-Type")) {
@@ -2621,13 +2683,15 @@ export class Bot {
         metadata?: Map<string, string> | null;
         flags?: null | 1;
         overrideEventWebhooksUrl?: URL | null;
+        name?: string | null;
     }) {
         const response = await request("create_lobby", null, "POST", "/lobbies", this.#authorization, {
             idle_timeout_seconds: body.idleTimeoutSeconds,
             members: body.members == null ? body.members : body.members.map(item => Types.toRawLobbyMemberRequest(item)),
             metadata: body.metadata == null ? body.metadata : Object.fromEntries(body.metadata),
             flags: body.flags,
-            override_event_webhooks_url: body.overrideEventWebhooksUrl == null ? body.overrideEventWebhooksUrl : body.overrideEventWebhooksUrl.toString() as `${string}:${string}`
+            override_event_webhooks_url: body.overrideEventWebhooksUrl == null ? body.overrideEventWebhooksUrl : body.overrideEventWebhooksUrl.toString() as `${string}:${string}`,
+            name: body.name
         }, undefined);
         if (response.status === 201)
             switch (response.headers.get("Content-Type")) {
@@ -2664,13 +2728,15 @@ export class Bot {
         members?: Types.LobbyMemberRequest[] | null;
         flags?: null | 1;
         overrideEventWebhooksUrl?: URL | null;
+        name?: string | null;
     }) {
         const response = await request("edit_lobby", null, "PATCH", `/lobbies/${lobbyId}`, this.#authorization, {
             idle_timeout_seconds: body.idleTimeoutSeconds,
             metadata: body.metadata == null ? body.metadata : Object.fromEntries(body.metadata),
             members: body.members == null ? body.members : body.members.map(item => Types.toRawLobbyMemberRequest(item)),
             flags: body.flags,
-            override_event_webhooks_url: body.overrideEventWebhooksUrl == null ? body.overrideEventWebhooksUrl : body.overrideEventWebhooksUrl.toString() as `${string}:${string}`
+            override_event_webhooks_url: body.overrideEventWebhooksUrl == null ? body.overrideEventWebhooksUrl : body.overrideEventWebhooksUrl.toString() as `${string}:${string}`,
+            name: body.name
         }, undefined);
         if (response.status === 200)
             switch (response.headers.get("Content-Type")) {
@@ -3048,6 +3114,7 @@ export class Bot {
         before?: RawTypes.SnowflakeType;
         after?: RawTypes.SnowflakeType;
         limit?: number;
+        shard?: number;
         with_counts?: boolean;
     }) {
         const response = await request("list_my_guilds", null, "GET", "/users/@me/guilds", this.#authorization, undefined, parameters);
@@ -3375,6 +3442,22 @@ export class Bearer {
             }
         return handleError(response);
     }
+    async listMessages(channelId: RawTypes.SnowflakeType, parameters?: {
+        around?: RawTypes.SnowflakeType;
+        before?: RawTypes.SnowflakeType;
+        after?: RawTypes.SnowflakeType;
+        limit?: number;
+    }) {
+        const response = await request("list_messages", channelId, "GET", `/channels/${channelId}/messages`, this.#authorization, undefined, parameters);
+        if (response.status === 200)
+            switch (response.headers.get("Content-Type")) {
+                case "application/json":
+                    const json = await response.json() as RawTypes.MessageResponse[];
+                    return json.map(item => Types.fromRawMessageResponse(item));
+                default: throw new Error();
+            }
+        return handleError(response);
+    }
     async listGuildChannels(guildId: RawTypes.SnowflakeType) {
         const response = await request("list_guild_channels", guildId, "GET", `/guilds/${guildId}/channels`, this.#authorization, undefined, undefined);
         if (response.status === 200)
@@ -3399,19 +3482,64 @@ export class Bearer {
             }
         return handleError(response);
     }
+    async guildSearch(guildId: RawTypes.SnowflakeType, parameters?: {
+        sort_by?: RawTypes.SortingMode;
+        sort_order?: RawTypes.SortingOrder;
+        content?: string;
+        slop?: number;
+        author_id?: RawTypes.SnowflakeType[];
+        author_type?: RawTypes.AuthorType[];
+        mentions?: RawTypes.SnowflakeType[];
+        mentions_role_id?: RawTypes.SnowflakeType[];
+        replied_to_user_id?: RawTypes.SnowflakeType[];
+        replied_to_message_id?: RawTypes.SnowflakeType[];
+        mention_everyone?: boolean;
+        min_id?: RawTypes.SnowflakeType;
+        max_id?: RawTypes.SnowflakeType;
+        limit?: number;
+        offset?: number;
+        has?: RawTypes.HasOption[];
+        link_hostname?: string[];
+        embed_provider?: string[];
+        embed_type?: RawTypes.SearchableEmbedType[];
+        attachment_extension?: string[];
+        attachment_filename?: string[];
+        pinned?: boolean;
+        include_nsfw?: boolean;
+        channel_id?: RawTypes.SnowflakeType[];
+    }) {
+        const response = await request("guild_search", guildId, "GET", `/guilds/${guildId}/messages/search`, this.#authorization, undefined, parameters);
+        if (response.status === 200)
+            switch (response.headers.get("Content-Type")) {
+                case "application/json":
+                    const json = await response.json() as RawTypes.GuildSearchResponse;
+                    return Types.fromRawGuildSearchResponse(json);
+                default: throw new Error();
+            }
+        if (response.status === 202)
+            switch (response.headers.get("Content-Type")) {
+                case "application/json":
+                    const json = await response.json() as RawTypes.SearchIndexNotReadyResponse;
+                    return Types.fromRawSearchIndexNotReadyResponse(json);
+                default: throw new Error();
+            }
+        return handleError(response);
+    }
     async createOrJoinLobby(body: {
         idleTimeoutSeconds?: number | null;
         lobbyMetadata?: Map<string, string> | null;
         memberMetadata?: Map<string, string> | null;
         secret: string;
         flags?: null | 1;
+        name?: string | null;
     }) {
         const response = await request("create_or_join_lobby", null, "PUT", "/lobbies", this.#authorization, {
             idle_timeout_seconds: body.idleTimeoutSeconds,
             lobby_metadata: body.lobbyMetadata == null ? body.lobbyMetadata : Object.fromEntries(body.lobbyMetadata),
             member_metadata: body.memberMetadata == null ? body.memberMetadata : Object.fromEntries(body.memberMetadata),
             secret: body.secret,
-            flags: body.flags
+            flags: body.flags,
+            name: body.name
         }, undefined);
         if (response.status === 200)
             switch (response.headers.get("Content-Type")) {
@@ -3604,6 +3732,7 @@ export class Bearer {
         before?: RawTypes.SnowflakeType;
         after?: RawTypes.SnowflakeType;
         limit?: number;
+        shard?: number;
         with_counts?: boolean;
     }) {
         const response = await request("list_my_guilds", null, "GET", "/users/@me/guilds", this.#authorization, undefined, parameters);

@@ -1,3 +1,255 @@
+export interface ApplicationCommandInteractionBaseOption {
+    name: string;
+    focused?: false;
+}
+export function ApplicationCommandInteractionBaseOption(name: ApplicationCommandInteractionBaseOption["name"], optional?: Omit<ApplicationCommandInteractionBaseOption, "name">): ApplicationCommandInteractionBaseOption { return { name, ...optional }; }
+export interface ApplicationCommandInteractionFocusedOption {
+    type: ApplicationCommandOptionType.STRING | ApplicationCommandOptionType.INTEGER | ApplicationCommandOptionType.NUMBER;
+    name: string;
+    value: string;
+    focused: true;
+}
+export function ApplicationCommandInteractionFocusedOption(type: ApplicationCommandInteractionFocusedOption["type"], name: ApplicationCommandInteractionFocusedOption["name"], value: ApplicationCommandInteractionFocusedOption["value"], focused: ApplicationCommandInteractionFocusedOption["focused"]): ApplicationCommandInteractionFocusedOption { return { type, name, value, focused }; }
+export interface ApplicationCommandInteractionSubcommandOption extends ApplicationCommandInteractionBaseOption {
+    type: ApplicationCommandOptionType.SUB_COMMAND;
+    options: (ApplicationCommandInteractionAttachmentOption | ApplicationCommandInteractionBooleanOption | ApplicationCommandInteractionChannelOption | ApplicationCommandInteractionIntegerOption | ApplicationCommandInteractionMentionableOption | ApplicationCommandInteractionNumberOption | ApplicationCommandInteractionRoleOption | ApplicationCommandInteractionStringOption | ApplicationCommandInteractionUserOption)[];
+}
+export interface ApplicationCommandInteractionSubcommandGroupOption extends ApplicationCommandInteractionBaseOption {
+    type: ApplicationCommandOptionType.SUB_COMMAND_GROUP;
+    options?: ApplicationCommandInteractionSubcommandOption[];
+}
+export interface ApplicationCommandInteractionStringOption extends ApplicationCommandInteractionBaseOption {
+    type: ApplicationCommandOptionType.STRING;
+    /**
+     * The string value provided by the user.
+     */
+    value: string;
+}
+export interface ApplicationCommandInteractionIntegerOption extends ApplicationCommandInteractionBaseOption {
+    type: ApplicationCommandOptionType.INTEGER;
+    /**
+     * The integer value provided by the user.
+     */
+    value: number;
+}
+export interface ApplicationCommandInteractionBooleanOption extends ApplicationCommandInteractionBaseOption {
+    type: ApplicationCommandOptionType.BOOLEAN;
+    /**
+     * The boolean value provided by the user.
+     */
+    value: boolean;
+}
+export interface ApplicationCommandInteractionUserOption extends ApplicationCommandInteractionBaseOption {
+    type: ApplicationCommandOptionType.USER;
+    /**
+     * The ID of the user selected by the command.
+     */
+    value: SnowflakeType;
+}
+export interface ApplicationCommandInteractionChannelOption extends ApplicationCommandInteractionBaseOption {
+    type: ApplicationCommandOptionType.CHANNEL;
+    /**
+     * The ID of the channel selected by the command.
+     */
+    value: SnowflakeType;
+}
+export interface ApplicationCommandInteractionRoleOption extends ApplicationCommandInteractionBaseOption {
+    type: ApplicationCommandOptionType.ROLE;
+    /**
+     * The ID of the role selected by the command.
+     */
+    value: SnowflakeType;
+}
+export interface ApplicationCommandInteractionMentionableOption extends ApplicationCommandInteractionBaseOption {
+    type: ApplicationCommandOptionType.MENTIONABLE;
+    /**
+     * The ID of the mentionable selected by the command.
+     */
+    value: SnowflakeType;
+}
+export interface ApplicationCommandInteractionNumberOption extends ApplicationCommandInteractionBaseOption {
+    type: ApplicationCommandOptionType.NUMBER;
+    /**
+     * The numeric value provided by the user.
+     */
+    value: number;
+}
+export interface ApplicationCommandInteractionAttachmentOption extends ApplicationCommandInteractionBaseOption {
+    type: ApplicationCommandOptionType.ATTACHMENT;
+    /**
+     * The ID of the attachment selected by the command.
+     */
+    value: SnowflakeType;
+}
+export interface BaseMessageComponentInteractionData {
+    /**
+     * custom_id of the component.
+     */
+    custom_id: string;
+    resolved?: ResolvedObjectsResponse;
+}
+export function BaseMessageComponentInteractionData(custom_id: BaseMessageComponentInteractionData["custom_id"], optional?: Omit<BaseMessageComponentInteractionData, "custom_id">): BaseMessageComponentInteractionData { return { custom_id, ...optional }; }
+export interface ButtonMessageComponentInteractionData extends BaseMessageComponentInteractionData {
+    component_type: MessageComponentTypes.BUTTON;
+}
+export interface StringSelectMessageComponentInteractionData extends BaseMessageComponentInteractionData {
+    component_type: MessageComponentTypes.STRING_SELECT;
+    values: string[];
+}
+export interface UserSelectMessageComponentInteractionData extends BaseMessageComponentInteractionData {
+    component_type: MessageComponentTypes.USER_SELECT;
+    values: SnowflakeType[];
+}
+export interface RoleSelectMessageComponentInteractionData extends BaseMessageComponentInteractionData {
+    component_type: MessageComponentTypes.ROLE_SELECT;
+    values: SnowflakeType[];
+}
+export interface MentionableSelectMessageComponentInteractionData extends BaseMessageComponentInteractionData {
+    component_type: MessageComponentTypes.MENTIONABLE_SELECT;
+    values: SnowflakeType[];
+}
+export interface ChannelSelectMessageComponentInteractionData extends BaseMessageComponentInteractionData {
+    component_type: MessageComponentTypes.CHANNEL_SELECT;
+    values: SnowflakeType[];
+}
+export interface BaseApplicationCommandData {
+    /**
+     * Application command ID of the invoked command.
+     */
+    id: SnowflakeType;
+    /**
+     * Name of the invoked command.
+     */
+    name: string;
+    /**
+     * Type of the invoked command.
+     */
+    type: ApplicationCommandType;
+    /**
+     * ID of the guild the command is registered to.
+     */
+    guild_id?: SnowflakeType;
+    /**
+     * Resolved entities for members, users, channels, roles, messages, and attachments.
+     */
+    resolved?: ResolvedObjectsResponse;
+}
+export function BaseApplicationCommandData(id: BaseApplicationCommandData["id"], name: BaseApplicationCommandData["name"], type: BaseApplicationCommandData["type"], optional?: Omit<BaseApplicationCommandData, "id" | "name" | "type">): BaseApplicationCommandData { return { id, name, type, ...optional }; }
+export interface SlashCommandInteractionData extends BaseApplicationCommandData {
+    type: ApplicationCommandType.CHAT;
+    /**
+     * Parameters and values provided by the user.
+     */
+    options?: (ApplicationCommandInteractionAttachmentOption | ApplicationCommandInteractionBooleanOption | ApplicationCommandInteractionChannelOption | ApplicationCommandInteractionIntegerOption | ApplicationCommandInteractionMentionableOption | ApplicationCommandInteractionNumberOption | ApplicationCommandInteractionRoleOption | ApplicationCommandInteractionStringOption | ApplicationCommandInteractionUserOption)[] | (ApplicationCommandInteractionSubcommandGroupOption | ApplicationCommandInteractionSubcommandOption)[];
+}
+export interface UserCommandInteractionData extends BaseApplicationCommandData {
+    type: ApplicationCommandType.USER;
+    /**
+     * ID of the user targeted by the user command.
+     */
+    target_id: SnowflakeType;
+}
+export interface MessageCommandInteractionData extends BaseApplicationCommandData {
+    type: ApplicationCommandType.MESSAGE;
+    /**
+     * ID of the message targeted by the message command.
+     */
+    target_id: SnowflakeType;
+}
+export interface ModalSubmitInteractionBaseComponent {
+    /**
+     * 32 bit integer used as an optional identifier for component.
+     */
+    id: number;
+}
+export function ModalSubmitInteractionBaseComponent(id: ModalSubmitInteractionBaseComponent["id"]): ModalSubmitInteractionBaseComponent { return { id }; }
+export interface ModalSubmitInteractionInteractiveComponent extends ModalSubmitInteractionBaseComponent {
+    /**
+     * custom_id of the interactive component.
+     */
+    custom_id: string;
+}
+export interface ModalSubmitInteractionActionRowComponent extends ModalSubmitInteractionBaseComponent {
+    type: MessageComponentTypes.ACTION_ROW;
+    components: ModalSubmitInteractionTextInputComponent[];
+}
+export interface ModalSubmitInteractionStringSelectComponent extends ModalSubmitInteractionInteractiveComponent {
+    type: MessageComponentTypes.STRING_SELECT;
+    /**
+     * Values selected by the user.
+     */
+    values: string[];
+}
+export interface ModalSubmitInteractionTextInputComponent extends ModalSubmitInteractionInteractiveComponent {
+    type: MessageComponentTypes.TEXT_INPUT;
+    /**
+     * Text value entered by the user.
+     */
+    value: string;
+}
+export interface ModalSubmitInteractionUserSelectComponent extends ModalSubmitInteractionInteractiveComponent {
+    type: MessageComponentTypes.USER_SELECT;
+    /**
+     * User IDs selected by the user.
+     */
+    values: SnowflakeType[];
+}
+export interface ModalSubmitInteractionRoleSelectComponent extends ModalSubmitInteractionInteractiveComponent {
+    type: MessageComponentTypes.ROLE_SELECT;
+    /**
+     * Role IDs selected by the user.
+     */
+    values: SnowflakeType[];
+}
+export interface ModalSubmitInteractionMentionableSelectComponent extends ModalSubmitInteractionInteractiveComponent {
+    type: MessageComponentTypes.MENTIONABLE_SELECT;
+    /**
+     * Mentionable IDs selected by the user.
+     */
+    values: SnowflakeType[];
+}
+export interface ModalSubmitInteractionChannelSelectComponent extends ModalSubmitInteractionInteractiveComponent {
+    type: MessageComponentTypes.CHANNEL_SELECT;
+    /**
+     * Channel IDs selected by the user.
+     */
+    values: SnowflakeType[];
+}
+export interface ModalSubmitInteractionTextDisplayComponent extends ModalSubmitInteractionBaseComponent {
+    type: MessageComponentTypes.TEXT_DISPLAY;
+}
+export interface ModalSubmitInteractionRadioGroupComponent extends ModalSubmitInteractionInteractiveComponent {
+    type: MessageComponentTypes.RADIO_GROUP;
+    /**
+     * Selected radio button value.
+     */
+    value: string;
+}
+export interface ModalSubmitInteractionCheckboxGroupComponent extends ModalSubmitInteractionInteractiveComponent {
+    type: MessageComponentTypes.CHECKBOX_GROUP;
+    /**
+     * Checked values selected by the user.
+     */
+    values: string[];
+}
+export interface ModalSubmitInteractionCheckboxComponent extends ModalSubmitInteractionInteractiveComponent {
+    type: MessageComponentTypes.CHECKBOX;
+    /**
+     * Whether the checkbox is checked.
+     */
+    value: boolean;
+}
+export interface ModalSubmitInteractionLabelComponent extends ModalSubmitInteractionBaseComponent {
+    type: MessageComponentTypes.LABEL;
+    component: ModalSubmitInteractionStringSelectComponent | ModalSubmitInteractionTextInputComponent | ModalSubmitInteractionUserSelectComponent | ModalSubmitInteractionRoleSelectComponent | ModalSubmitInteractionMentionableSelectComponent | ModalSubmitInteractionChannelSelectComponent | ModalSubmitInteractionAttachmentComponent | ModalSubmitInteractionRadioGroupComponent | ModalSubmitInteractionCheckboxGroupComponent | ModalSubmitInteractionCheckboxComponent;
+}
+export interface ModalSubmitInteractionAttachmentComponent extends ModalSubmitInteractionInteractiveComponent {
+    type: MessageComponentTypes.FILE_UPLOAD;
+    /**
+     * Attachment IDs selected by the user.
+     */
+    values: SnowflakeType[];
+}
 export interface AccessTokenResponse {
     access_token: string;
     expires_in: number;
@@ -869,7 +1121,107 @@ export enum ApplicationExplicitContentFilterTypes {
      */
     ALWAYS = 1
 }
-export interface ApplicationFormPartial {
+export enum ApplicationIdentityProviderAuthType {
+    OIDC = "OIDC",
+    EPIC_ONLINE_SERVICES_ACCESS_TOKEN = "EPIC_ONLINE_SERVICES_ACCESS_TOKEN",
+    EPIC_ONLINE_SERVICES_ID_TOKEN = "EPIC_ONLINE_SERVICES_ID_TOKEN",
+    STEAM_SESSION_TICKET = "STEAM_SESSION_TICKET",
+    UNITY_SERVICES_ID_TOKEN = "UNITY_SERVICES_ID_TOKEN",
+    DISCORD_BOT_ISSUED_ACCESS_TOKEN = "DISCORD_BOT_ISSUED_ACCESS_TOKEN",
+    APPLE_ID_TOKEN = "APPLE_ID_TOKEN",
+    PLAYSTATION_NETWORK_ID_TOKEN = "PLAYSTATION_NETWORK_ID_TOKEN"
+}
+export interface ApplicationIncomingWebhookResponse {
+    application_id: null | SnowflakeType;
+    avatar: string | null;
+    channel_id: null | SnowflakeType;
+    guild_id?: null | SnowflakeType;
+    id: SnowflakeType;
+    name: string;
+    type: WebhookTypes.APPLICATION_INCOMING;
+    user?: UserResponse;
+}
+export function ApplicationIncomingWebhookResponse(application_id: ApplicationIncomingWebhookResponse["application_id"], avatar: ApplicationIncomingWebhookResponse["avatar"], channel_id: ApplicationIncomingWebhookResponse["channel_id"], id: ApplicationIncomingWebhookResponse["id"], name: ApplicationIncomingWebhookResponse["name"], optional?: Omit<ApplicationIncomingWebhookResponse, "type" | "application_id" | "avatar" | "channel_id" | "id" | "name">): ApplicationIncomingWebhookResponse { return { type: WebhookTypes.APPLICATION_INCOMING, application_id, avatar, channel_id, id, name, ...optional }; }
+export enum ApplicationIntegrationType {
+    /**
+     * For Guild install.
+     */
+    GUILD_INSTALL = 0,
+    /**
+     * For User install.
+     */
+    USER_INSTALL = 1
+}
+export interface ApplicationIntegrationTypeConfiguration {
+    oauth2_install_params?: null | ApplicationOAuth2InstallParams;
+}
+export function ApplicationIntegrationTypeConfiguration(optional?: ApplicationIntegrationTypeConfiguration): ApplicationIntegrationTypeConfiguration { return { ...optional }; }
+export interface ApplicationIntegrationTypeConfigurationResponse {
+    oauth2_install_params?: ApplicationOAuth2InstallParamsResponse;
+}
+export function ApplicationIntegrationTypeConfigurationResponse(optional?: ApplicationIntegrationTypeConfigurationResponse): ApplicationIntegrationTypeConfigurationResponse { return { ...optional }; }
+export interface ApplicationOAuth2InstallParams {
+    scopes?: (OAuth2Scopes.APPLICATIONS_COMMANDS | OAuth2Scopes.BOT)[] | null;
+    permissions?: number | null;
+}
+export function ApplicationOAuth2InstallParams(optional?: ApplicationOAuth2InstallParams): ApplicationOAuth2InstallParams { return { ...optional }; }
+export interface ApplicationOAuth2InstallParamsResponse {
+    scopes: (OAuth2Scopes.APPLICATIONS_COMMANDS | OAuth2Scopes.BOT)[];
+    permissions: string;
+}
+export function ApplicationOAuth2InstallParamsResponse(scopes: ApplicationOAuth2InstallParamsResponse["scopes"], permissions: ApplicationOAuth2InstallParamsResponse["permissions"]): ApplicationOAuth2InstallParamsResponse { return { scopes, permissions }; }
+export interface ApplicationResponse {
+    id: SnowflakeType;
+    name: string;
+    icon: string | null;
+    description: string;
+    type: null | ApplicationTypes;
+    cover_image?: string;
+    primary_sku_id?: SnowflakeType;
+    flags: number;
+    flags_new: string;
+    bot?: UserResponse;
+    slug?: string;
+    conjure_project_id?: SnowflakeType;
+    vibegrations_project_id?: SnowflakeType;
+    guild_id?: SnowflakeType;
+    rpc_origins?: string[];
+    bot_public?: boolean;
+    bot_require_code_grant?: boolean;
+    terms_of_service_url?: `${string}:${string}`;
+    privacy_policy_url?: `${string}:${string}`;
+    custom_install_url?: `${string}:${string}`;
+    install_params?: ApplicationOAuth2InstallParamsResponse;
+    integration_types_config?: {
+        [key: string]: ApplicationIntegrationTypeConfigurationResponse;
+    };
+    verify_key: string;
+    max_participants?: number | null;
+    tags?: string[];
+}
+export function ApplicationResponse(id: ApplicationResponse["id"], name: ApplicationResponse["name"], icon: ApplicationResponse["icon"], description: ApplicationResponse["description"], type: ApplicationResponse["type"], flags: ApplicationResponse["flags"], flags_new: ApplicationResponse["flags_new"], verify_key: ApplicationResponse["verify_key"], optional?: Omit<ApplicationResponse, "id" | "name" | "icon" | "description" | "type" | "flags" | "flags_new" | "verify_key">): ApplicationResponse { return { id, name, icon, description, type, flags, flags_new, verify_key, ...optional }; }
+export interface ApplicationRoleConnectionsMetadataItemRequest {
+    type: MetadataItemTypes;
+    key: string;
+    name: string;
+    name_localizations?: null | NameLocalizations;
+    description: string;
+    description_localizations?: null | DescriptionLocalizations;
+}
+export function ApplicationRoleConnectionsMetadataItemRequest(type: ApplicationRoleConnectionsMetadataItemRequest["type"], key: ApplicationRoleConnectionsMetadataItemRequest["key"], name: ApplicationRoleConnectionsMetadataItemRequest["name"], description: ApplicationRoleConnectionsMetadataItemRequest["description"], optional?: Omit<ApplicationRoleConnectionsMetadataItemRequest, "type" | "key" | "name" | "description">): ApplicationRoleConnectionsMetadataItemRequest { return { type, key, name, description, ...optional }; }
+export interface ApplicationRoleConnectionsMetadataItemResponse {
+    type: MetadataItemTypes;
+    key: string;
+    name: string;
+    name_localizations?: null | NameLocalizations;
+    description: string;
+    description_localizations?: null | DescriptionLocalizations;
+}
+export function ApplicationRoleConnectionsMetadataItemResponse(type: ApplicationRoleConnectionsMetadataItemResponse["type"], key: ApplicationRoleConnectionsMetadataItemResponse["key"], name: ApplicationRoleConnectionsMetadataItemResponse["name"], description: ApplicationRoleConnectionsMetadataItemResponse["description"], optional?: Omit<ApplicationRoleConnectionsMetadataItemResponse, "type" | "key" | "name" | "description">): ApplicationRoleConnectionsMetadataItemResponse { return { type, key, name, description, ...optional }; }
+export enum ApplicationTypes {
+    GUILD_ROLE_SUBSCRIPTIONS = 4
+}
+export interface ApplicationUpdateFormPartial {
     description?: {
         default: string;
         localizations?: {
@@ -1033,106 +1385,7 @@ export interface ApplicationFormPartial {
     event_webhooks_url?: `${string}:${string}` | null;
     event_webhooks_types?: (ActionTypes.APPLICATION_AUTHORIZED | ActionTypes.APPLICATION_DEAUTHORIZED | ActionTypes.ENTITLEMENT_CREATE | ActionTypes.ENTITLEMENT_DELETE | ActionTypes.ENTITLEMENT_UPDATE | ActionTypes.GAME_DIRECT_MESSAGE_CREATE | ActionTypes.GAME_DIRECT_MESSAGE_DELETE | ActionTypes.GAME_DIRECT_MESSAGE_UPDATE | ActionTypes.LOBBY_MESSAGE_CREATE | ActionTypes.LOBBY_MESSAGE_DELETE | ActionTypes.LOBBY_MESSAGE_UPDATE | ActionTypes.QUEST_USER_ENROLLMENT)[] | null;
 }
-export function ApplicationFormPartial(optional?: ApplicationFormPartial): ApplicationFormPartial { return { ...optional }; }
-export enum ApplicationIdentityProviderAuthType {
-    OIDC = "OIDC",
-    EPIC_ONLINE_SERVICES_ACCESS_TOKEN = "EPIC_ONLINE_SERVICES_ACCESS_TOKEN",
-    EPIC_ONLINE_SERVICES_ID_TOKEN = "EPIC_ONLINE_SERVICES_ID_TOKEN",
-    STEAM_SESSION_TICKET = "STEAM_SESSION_TICKET",
-    UNITY_SERVICES_ID_TOKEN = "UNITY_SERVICES_ID_TOKEN",
-    DISCORD_BOT_ISSUED_ACCESS_TOKEN = "DISCORD_BOT_ISSUED_ACCESS_TOKEN",
-    APPLE_ID_TOKEN = "APPLE_ID_TOKEN",
-    PLAYSTATION_NETWORK_ID_TOKEN = "PLAYSTATION_NETWORK_ID_TOKEN"
-}
-export interface ApplicationIncomingWebhookResponse {
-    application_id: null | SnowflakeType;
-    avatar: string | null;
-    channel_id: null | SnowflakeType;
-    guild_id?: null | SnowflakeType;
-    id: SnowflakeType;
-    name: string;
-    type: WebhookTypes.APPLICATION_INCOMING;
-    user?: UserResponse;
-}
-export function ApplicationIncomingWebhookResponse(application_id: ApplicationIncomingWebhookResponse["application_id"], avatar: ApplicationIncomingWebhookResponse["avatar"], channel_id: ApplicationIncomingWebhookResponse["channel_id"], id: ApplicationIncomingWebhookResponse["id"], name: ApplicationIncomingWebhookResponse["name"], optional?: Omit<ApplicationIncomingWebhookResponse, "type" | "application_id" | "avatar" | "channel_id" | "id" | "name">): ApplicationIncomingWebhookResponse { return { type: WebhookTypes.APPLICATION_INCOMING, application_id, avatar, channel_id, id, name, ...optional }; }
-export enum ApplicationIntegrationType {
-    /**
-     * For Guild install.
-     */
-    GUILD_INSTALL = 0,
-    /**
-     * For User install.
-     */
-    USER_INSTALL = 1
-}
-export interface ApplicationIntegrationTypeConfiguration {
-    oauth2_install_params?: null | ApplicationOAuth2InstallParams;
-}
-export function ApplicationIntegrationTypeConfiguration(optional?: ApplicationIntegrationTypeConfiguration): ApplicationIntegrationTypeConfiguration { return { ...optional }; }
-export interface ApplicationIntegrationTypeConfigurationResponse {
-    oauth2_install_params?: ApplicationOAuth2InstallParamsResponse;
-}
-export function ApplicationIntegrationTypeConfigurationResponse(optional?: ApplicationIntegrationTypeConfigurationResponse): ApplicationIntegrationTypeConfigurationResponse { return { ...optional }; }
-export interface ApplicationOAuth2InstallParams {
-    scopes?: (OAuth2Scopes.APPLICATIONS_COMMANDS | OAuth2Scopes.BOT)[] | null;
-    permissions?: number | null;
-}
-export function ApplicationOAuth2InstallParams(optional?: ApplicationOAuth2InstallParams): ApplicationOAuth2InstallParams { return { ...optional }; }
-export interface ApplicationOAuth2InstallParamsResponse {
-    scopes: (OAuth2Scopes.APPLICATIONS_COMMANDS | OAuth2Scopes.BOT)[];
-    permissions: string;
-}
-export function ApplicationOAuth2InstallParamsResponse(scopes: ApplicationOAuth2InstallParamsResponse["scopes"], permissions: ApplicationOAuth2InstallParamsResponse["permissions"]): ApplicationOAuth2InstallParamsResponse { return { scopes, permissions }; }
-export interface ApplicationResponse {
-    id: SnowflakeType;
-    name: string;
-    icon: string | null;
-    description: string;
-    type: null | ApplicationTypes;
-    cover_image?: string;
-    primary_sku_id?: SnowflakeType;
-    flags: number;
-    flags_new: string;
-    bot?: UserResponse;
-    slug?: string;
-    vibegrations_project_id?: SnowflakeType;
-    guild_id?: SnowflakeType;
-    rpc_origins?: string[];
-    bot_public?: boolean;
-    bot_require_code_grant?: boolean;
-    terms_of_service_url?: `${string}:${string}`;
-    privacy_policy_url?: `${string}:${string}`;
-    custom_install_url?: `${string}:${string}`;
-    install_params?: ApplicationOAuth2InstallParamsResponse;
-    integration_types_config?: {
-        [key: string]: ApplicationIntegrationTypeConfigurationResponse;
-    };
-    verify_key: string;
-    max_participants?: number | null;
-    tags?: string[];
-}
-export function ApplicationResponse(id: ApplicationResponse["id"], name: ApplicationResponse["name"], icon: ApplicationResponse["icon"], description: ApplicationResponse["description"], type: ApplicationResponse["type"], flags: ApplicationResponse["flags"], flags_new: ApplicationResponse["flags_new"], verify_key: ApplicationResponse["verify_key"], optional?: Omit<ApplicationResponse, "id" | "name" | "icon" | "description" | "type" | "flags" | "flags_new" | "verify_key">): ApplicationResponse { return { id, name, icon, description, type, flags, flags_new, verify_key, ...optional }; }
-export interface ApplicationRoleConnectionsMetadataItemRequest {
-    type: MetadataItemTypes;
-    key: string;
-    name: string;
-    name_localizations?: null | NameLocalizations;
-    description: string;
-    description_localizations?: null | DescriptionLocalizations;
-}
-export function ApplicationRoleConnectionsMetadataItemRequest(type: ApplicationRoleConnectionsMetadataItemRequest["type"], key: ApplicationRoleConnectionsMetadataItemRequest["key"], name: ApplicationRoleConnectionsMetadataItemRequest["name"], description: ApplicationRoleConnectionsMetadataItemRequest["description"], optional?: Omit<ApplicationRoleConnectionsMetadataItemRequest, "type" | "key" | "name" | "description">): ApplicationRoleConnectionsMetadataItemRequest { return { type, key, name, description, ...optional }; }
-export interface ApplicationRoleConnectionsMetadataItemResponse {
-    type: MetadataItemTypes;
-    key: string;
-    name: string;
-    name_localizations?: null | NameLocalizations;
-    description: string;
-    description_localizations?: null | DescriptionLocalizations;
-}
-export function ApplicationRoleConnectionsMetadataItemResponse(type: ApplicationRoleConnectionsMetadataItemResponse["type"], key: ApplicationRoleConnectionsMetadataItemResponse["key"], name: ApplicationRoleConnectionsMetadataItemResponse["name"], description: ApplicationRoleConnectionsMetadataItemResponse["description"], optional?: Omit<ApplicationRoleConnectionsMetadataItemResponse, "type" | "key" | "name" | "description">): ApplicationRoleConnectionsMetadataItemResponse { return { type, key, name, description, ...optional }; }
-export enum ApplicationTypes {
-    GUILD_ROLE_SUBSCRIPTIONS = 4
-}
+export function ApplicationUpdateFormPartial(optional?: ApplicationUpdateFormPartial): ApplicationUpdateFormPartial { return { ...optional }; }
 export interface ApplicationUserRoleConnectionResponse {
     platform_name?: string;
     platform_username?: string | null;
@@ -1171,6 +1424,10 @@ export enum AuditLogActionTypes {
     CHANNEL_OVERWRITE_CREATE = 13,
     CHANNEL_OVERWRITE_UPDATE = 14,
     CHANNEL_OVERWRITE_DELETE = 15,
+    /**
+     * Channels were reordered
+     */
+    CHANNEL_POSITION_UPDATE = 16,
     MEMBER_KICK = 20,
     MEMBER_PRUNE = 21,
     MEMBER_BAN_ADD = 22,
@@ -1183,6 +1440,10 @@ export enum AuditLogActionTypes {
     ROLE_CREATE = 30,
     ROLE_UPDATE = 31,
     ROLE_DELETE = 32,
+    /**
+     * Roles were reordered
+     */
+    ROLE_POSITION_UPDATE = 33,
     INVITE_CREATE = 40,
     INVITE_UPDATE = 41,
     INVITE_DELETE = 42,
@@ -1660,6 +1921,7 @@ export interface BasicMessageResponse {
     interaction_metadata?: ApplicationCommandInteractionMetadataResponse | MessageComponentInteractionMetadataResponse | ModalSubmitInteractionMetadataResponse;
     message_snapshots?: MessageSnapshotResponse[];
     lobby_member?: MessageLobbyMemberResponse;
+    actor?: UserResponse;
 }
 export function BasicMessageResponse(type: BasicMessageResponse["type"], content: BasicMessageResponse["content"], mentions: BasicMessageResponse["mentions"], mention_roles: BasicMessageResponse["mention_roles"], attachments: BasicMessageResponse["attachments"], embeds: BasicMessageResponse["embeds"], timestamp: BasicMessageResponse["timestamp"], edited_timestamp: BasicMessageResponse["edited_timestamp"], flags: BasicMessageResponse["flags"], components: BasicMessageResponse["components"], id: BasicMessageResponse["id"], channel_id: BasicMessageResponse["channel_id"], author: BasicMessageResponse["author"], pinned: BasicMessageResponse["pinned"], mention_everyone: BasicMessageResponse["mention_everyone"], tts: BasicMessageResponse["tts"], optional?: Omit<BasicMessageResponse, "type" | "content" | "mentions" | "mention_roles" | "attachments" | "embeds" | "timestamp" | "edited_timestamp" | "flags" | "components" | "id" | "channel_id" | "author" | "pinned" | "mention_everyone" | "tts">): BasicMessageResponse { return { type, content, mentions, mention_roles, attachments, embeds, timestamp, edited_timestamp, flags, components, id, channel_id, author, pinned, mention_everyone, tts, ...optional }; }
 export interface BlockMessageAction {
@@ -1991,6 +2253,7 @@ export enum ConnectedAccountProviders {
     FACEBOOK = "facebook",
     GITHUB = "github",
     INSTAGRAM = "instagram",
+    LETTERBOXD = "letterboxd",
     MASTODON = "mastodon",
     LEAGUE_OF_LEGENDS = "leagueoflegends",
     PAYPAL = "paypal",
@@ -2041,6 +2304,10 @@ export interface ContainerComponentResponse {
     spoiler: boolean;
 }
 export function ContainerComponentResponse(id: ContainerComponentResponse["id"], accent_color: ContainerComponentResponse["accent_color"], components: ContainerComponentResponse["components"], spoiler: ContainerComponentResponse["spoiler"]): ContainerComponentResponse { return { type: MessageComponentTypes.CONTAINER, id, accent_color, components, spoiler }; }
+export interface ContentScanMetadataResponse {
+    flags: number;
+}
+export function ContentScanMetadataResponse(flags: ContentScanMetadataResponse["flags"]): ContentScanMetadataResponse { return { flags }; }
 export interface CreateEntitlementRequestData {
     /**
      * ID of the SKU to grant the entitlement to
@@ -3892,6 +4159,7 @@ export interface InviteApplicationResponse {
     flags_new: string;
     bot?: UserResponse;
     slug?: string;
+    conjure_project_id?: SnowflakeType;
     vibegrations_project_id?: SnowflakeType;
     guild_id?: SnowflakeType;
     rpc_origins?: string[];
@@ -3920,6 +4188,7 @@ export interface InviteChannelResponse {
     type: ChannelTypes;
     name: string | null;
     icon?: string;
+    nsfw?: boolean;
     recipients?: InviteChannelRecipientResponse[];
 }
 export function InviteChannelResponse(id: InviteChannelResponse["id"], type: InviteChannelResponse["type"], name: InviteChannelResponse["name"], optional?: Omit<InviteChannelResponse, "id" | "type" | "name">): InviteChannelResponse { return { id, type, name, ...optional }; }
@@ -4129,7 +4398,7 @@ export function MLSpamUpsertRequestPartial(optional?: MLSpamUpsertRequestPartial
 export interface MediaGalleryComponentForMessageRequest {
     type: MessageComponentTypes.MEDIA_GALLERY;
     id?: number | null;
-    items: MediaGalleryItemRequest[];
+    items: MediaGalleryItemForMessageRequest[];
 }
 export function MediaGalleryComponentForMessageRequest(items: MediaGalleryComponentForMessageRequest["items"], optional?: Omit<MediaGalleryComponentForMessageRequest, "type" | "items">): MediaGalleryComponentForMessageRequest { return { type: MessageComponentTypes.MEDIA_GALLERY, items, ...optional }; }
 export interface MediaGalleryComponentResponse {
@@ -4138,12 +4407,12 @@ export interface MediaGalleryComponentResponse {
     items: MediaGalleryItemResponse[];
 }
 export function MediaGalleryComponentResponse(id: MediaGalleryComponentResponse["id"], items: MediaGalleryComponentResponse["items"]): MediaGalleryComponentResponse { return { type: MessageComponentTypes.MEDIA_GALLERY, id, items }; }
-export interface MediaGalleryItemRequest {
+export interface MediaGalleryItemForMessageRequest {
     description?: string | null;
     spoiler?: boolean | null;
     media: UnfurledMediaRequest;
 }
-export function MediaGalleryItemRequest(media: MediaGalleryItemRequest["media"], optional?: Omit<MediaGalleryItemRequest, "media">): MediaGalleryItemRequest { return { media, ...optional }; }
+export function MediaGalleryItemForMessageRequest(media: MediaGalleryItemForMessageRequest["media"], optional?: Omit<MediaGalleryItemForMessageRequest, "media">): MediaGalleryItemForMessageRequest { return { media, ...optional }; }
 export interface MediaGalleryItemResponse {
     media: UnfurledMediaResponse;
     description: string | null;
@@ -4410,6 +4679,13 @@ export interface MessageEditRequestPartial {
     attachments?: MessageAttachmentRequest[] | null;
 }
 export function MessageEditRequestPartial(optional?: MessageEditRequestPartial): MessageEditRequestPartial { return { ...optional }; }
+export interface MessageEmbedAudioResponse {
+    url?: string;
+    proxy_url?: `${string}:${string}`;
+    content_type?: string;
+    description?: string;
+}
+export function MessageEmbedAudioResponse(optional?: MessageEmbedAudioResponse): MessageEmbedAudioResponse { return { ...optional }; }
 export interface MessageEmbedAuthorResponse {
     name: string;
     url?: string;
@@ -4459,6 +4735,7 @@ export interface MessageEmbedResponse {
     image?: MessageEmbedImageResponse;
     thumbnail?: MessageEmbedImageResponse;
     video?: MessageEmbedVideoResponse;
+    audio?: MessageEmbedAudioResponse;
     footer?: MessageEmbedFooterResponse;
     flags?: number | null;
     components?: ContainerComponentResponse[];
@@ -4574,6 +4851,7 @@ export interface MessageResponse {
     interaction_metadata?: ApplicationCommandInteractionMetadataResponse | MessageComponentInteractionMetadataResponse | ModalSubmitInteractionMetadataResponse;
     message_snapshots?: MessageSnapshotResponse[];
     lobby_member?: MessageLobbyMemberResponse;
+    actor?: UserResponse;
     reactions?: MessageReactionResponse[];
     referenced_message?: null | BasicMessageResponse;
 }
@@ -4716,6 +4994,21 @@ export interface ModalInteractionCallbackRequestData {
     components: (ActionRowComponentForModalRequest | LabelComponentForModalRequest | TextDisplayComponentForModalRequest)[];
 }
 export function ModalInteractionCallbackRequestData(custom_id: ModalInteractionCallbackRequestData["custom_id"], title: ModalInteractionCallbackRequestData["title"], components: ModalInteractionCallbackRequestData["components"]): ModalInteractionCallbackRequestData { return { custom_id, title, components }; }
+export interface ModalSubmitInteractionData {
+    /**
+     * custom_id of the modal.
+     */
+    custom_id: string;
+    /**
+     * Components submitted within the modal.
+     */
+    components?: (ModalSubmitInteractionActionRowComponent | ModalSubmitInteractionTextDisplayComponent | ModalSubmitInteractionLabelComponent)[];
+    /**
+     * Resolved entities included in the modal submit interaction.
+     */
+    resolved?: ResolvedObjectsResponse;
+}
+export function ModalSubmitInteractionData(custom_id: ModalSubmitInteractionData["custom_id"], optional?: Omit<ModalSubmitInteractionData, "custom_id">): ModalSubmitInteractionData { return { custom_id, ...optional }; }
 export interface ModalSubmitInteractionMetadataResponse {
     id: SnowflakeType;
     type: InteractionTypes.MODAL_SUBMIT;
@@ -5225,6 +5518,13 @@ export interface PartialGuildSubscriptionIntegrationResponse {
     account: AccountResponse;
 }
 export function PartialGuildSubscriptionIntegrationResponse(id: PartialGuildSubscriptionIntegrationResponse["id"], name: PartialGuildSubscriptionIntegrationResponse["name"], account: PartialGuildSubscriptionIntegrationResponse["account"]): PartialGuildSubscriptionIntegrationResponse { return { type: IntegrationTypes.GUILD_SUBSCRIPTION, id, name, account }; }
+export interface PermissionsResponse {
+    /**
+     * The computed permissions, as a stringified bitfield
+     */
+    permissions: string;
+}
+export function PermissionsResponse(permissions: PermissionsResponse["permissions"]): PermissionsResponse { return { permissions }; }
 export enum Permissions {
     /**
      * Allows creation of instant invites
@@ -5664,6 +5964,7 @@ export interface PrivateApplicationResponse {
     flags_new: string;
     bot?: UserResponse;
     slug?: string;
+    conjure_project_id?: SnowflakeType;
     vibegrations_project_id?: SnowflakeType;
     guild_id?: SnowflakeType;
     rpc_origins?: string[];
@@ -6002,6 +6303,12 @@ export interface ResolvedObjectsResponse {
     roles?: {
         [key: string]: GuildRoleResponse;
     } | null;
+    messages?: {
+        [key: string]: BasicMessageResponse;
+    } | null;
+    attachments?: {
+        [key: string]: AttachmentResponse;
+    } | null;
 }
 export function ResolvedObjectsResponse(optional?: ResolvedObjectsResponse): ResolvedObjectsResponse { return { ...optional }; }
 export interface ResourceChannelResponse {
@@ -6026,8 +6333,14 @@ export interface RichEmbed {
     fields?: RichEmbedField[] | null;
     provider?: null | RichEmbedProvider;
     video?: null | RichEmbedVideo;
+    audio?: null | RichEmbedAudio;
 }
 export function RichEmbed(optional?: RichEmbed): RichEmbed { return { ...optional }; }
+export interface RichEmbedAudio {
+    url?: `${string}:${string}` | null;
+    description?: string | null;
+}
+export function RichEmbedAudio(optional?: RichEmbedAudio): RichEmbedAudio { return { ...optional }; }
 export interface RichEmbedAuthor {
     name?: string | null;
     url?: `${string}:${string}` | null;
@@ -6315,10 +6628,14 @@ export interface SearchMessageResponse {
     interaction_metadata?: ApplicationCommandInteractionMetadataResponse | MessageComponentInteractionMetadataResponse | ModalSubmitInteractionMetadataResponse;
     message_snapshots?: MessageSnapshotResponse[];
     lobby_member?: MessageLobbyMemberResponse;
+    actor?: UserResponse;
     reactions?: MessageReactionResponse[];
     referenced_message?: null | BasicMessageResponse;
     hit: boolean;
     restriction_count?: number;
+    author_restriction_count?: number;
+    source_author_restriction_count?: number;
+    forward_source_author_id?: SnowflakeType;
 }
 export function SearchMessageResponse(type: SearchMessageResponse["type"], content: SearchMessageResponse["content"], mentions: SearchMessageResponse["mentions"], mention_roles: SearchMessageResponse["mention_roles"], attachments: SearchMessageResponse["attachments"], embeds: SearchMessageResponse["embeds"], timestamp: SearchMessageResponse["timestamp"], edited_timestamp: SearchMessageResponse["edited_timestamp"], flags: SearchMessageResponse["flags"], components: SearchMessageResponse["components"], id: SearchMessageResponse["id"], channel_id: SearchMessageResponse["channel_id"], author: SearchMessageResponse["author"], pinned: SearchMessageResponse["pinned"], mention_everyone: SearchMessageResponse["mention_everyone"], tts: SearchMessageResponse["tts"], hit: SearchMessageResponse["hit"], optional?: Omit<SearchMessageResponse, "type" | "content" | "mentions" | "mention_roles" | "attachments" | "embeds" | "timestamp" | "edited_timestamp" | "flags" | "components" | "id" | "channel_id" | "author" | "pinned" | "mention_everyone" | "tts" | "hit">): SearchMessageResponse { return { type, content, mentions, mention_roles, attachments, embeds, timestamp, edited_timestamp, flags, components, id, channel_id, author, pinned, mention_everyone, tts, hit, ...optional }; }
 export enum SearchableEmbedType {
@@ -7024,13 +7341,17 @@ export function UnfurledMediaRequestWithAttachmentReferenceRequired(url: Unfurle
 export interface UnfurledMediaResponse {
     id: SnowflakeType;
     url: string;
-    proxy_url: string;
+    proxy_url?: string;
     width?: number | null;
     height?: number | null;
+    placeholder?: string | null;
+    placeholder_version?: number | null;
+    content_scan_metadata?: ContentScanMetadataResponse;
     content_type?: string | null;
+    flags?: number;
     attachment_id?: SnowflakeType;
 }
-export function UnfurledMediaResponse(id: UnfurledMediaResponse["id"], url: UnfurledMediaResponse["url"], proxy_url: UnfurledMediaResponse["proxy_url"], optional?: Omit<UnfurledMediaResponse, "id" | "url" | "proxy_url">): UnfurledMediaResponse { return { id, url, proxy_url, ...optional }; }
+export function UnfurledMediaResponse(id: UnfurledMediaResponse["id"], url: UnfurledMediaResponse["url"], optional?: Omit<UnfurledMediaResponse, "id" | "url">): UnfurledMediaResponse { return { id, url, ...optional }; }
 export interface UpdateApplicationUserRoleConnectionRequest {
     platform_name?: string | null;
     platform_username?: string | null;

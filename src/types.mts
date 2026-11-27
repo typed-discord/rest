@@ -1,4 +1,1002 @@
 import * as RawTypes from "./raw-types.mts";
+export interface ApplicationCommandInteractionBaseOption {
+    name: string;
+    focused?: false;
+}
+export function fromRawApplicationCommandInteractionBaseOption(src: RawTypes.ApplicationCommandInteractionBaseOption): ApplicationCommandInteractionBaseOption {
+    return {
+        name: src.name,
+        focused: src.focused
+    };
+}
+export function toRawApplicationCommandInteractionBaseOption(src: ApplicationCommandInteractionBaseOption): RawTypes.ApplicationCommandInteractionBaseOption {
+    return {
+        name: src.name,
+        focused: src.focused
+    };
+}
+export class ApplicationCommandInteractionBaseOptionBuilder implements ApplicationCommandInteractionBaseOption {
+    #name!: string;
+    #focused?: false;
+    constructor(options: {
+        name: string;
+    }) {
+        this.name = options.name;
+    }
+    get name(): string {
+        return this.#name;
+    }
+    get focused(): false | undefined {
+        return this.#focused;
+    }
+    set name(value: string) {
+        this.#name = value;
+    }
+    set focused(value: false | undefined) {
+        this.#focused = value;
+    }
+}
+export function createApplicationCommandInteractionBaseOption(name: string, focused?: false): ApplicationCommandInteractionBaseOption { return {
+    name: name,
+    focused: focused == null ? focused : false
+}; }
+export interface ApplicationCommandInteractionFocusedOption {
+    type: ApplicationCommandOptionType.STRING | ApplicationCommandOptionType.INTEGER | ApplicationCommandOptionType.NUMBER;
+    name: string;
+    value: string;
+    focused: true;
+}
+export function fromRawApplicationCommandInteractionFocusedOption(src: RawTypes.ApplicationCommandInteractionFocusedOption): ApplicationCommandInteractionFocusedOption {
+    return {
+        type: src.type,
+        name: src.name,
+        value: src.value,
+        focused: src.focused
+    };
+}
+export function toRawApplicationCommandInteractionFocusedOption(src: ApplicationCommandInteractionFocusedOption): RawTypes.ApplicationCommandInteractionFocusedOption {
+    return {
+        type: src.type,
+        name: src.name,
+        value: src.value,
+        focused: src.focused
+    };
+}
+export class ApplicationCommandInteractionFocusedOptionBuilder implements ApplicationCommandInteractionFocusedOption {
+    #type!: ApplicationCommandOptionType.STRING | ApplicationCommandOptionType.INTEGER | ApplicationCommandOptionType.NUMBER;
+    #name!: string;
+    #value!: string;
+    #focused: true = true;
+    constructor(options: {
+        type: ApplicationCommandOptionType.STRING | ApplicationCommandOptionType.INTEGER | ApplicationCommandOptionType.NUMBER;
+        name: string;
+        value: string;
+    }) {
+        this.type = options.type;
+        this.name = options.name;
+        this.value = options.value;
+    }
+    get type(): ApplicationCommandOptionType.STRING | ApplicationCommandOptionType.INTEGER | ApplicationCommandOptionType.NUMBER {
+        return this.#type;
+    }
+    get name(): string {
+        return this.#name;
+    }
+    get value(): string {
+        return this.#value;
+    }
+    get focused(): true {
+        return this.#focused;
+    }
+    set type(value: ApplicationCommandOptionType.STRING | ApplicationCommandOptionType.INTEGER | ApplicationCommandOptionType.NUMBER) {
+        this.#type = value;
+    }
+    set name(value: string) {
+        this.#name = value;
+    }
+    set value(value: string) {
+        this.#value = value;
+    }
+    set focused(value: true) {
+        this.#focused = value;
+    }
+}
+export function createApplicationCommandInteractionFocusedOption(type: ApplicationCommandOptionType.STRING | ApplicationCommandOptionType.INTEGER | ApplicationCommandOptionType.NUMBER, name: string, value: string): ApplicationCommandInteractionFocusedOption { return {
+    type: type,
+    name: name,
+    value: value,
+    focused: true
+}; }
+export interface ApplicationCommandInteractionSubcommandOption extends ApplicationCommandInteractionBaseOption {
+    type: ApplicationCommandOptionType.SUB_COMMAND;
+    options: (RawTypes.ApplicationCommandInteractionAttachmentOption | RawTypes.ApplicationCommandInteractionBooleanOption | RawTypes.ApplicationCommandInteractionChannelOption | RawTypes.ApplicationCommandInteractionIntegerOption | RawTypes.ApplicationCommandInteractionMentionableOption | RawTypes.ApplicationCommandInteractionNumberOption | RawTypes.ApplicationCommandInteractionRoleOption | RawTypes.ApplicationCommandInteractionStringOption | RawTypes.ApplicationCommandInteractionUserOption)[];
+}
+export function fromRawApplicationCommandInteractionSubcommandOption(src: RawTypes.ApplicationCommandInteractionSubcommandOption): ApplicationCommandInteractionSubcommandOption {
+    return {
+        ...fromRawApplicationCommandInteractionBaseOption(src),
+        type: src.type,
+        options: src.options
+    };
+}
+export function toRawApplicationCommandInteractionSubcommandOption(src: ApplicationCommandInteractionSubcommandOption): RawTypes.ApplicationCommandInteractionSubcommandOption {
+    return {
+        ...toRawApplicationCommandInteractionBaseOption(src),
+        type: src.type,
+        options: src.options
+    };
+}
+export interface ApplicationCommandInteractionSubcommandGroupOption extends ApplicationCommandInteractionBaseOption {
+    type: ApplicationCommandOptionType.SUB_COMMAND_GROUP;
+    options?: ApplicationCommandInteractionSubcommandOption[];
+}
+export function fromRawApplicationCommandInteractionSubcommandGroupOption(src: RawTypes.ApplicationCommandInteractionSubcommandGroupOption): ApplicationCommandInteractionSubcommandGroupOption {
+    return {
+        ...fromRawApplicationCommandInteractionBaseOption(src),
+        type: src.type,
+        options: src.options == null ? src.options : src.options.map(item => fromRawApplicationCommandInteractionSubcommandOption(item))
+    };
+}
+export function toRawApplicationCommandInteractionSubcommandGroupOption(src: ApplicationCommandInteractionSubcommandGroupOption): RawTypes.ApplicationCommandInteractionSubcommandGroupOption {
+    return {
+        ...toRawApplicationCommandInteractionBaseOption(src),
+        type: src.type,
+        options: src.options == null ? src.options : src.options.map(item => toRawApplicationCommandInteractionSubcommandOption(item))
+    };
+}
+export interface ApplicationCommandInteractionStringOption extends ApplicationCommandInteractionBaseOption {
+    type: ApplicationCommandOptionType.STRING;
+    /**
+     * The string value provided by the user.
+     */
+    value: string;
+}
+export function fromRawApplicationCommandInteractionStringOption(src: RawTypes.ApplicationCommandInteractionStringOption): ApplicationCommandInteractionStringOption {
+    return {
+        ...fromRawApplicationCommandInteractionBaseOption(src),
+        type: src.type,
+        value: src.value
+    };
+}
+export function toRawApplicationCommandInteractionStringOption(src: ApplicationCommandInteractionStringOption): RawTypes.ApplicationCommandInteractionStringOption {
+    return {
+        ...toRawApplicationCommandInteractionBaseOption(src),
+        type: src.type,
+        value: src.value
+    };
+}
+export interface ApplicationCommandInteractionIntegerOption extends ApplicationCommandInteractionBaseOption {
+    type: ApplicationCommandOptionType.INTEGER;
+    /**
+     * The integer value provided by the user.
+     */
+    value: number;
+}
+export function fromRawApplicationCommandInteractionIntegerOption(src: RawTypes.ApplicationCommandInteractionIntegerOption): ApplicationCommandInteractionIntegerOption {
+    return {
+        ...fromRawApplicationCommandInteractionBaseOption(src),
+        type: src.type,
+        value: src.value
+    };
+}
+export function toRawApplicationCommandInteractionIntegerOption(src: ApplicationCommandInteractionIntegerOption): RawTypes.ApplicationCommandInteractionIntegerOption {
+    return {
+        ...toRawApplicationCommandInteractionBaseOption(src),
+        type: src.type,
+        value: src.value
+    };
+}
+export interface ApplicationCommandInteractionBooleanOption extends ApplicationCommandInteractionBaseOption {
+    type: ApplicationCommandOptionType.BOOLEAN;
+    /**
+     * The boolean value provided by the user.
+     */
+    value: boolean;
+}
+export function fromRawApplicationCommandInteractionBooleanOption(src: RawTypes.ApplicationCommandInteractionBooleanOption): ApplicationCommandInteractionBooleanOption {
+    return {
+        ...fromRawApplicationCommandInteractionBaseOption(src),
+        type: src.type,
+        value: src.value
+    };
+}
+export function toRawApplicationCommandInteractionBooleanOption(src: ApplicationCommandInteractionBooleanOption): RawTypes.ApplicationCommandInteractionBooleanOption {
+    return {
+        ...toRawApplicationCommandInteractionBaseOption(src),
+        type: src.type,
+        value: src.value
+    };
+}
+export interface ApplicationCommandInteractionUserOption extends ApplicationCommandInteractionBaseOption {
+    type: ApplicationCommandOptionType.USER;
+    /**
+     * The ID of the user selected by the command.
+     */
+    value: SnowflakeType;
+}
+export function fromRawApplicationCommandInteractionUserOption(src: RawTypes.ApplicationCommandInteractionUserOption): ApplicationCommandInteractionUserOption {
+    return {
+        ...fromRawApplicationCommandInteractionBaseOption(src),
+        type: src.type,
+        value: src.value
+    };
+}
+export function toRawApplicationCommandInteractionUserOption(src: ApplicationCommandInteractionUserOption): RawTypes.ApplicationCommandInteractionUserOption {
+    return {
+        ...toRawApplicationCommandInteractionBaseOption(src),
+        type: src.type,
+        value: src.value
+    };
+}
+export interface ApplicationCommandInteractionChannelOption extends ApplicationCommandInteractionBaseOption {
+    type: ApplicationCommandOptionType.CHANNEL;
+    /**
+     * The ID of the channel selected by the command.
+     */
+    value: SnowflakeType;
+}
+export function fromRawApplicationCommandInteractionChannelOption(src: RawTypes.ApplicationCommandInteractionChannelOption): ApplicationCommandInteractionChannelOption {
+    return {
+        ...fromRawApplicationCommandInteractionBaseOption(src),
+        type: src.type,
+        value: src.value
+    };
+}
+export function toRawApplicationCommandInteractionChannelOption(src: ApplicationCommandInteractionChannelOption): RawTypes.ApplicationCommandInteractionChannelOption {
+    return {
+        ...toRawApplicationCommandInteractionBaseOption(src),
+        type: src.type,
+        value: src.value
+    };
+}
+export interface ApplicationCommandInteractionRoleOption extends ApplicationCommandInteractionBaseOption {
+    type: ApplicationCommandOptionType.ROLE;
+    /**
+     * The ID of the role selected by the command.
+     */
+    value: SnowflakeType;
+}
+export function fromRawApplicationCommandInteractionRoleOption(src: RawTypes.ApplicationCommandInteractionRoleOption): ApplicationCommandInteractionRoleOption {
+    return {
+        ...fromRawApplicationCommandInteractionBaseOption(src),
+        type: src.type,
+        value: src.value
+    };
+}
+export function toRawApplicationCommandInteractionRoleOption(src: ApplicationCommandInteractionRoleOption): RawTypes.ApplicationCommandInteractionRoleOption {
+    return {
+        ...toRawApplicationCommandInteractionBaseOption(src),
+        type: src.type,
+        value: src.value
+    };
+}
+export interface ApplicationCommandInteractionMentionableOption extends ApplicationCommandInteractionBaseOption {
+    type: ApplicationCommandOptionType.MENTIONABLE;
+    /**
+     * The ID of the mentionable selected by the command.
+     */
+    value: SnowflakeType;
+}
+export function fromRawApplicationCommandInteractionMentionableOption(src: RawTypes.ApplicationCommandInteractionMentionableOption): ApplicationCommandInteractionMentionableOption {
+    return {
+        ...fromRawApplicationCommandInteractionBaseOption(src),
+        type: src.type,
+        value: src.value
+    };
+}
+export function toRawApplicationCommandInteractionMentionableOption(src: ApplicationCommandInteractionMentionableOption): RawTypes.ApplicationCommandInteractionMentionableOption {
+    return {
+        ...toRawApplicationCommandInteractionBaseOption(src),
+        type: src.type,
+        value: src.value
+    };
+}
+export interface ApplicationCommandInteractionNumberOption extends ApplicationCommandInteractionBaseOption {
+    type: ApplicationCommandOptionType.NUMBER;
+    /**
+     * The numeric value provided by the user.
+     */
+    value: number;
+}
+export function fromRawApplicationCommandInteractionNumberOption(src: RawTypes.ApplicationCommandInteractionNumberOption): ApplicationCommandInteractionNumberOption {
+    return {
+        ...fromRawApplicationCommandInteractionBaseOption(src),
+        type: src.type,
+        value: src.value
+    };
+}
+export function toRawApplicationCommandInteractionNumberOption(src: ApplicationCommandInteractionNumberOption): RawTypes.ApplicationCommandInteractionNumberOption {
+    return {
+        ...toRawApplicationCommandInteractionBaseOption(src),
+        type: src.type,
+        value: src.value
+    };
+}
+export interface ApplicationCommandInteractionAttachmentOption extends ApplicationCommandInteractionBaseOption {
+    type: ApplicationCommandOptionType.ATTACHMENT;
+    /**
+     * The ID of the attachment selected by the command.
+     */
+    value: SnowflakeType;
+}
+export function fromRawApplicationCommandInteractionAttachmentOption(src: RawTypes.ApplicationCommandInteractionAttachmentOption): ApplicationCommandInteractionAttachmentOption {
+    return {
+        ...fromRawApplicationCommandInteractionBaseOption(src),
+        type: src.type,
+        value: src.value
+    };
+}
+export function toRawApplicationCommandInteractionAttachmentOption(src: ApplicationCommandInteractionAttachmentOption): RawTypes.ApplicationCommandInteractionAttachmentOption {
+    return {
+        ...toRawApplicationCommandInteractionBaseOption(src),
+        type: src.type,
+        value: src.value
+    };
+}
+export interface BaseMessageComponentInteractionData {
+    /**
+     * custom_id of the component.
+     */
+    customId: string;
+    resolved?: ResolvedObjectsResponse;
+}
+export function fromRawBaseMessageComponentInteractionData(src: RawTypes.BaseMessageComponentInteractionData): BaseMessageComponentInteractionData {
+    return {
+        customId: src.custom_id,
+        resolved: src.resolved == null ? src.resolved : fromRawResolvedObjectsResponse(src.resolved)
+    };
+}
+export function toRawBaseMessageComponentInteractionData(src: BaseMessageComponentInteractionData): RawTypes.BaseMessageComponentInteractionData {
+    return {
+        custom_id: src.customId,
+        resolved: src.resolved == null ? src.resolved : toRawResolvedObjectsResponse(src.resolved)
+    };
+}
+export class BaseMessageComponentInteractionDataBuilder implements BaseMessageComponentInteractionData {
+    /**
+     * custom_id of the component.
+     */
+    #customId!: string;
+    #resolved?: ResolvedObjectsResponse;
+    constructor(options: {
+        /**
+         * custom_id of the component.
+         */
+        customId: string;
+        resolved?: ResolvedObjectsResponse;
+    }) {
+        this.customId = options.customId;
+        this.resolved = options.resolved;
+    }
+    get customId(): string {
+        return this.#customId;
+    }
+    get resolved(): ResolvedObjectsResponse | undefined {
+        return this.#resolved;
+    }
+    set customId(value: string) {
+        this.#customId = value;
+    }
+    set resolved(value: ResolvedObjectsResponse | undefined) {
+        this.#resolved = value;
+    }
+}
+export function createBaseMessageComponentInteractionData(customId: string, resolved?: ResolvedObjectsResponse): BaseMessageComponentInteractionData { return {
+    customId: customId,
+    resolved: resolved
+}; }
+export interface ButtonMessageComponentInteractionData extends BaseMessageComponentInteractionData {
+    componentType: MessageComponentTypes.BUTTON;
+}
+export function fromRawButtonMessageComponentInteractionData(src: RawTypes.ButtonMessageComponentInteractionData): ButtonMessageComponentInteractionData {
+    return {
+        ...fromRawBaseMessageComponentInteractionData(src),
+        componentType: src.component_type
+    };
+}
+export function toRawButtonMessageComponentInteractionData(src: ButtonMessageComponentInteractionData): RawTypes.ButtonMessageComponentInteractionData {
+    return {
+        ...toRawBaseMessageComponentInteractionData(src),
+        component_type: src.componentType
+    };
+}
+export interface StringSelectMessageComponentInteractionData extends BaseMessageComponentInteractionData {
+    componentType: MessageComponentTypes.STRING_SELECT;
+    values: string[];
+}
+export function fromRawStringSelectMessageComponentInteractionData(src: RawTypes.StringSelectMessageComponentInteractionData): StringSelectMessageComponentInteractionData {
+    return {
+        ...fromRawBaseMessageComponentInteractionData(src),
+        componentType: src.component_type,
+        values: src.values
+    };
+}
+export function toRawStringSelectMessageComponentInteractionData(src: StringSelectMessageComponentInteractionData): RawTypes.StringSelectMessageComponentInteractionData {
+    return {
+        ...toRawBaseMessageComponentInteractionData(src),
+        component_type: src.componentType,
+        values: src.values
+    };
+}
+export interface UserSelectMessageComponentInteractionData extends BaseMessageComponentInteractionData {
+    componentType: MessageComponentTypes.USER_SELECT;
+    values: SnowflakeType[];
+}
+export function fromRawUserSelectMessageComponentInteractionData(src: RawTypes.UserSelectMessageComponentInteractionData): UserSelectMessageComponentInteractionData {
+    return {
+        ...fromRawBaseMessageComponentInteractionData(src),
+        componentType: src.component_type,
+        values: src.values
+    };
+}
+export function toRawUserSelectMessageComponentInteractionData(src: UserSelectMessageComponentInteractionData): RawTypes.UserSelectMessageComponentInteractionData {
+    return {
+        ...toRawBaseMessageComponentInteractionData(src),
+        component_type: src.componentType,
+        values: src.values
+    };
+}
+export interface RoleSelectMessageComponentInteractionData extends BaseMessageComponentInteractionData {
+    componentType: MessageComponentTypes.ROLE_SELECT;
+    values: SnowflakeType[];
+}
+export function fromRawRoleSelectMessageComponentInteractionData(src: RawTypes.RoleSelectMessageComponentInteractionData): RoleSelectMessageComponentInteractionData {
+    return {
+        ...fromRawBaseMessageComponentInteractionData(src),
+        componentType: src.component_type,
+        values: src.values
+    };
+}
+export function toRawRoleSelectMessageComponentInteractionData(src: RoleSelectMessageComponentInteractionData): RawTypes.RoleSelectMessageComponentInteractionData {
+    return {
+        ...toRawBaseMessageComponentInteractionData(src),
+        component_type: src.componentType,
+        values: src.values
+    };
+}
+export interface MentionableSelectMessageComponentInteractionData extends BaseMessageComponentInteractionData {
+    componentType: MessageComponentTypes.MENTIONABLE_SELECT;
+    values: SnowflakeType[];
+}
+export function fromRawMentionableSelectMessageComponentInteractionData(src: RawTypes.MentionableSelectMessageComponentInteractionData): MentionableSelectMessageComponentInteractionData {
+    return {
+        ...fromRawBaseMessageComponentInteractionData(src),
+        componentType: src.component_type,
+        values: src.values
+    };
+}
+export function toRawMentionableSelectMessageComponentInteractionData(src: MentionableSelectMessageComponentInteractionData): RawTypes.MentionableSelectMessageComponentInteractionData {
+    return {
+        ...toRawBaseMessageComponentInteractionData(src),
+        component_type: src.componentType,
+        values: src.values
+    };
+}
+export interface ChannelSelectMessageComponentInteractionData extends BaseMessageComponentInteractionData {
+    componentType: MessageComponentTypes.CHANNEL_SELECT;
+    values: SnowflakeType[];
+}
+export function fromRawChannelSelectMessageComponentInteractionData(src: RawTypes.ChannelSelectMessageComponentInteractionData): ChannelSelectMessageComponentInteractionData {
+    return {
+        ...fromRawBaseMessageComponentInteractionData(src),
+        componentType: src.component_type,
+        values: src.values
+    };
+}
+export function toRawChannelSelectMessageComponentInteractionData(src: ChannelSelectMessageComponentInteractionData): RawTypes.ChannelSelectMessageComponentInteractionData {
+    return {
+        ...toRawBaseMessageComponentInteractionData(src),
+        component_type: src.componentType,
+        values: src.values
+    };
+}
+export interface BaseApplicationCommandData {
+    /**
+     * Application command ID of the invoked command.
+     */
+    id: SnowflakeType;
+    /**
+     * Name of the invoked command.
+     */
+    name: string;
+    /**
+     * Type of the invoked command.
+     */
+    type: ApplicationCommandType;
+    /**
+     * ID of the guild the command is registered to.
+     */
+    guildId?: SnowflakeType;
+    /**
+     * Resolved entities for members, users, channels, roles, messages, and attachments.
+     */
+    resolved?: ResolvedObjectsResponse;
+}
+export function fromRawBaseApplicationCommandData(src: RawTypes.BaseApplicationCommandData): BaseApplicationCommandData {
+    return {
+        id: src.id,
+        name: src.name,
+        type: src.type,
+        guildId: src.guild_id,
+        resolved: src.resolved == null ? src.resolved : fromRawResolvedObjectsResponse(src.resolved)
+    };
+}
+export function toRawBaseApplicationCommandData(src: BaseApplicationCommandData): RawTypes.BaseApplicationCommandData {
+    return {
+        id: src.id,
+        name: src.name,
+        type: src.type,
+        guild_id: src.guildId,
+        resolved: src.resolved == null ? src.resolved : toRawResolvedObjectsResponse(src.resolved)
+    };
+}
+export class BaseApplicationCommandDataBuilder implements BaseApplicationCommandData {
+    /**
+     * Application command ID of the invoked command.
+     */
+    #id!: SnowflakeType;
+    /**
+     * Name of the invoked command.
+     */
+    #name!: string;
+    /**
+     * Type of the invoked command.
+     */
+    #type!: ApplicationCommandType;
+    /**
+     * ID of the guild the command is registered to.
+     */
+    #guildId?: SnowflakeType;
+    /**
+     * Resolved entities for members, users, channels, roles, messages, and attachments.
+     */
+    #resolved?: ResolvedObjectsResponse;
+    constructor(options: {
+        /**
+         * Application command ID of the invoked command.
+         */
+        id: SnowflakeType;
+        /**
+         * Name of the invoked command.
+         */
+        name: string;
+        /**
+         * Type of the invoked command.
+         */
+        type: ApplicationCommandType;
+        /**
+         * ID of the guild the command is registered to.
+         */
+        guildId?: SnowflakeType;
+        /**
+         * Resolved entities for members, users, channels, roles, messages, and attachments.
+         */
+        resolved?: ResolvedObjectsResponse;
+    }) {
+        this.id = options.id;
+        this.name = options.name;
+        this.type = options.type;
+        this.guildId = options.guildId;
+        this.resolved = options.resolved;
+    }
+    get id(): SnowflakeType {
+        return this.#id;
+    }
+    get name(): string {
+        return this.#name;
+    }
+    get type(): ApplicationCommandType {
+        return this.#type;
+    }
+    get guildId(): SnowflakeType | undefined {
+        return this.#guildId;
+    }
+    get resolved(): ResolvedObjectsResponse | undefined {
+        return this.#resolved;
+    }
+    set id(value: SnowflakeType) {
+        this.#id = value;
+    }
+    set name(value: string) {
+        this.#name = value;
+    }
+    set type(value: ApplicationCommandType) {
+        this.#type = value;
+    }
+    set guildId(value: SnowflakeType | undefined) {
+        this.#guildId = value;
+    }
+    set resolved(value: ResolvedObjectsResponse | undefined) {
+        this.#resolved = value;
+    }
+}
+export function createBaseApplicationCommandData(id: SnowflakeType, name: string, type: ApplicationCommandType, guildId?: SnowflakeType, resolved?: ResolvedObjectsResponse): BaseApplicationCommandData { return {
+    id: id,
+    name: name,
+    type: type,
+    guildId: guildId,
+    resolved: resolved
+}; }
+export interface SlashCommandInteractionData extends BaseApplicationCommandData {
+    type: ApplicationCommandType.CHAT;
+    /**
+     * Parameters and values provided by the user.
+     */
+    options?: (RawTypes.ApplicationCommandInteractionAttachmentOption | RawTypes.ApplicationCommandInteractionBooleanOption | RawTypes.ApplicationCommandInteractionChannelOption | RawTypes.ApplicationCommandInteractionIntegerOption | RawTypes.ApplicationCommandInteractionMentionableOption | RawTypes.ApplicationCommandInteractionNumberOption | RawTypes.ApplicationCommandInteractionRoleOption | RawTypes.ApplicationCommandInteractionStringOption | RawTypes.ApplicationCommandInteractionUserOption)[] | (RawTypes.ApplicationCommandInteractionSubcommandGroupOption | RawTypes.ApplicationCommandInteractionSubcommandOption)[];
+}
+export function fromRawSlashCommandInteractionData(src: RawTypes.SlashCommandInteractionData): SlashCommandInteractionData {
+    return {
+        ...fromRawBaseApplicationCommandData(src),
+        type: src.type,
+        options: src.options
+    };
+}
+export function toRawSlashCommandInteractionData(src: SlashCommandInteractionData): RawTypes.SlashCommandInteractionData {
+    return {
+        ...toRawBaseApplicationCommandData(src),
+        type: src.type,
+        options: src.options
+    };
+}
+export interface UserCommandInteractionData extends BaseApplicationCommandData {
+    type: ApplicationCommandType.USER;
+    /**
+     * ID of the user targeted by the user command.
+     */
+    targetId: SnowflakeType;
+}
+export function fromRawUserCommandInteractionData(src: RawTypes.UserCommandInteractionData): UserCommandInteractionData {
+    return {
+        ...fromRawBaseApplicationCommandData(src),
+        type: src.type,
+        targetId: src.target_id
+    };
+}
+export function toRawUserCommandInteractionData(src: UserCommandInteractionData): RawTypes.UserCommandInteractionData {
+    return {
+        ...toRawBaseApplicationCommandData(src),
+        type: src.type,
+        target_id: src.targetId
+    };
+}
+export interface MessageCommandInteractionData extends BaseApplicationCommandData {
+    type: ApplicationCommandType.MESSAGE;
+    /**
+     * ID of the message targeted by the message command.
+     */
+    targetId: SnowflakeType;
+}
+export function fromRawMessageCommandInteractionData(src: RawTypes.MessageCommandInteractionData): MessageCommandInteractionData {
+    return {
+        ...fromRawBaseApplicationCommandData(src),
+        type: src.type,
+        targetId: src.target_id
+    };
+}
+export function toRawMessageCommandInteractionData(src: MessageCommandInteractionData): RawTypes.MessageCommandInteractionData {
+    return {
+        ...toRawBaseApplicationCommandData(src),
+        type: src.type,
+        target_id: src.targetId
+    };
+}
+export interface ModalSubmitInteractionBaseComponent {
+    /**
+     * 32 bit integer used as an optional identifier for component.
+     */
+    id: number;
+}
+export function fromRawModalSubmitInteractionBaseComponent(src: RawTypes.ModalSubmitInteractionBaseComponent): ModalSubmitInteractionBaseComponent {
+    return {
+        id: src.id
+    };
+}
+export function toRawModalSubmitInteractionBaseComponent(src: ModalSubmitInteractionBaseComponent): RawTypes.ModalSubmitInteractionBaseComponent {
+    return {
+        id: src.id
+    };
+}
+export class ModalSubmitInteractionBaseComponentBuilder implements ModalSubmitInteractionBaseComponent {
+    /**
+     * 32 bit integer used as an optional identifier for component.
+     */
+    #id!: number;
+    constructor(options: {
+        /**
+         * 32 bit integer used as an optional identifier for component.
+         */
+        id: number;
+    }) {
+        this.id = options.id;
+    }
+    get id(): number {
+        return this.#id;
+    }
+    set id(value: number) {
+        this.#id = value;
+    }
+}
+export function createModalSubmitInteractionBaseComponent(id: number): ModalSubmitInteractionBaseComponent { return {
+    id: id
+}; }
+export interface ModalSubmitInteractionInteractiveComponent extends ModalSubmitInteractionBaseComponent {
+    /**
+     * custom_id of the interactive component.
+     */
+    customId: string;
+}
+export function fromRawModalSubmitInteractionInteractiveComponent(src: RawTypes.ModalSubmitInteractionInteractiveComponent): ModalSubmitInteractionInteractiveComponent {
+    return {
+        ...fromRawModalSubmitInteractionBaseComponent(src),
+        customId: src.custom_id
+    };
+}
+export function toRawModalSubmitInteractionInteractiveComponent(src: ModalSubmitInteractionInteractiveComponent): RawTypes.ModalSubmitInteractionInteractiveComponent {
+    return {
+        ...toRawModalSubmitInteractionBaseComponent(src),
+        custom_id: src.customId
+    };
+}
+export interface ModalSubmitInteractionActionRowComponent extends ModalSubmitInteractionBaseComponent {
+    type: MessageComponentTypes.ACTION_ROW;
+    components: ModalSubmitInteractionTextInputComponent[];
+}
+export function fromRawModalSubmitInteractionActionRowComponent(src: RawTypes.ModalSubmitInteractionActionRowComponent): ModalSubmitInteractionActionRowComponent {
+    return {
+        ...fromRawModalSubmitInteractionBaseComponent(src),
+        type: src.type,
+        components: src.components.map(item => fromRawModalSubmitInteractionTextInputComponent(item))
+    };
+}
+export function toRawModalSubmitInteractionActionRowComponent(src: ModalSubmitInteractionActionRowComponent): RawTypes.ModalSubmitInteractionActionRowComponent {
+    return {
+        ...toRawModalSubmitInteractionBaseComponent(src),
+        type: src.type,
+        components: src.components.map(item => toRawModalSubmitInteractionTextInputComponent(item))
+    };
+}
+export interface ModalSubmitInteractionStringSelectComponent extends ModalSubmitInteractionInteractiveComponent {
+    type: MessageComponentTypes.STRING_SELECT;
+    /**
+     * Values selected by the user.
+     */
+    values: string[];
+}
+export function fromRawModalSubmitInteractionStringSelectComponent(src: RawTypes.ModalSubmitInteractionStringSelectComponent): ModalSubmitInteractionStringSelectComponent {
+    return {
+        ...fromRawModalSubmitInteractionInteractiveComponent(src),
+        type: src.type,
+        values: src.values
+    };
+}
+export function toRawModalSubmitInteractionStringSelectComponent(src: ModalSubmitInteractionStringSelectComponent): RawTypes.ModalSubmitInteractionStringSelectComponent {
+    return {
+        ...toRawModalSubmitInteractionInteractiveComponent(src),
+        type: src.type,
+        values: src.values
+    };
+}
+export interface ModalSubmitInteractionTextInputComponent extends ModalSubmitInteractionInteractiveComponent {
+    type: MessageComponentTypes.TEXT_INPUT;
+    /**
+     * Text value entered by the user.
+     */
+    value: string;
+}
+export function fromRawModalSubmitInteractionTextInputComponent(src: RawTypes.ModalSubmitInteractionTextInputComponent): ModalSubmitInteractionTextInputComponent {
+    return {
+        ...fromRawModalSubmitInteractionInteractiveComponent(src),
+        type: src.type,
+        value: src.value
+    };
+}
+export function toRawModalSubmitInteractionTextInputComponent(src: ModalSubmitInteractionTextInputComponent): RawTypes.ModalSubmitInteractionTextInputComponent {
+    return {
+        ...toRawModalSubmitInteractionInteractiveComponent(src),
+        type: src.type,
+        value: src.value
+    };
+}
+export interface ModalSubmitInteractionUserSelectComponent extends ModalSubmitInteractionInteractiveComponent {
+    type: MessageComponentTypes.USER_SELECT;
+    /**
+     * User IDs selected by the user.
+     */
+    values: SnowflakeType[];
+}
+export function fromRawModalSubmitInteractionUserSelectComponent(src: RawTypes.ModalSubmitInteractionUserSelectComponent): ModalSubmitInteractionUserSelectComponent {
+    return {
+        ...fromRawModalSubmitInteractionInteractiveComponent(src),
+        type: src.type,
+        values: src.values
+    };
+}
+export function toRawModalSubmitInteractionUserSelectComponent(src: ModalSubmitInteractionUserSelectComponent): RawTypes.ModalSubmitInteractionUserSelectComponent {
+    return {
+        ...toRawModalSubmitInteractionInteractiveComponent(src),
+        type: src.type,
+        values: src.values
+    };
+}
+export interface ModalSubmitInteractionRoleSelectComponent extends ModalSubmitInteractionInteractiveComponent {
+    type: MessageComponentTypes.ROLE_SELECT;
+    /**
+     * Role IDs selected by the user.
+     */
+    values: SnowflakeType[];
+}
+export function fromRawModalSubmitInteractionRoleSelectComponent(src: RawTypes.ModalSubmitInteractionRoleSelectComponent): ModalSubmitInteractionRoleSelectComponent {
+    return {
+        ...fromRawModalSubmitInteractionInteractiveComponent(src),
+        type: src.type,
+        values: src.values
+    };
+}
+export function toRawModalSubmitInteractionRoleSelectComponent(src: ModalSubmitInteractionRoleSelectComponent): RawTypes.ModalSubmitInteractionRoleSelectComponent {
+    return {
+        ...toRawModalSubmitInteractionInteractiveComponent(src),
+        type: src.type,
+        values: src.values
+    };
+}
+export interface ModalSubmitInteractionMentionableSelectComponent extends ModalSubmitInteractionInteractiveComponent {
+    type: MessageComponentTypes.MENTIONABLE_SELECT;
+    /**
+     * Mentionable IDs selected by the user.
+     */
+    values: SnowflakeType[];
+}
+export function fromRawModalSubmitInteractionMentionableSelectComponent(src: RawTypes.ModalSubmitInteractionMentionableSelectComponent): ModalSubmitInteractionMentionableSelectComponent {
+    return {
+        ...fromRawModalSubmitInteractionInteractiveComponent(src),
+        type: src.type,
+        values: src.values
+    };
+}
+export function toRawModalSubmitInteractionMentionableSelectComponent(src: ModalSubmitInteractionMentionableSelectComponent): RawTypes.ModalSubmitInteractionMentionableSelectComponent {
+    return {
+        ...toRawModalSubmitInteractionInteractiveComponent(src),
+        type: src.type,
+        values: src.values
+    };
+}
+export interface ModalSubmitInteractionChannelSelectComponent extends ModalSubmitInteractionInteractiveComponent {
+    type: MessageComponentTypes.CHANNEL_SELECT;
+    /**
+     * Channel IDs selected by the user.
+     */
+    values: SnowflakeType[];
+}
+export function fromRawModalSubmitInteractionChannelSelectComponent(src: RawTypes.ModalSubmitInteractionChannelSelectComponent): ModalSubmitInteractionChannelSelectComponent {
+    return {
+        ...fromRawModalSubmitInteractionInteractiveComponent(src),
+        type: src.type,
+        values: src.values
+    };
+}
+export function toRawModalSubmitInteractionChannelSelectComponent(src: ModalSubmitInteractionChannelSelectComponent): RawTypes.ModalSubmitInteractionChannelSelectComponent {
+    return {
+        ...toRawModalSubmitInteractionInteractiveComponent(src),
+        type: src.type,
+        values: src.values
+    };
+}
+export interface ModalSubmitInteractionTextDisplayComponent extends ModalSubmitInteractionBaseComponent {
+    type: MessageComponentTypes.TEXT_DISPLAY;
+}
+export function fromRawModalSubmitInteractionTextDisplayComponent(src: RawTypes.ModalSubmitInteractionTextDisplayComponent): ModalSubmitInteractionTextDisplayComponent {
+    return {
+        ...fromRawModalSubmitInteractionBaseComponent(src),
+        type: src.type
+    };
+}
+export function toRawModalSubmitInteractionTextDisplayComponent(src: ModalSubmitInteractionTextDisplayComponent): RawTypes.ModalSubmitInteractionTextDisplayComponent {
+    return {
+        ...toRawModalSubmitInteractionBaseComponent(src),
+        type: src.type
+    };
+}
+export interface ModalSubmitInteractionRadioGroupComponent extends ModalSubmitInteractionInteractiveComponent {
+    type: MessageComponentTypes.RADIO_GROUP;
+    /**
+     * Selected radio button value.
+     */
+    value: string;
+}
+export function fromRawModalSubmitInteractionRadioGroupComponent(src: RawTypes.ModalSubmitInteractionRadioGroupComponent): ModalSubmitInteractionRadioGroupComponent {
+    return {
+        ...fromRawModalSubmitInteractionInteractiveComponent(src),
+        type: src.type,
+        value: src.value
+    };
+}
+export function toRawModalSubmitInteractionRadioGroupComponent(src: ModalSubmitInteractionRadioGroupComponent): RawTypes.ModalSubmitInteractionRadioGroupComponent {
+    return {
+        ...toRawModalSubmitInteractionInteractiveComponent(src),
+        type: src.type,
+        value: src.value
+    };
+}
+export interface ModalSubmitInteractionCheckboxGroupComponent extends ModalSubmitInteractionInteractiveComponent {
+    type: MessageComponentTypes.CHECKBOX_GROUP;
+    /**
+     * Checked values selected by the user.
+     */
+    values: string[];
+}
+export function fromRawModalSubmitInteractionCheckboxGroupComponent(src: RawTypes.ModalSubmitInteractionCheckboxGroupComponent): ModalSubmitInteractionCheckboxGroupComponent {
+    return {
+        ...fromRawModalSubmitInteractionInteractiveComponent(src),
+        type: src.type,
+        values: src.values
+    };
+}
+export function toRawModalSubmitInteractionCheckboxGroupComponent(src: ModalSubmitInteractionCheckboxGroupComponent): RawTypes.ModalSubmitInteractionCheckboxGroupComponent {
+    return {
+        ...toRawModalSubmitInteractionInteractiveComponent(src),
+        type: src.type,
+        values: src.values
+    };
+}
+export interface ModalSubmitInteractionCheckboxComponent extends ModalSubmitInteractionInteractiveComponent {
+    type: MessageComponentTypes.CHECKBOX;
+    /**
+     * Whether the checkbox is checked.
+     */
+    value: boolean;
+}
+export function fromRawModalSubmitInteractionCheckboxComponent(src: RawTypes.ModalSubmitInteractionCheckboxComponent): ModalSubmitInteractionCheckboxComponent {
+    return {
+        ...fromRawModalSubmitInteractionInteractiveComponent(src),
+        type: src.type,
+        value: src.value
+    };
+}
+export function toRawModalSubmitInteractionCheckboxComponent(src: ModalSubmitInteractionCheckboxComponent): RawTypes.ModalSubmitInteractionCheckboxComponent {
+    return {
+        ...toRawModalSubmitInteractionInteractiveComponent(src),
+        type: src.type,
+        value: src.value
+    };
+}
+export interface ModalSubmitInteractionLabelComponent extends ModalSubmitInteractionBaseComponent {
+    type: MessageComponentTypes.LABEL;
+    component: RawTypes.ModalSubmitInteractionStringSelectComponent | RawTypes.ModalSubmitInteractionTextInputComponent | RawTypes.ModalSubmitInteractionUserSelectComponent | RawTypes.ModalSubmitInteractionRoleSelectComponent | RawTypes.ModalSubmitInteractionMentionableSelectComponent | RawTypes.ModalSubmitInteractionChannelSelectComponent | RawTypes.ModalSubmitInteractionAttachmentComponent | RawTypes.ModalSubmitInteractionRadioGroupComponent | RawTypes.ModalSubmitInteractionCheckboxGroupComponent | RawTypes.ModalSubmitInteractionCheckboxComponent;
+}
+export function fromRawModalSubmitInteractionLabelComponent(src: RawTypes.ModalSubmitInteractionLabelComponent): ModalSubmitInteractionLabelComponent {
+    return {
+        ...fromRawModalSubmitInteractionBaseComponent(src),
+        type: src.type,
+        component: src.component
+    };
+}
+export function toRawModalSubmitInteractionLabelComponent(src: ModalSubmitInteractionLabelComponent): RawTypes.ModalSubmitInteractionLabelComponent {
+    return {
+        ...toRawModalSubmitInteractionBaseComponent(src),
+        type: src.type,
+        component: src.component
+    };
+}
+export interface ModalSubmitInteractionAttachmentComponent extends ModalSubmitInteractionInteractiveComponent {
+    type: MessageComponentTypes.FILE_UPLOAD;
+    /**
+     * Attachment IDs selected by the user.
+     */
+    values: SnowflakeType[];
+}
+export function fromRawModalSubmitInteractionAttachmentComponent(src: RawTypes.ModalSubmitInteractionAttachmentComponent): ModalSubmitInteractionAttachmentComponent {
+    return {
+        ...fromRawModalSubmitInteractionInteractiveComponent(src),
+        type: src.type,
+        values: src.values
+    };
+}
+export function toRawModalSubmitInteractionAttachmentComponent(src: ModalSubmitInteractionAttachmentComponent): RawTypes.ModalSubmitInteractionAttachmentComponent {
+    return {
+        ...toRawModalSubmitInteractionInteractiveComponent(src),
+        type: src.type,
+        values: src.values
+    };
+}
 export interface AccessTokenResponse {
     accessToken: string;
     expiresIn: number;
@@ -5220,7 +6218,833 @@ export enum ApplicationExplicitContentFilterTypes {
      */
     ALWAYS = 1
 }
-export interface ApplicationFormPartial {
+export enum ApplicationIdentityProviderAuthType {
+    OIDC = "OIDC",
+    EPIC_ONLINE_SERVICES_ACCESS_TOKEN = "EPIC_ONLINE_SERVICES_ACCESS_TOKEN",
+    EPIC_ONLINE_SERVICES_ID_TOKEN = "EPIC_ONLINE_SERVICES_ID_TOKEN",
+    STEAM_SESSION_TICKET = "STEAM_SESSION_TICKET",
+    UNITY_SERVICES_ID_TOKEN = "UNITY_SERVICES_ID_TOKEN",
+    DISCORD_BOT_ISSUED_ACCESS_TOKEN = "DISCORD_BOT_ISSUED_ACCESS_TOKEN",
+    APPLE_ID_TOKEN = "APPLE_ID_TOKEN",
+    PLAYSTATION_NETWORK_ID_TOKEN = "PLAYSTATION_NETWORK_ID_TOKEN"
+}
+export interface ApplicationIncomingWebhookResponse {
+    applicationId: null | SnowflakeType;
+    avatar: string | null;
+    channelId: null | SnowflakeType;
+    guildId?: null | SnowflakeType;
+    id: SnowflakeType;
+    name: string;
+    type: WebhookTypes.APPLICATION_INCOMING;
+    user?: UserResponse;
+}
+export function fromRawApplicationIncomingWebhookResponse(src: RawTypes.ApplicationIncomingWebhookResponse): ApplicationIncomingWebhookResponse {
+    return {
+        applicationId: src.application_id,
+        avatar: src.avatar,
+        channelId: src.channel_id,
+        guildId: src.guild_id,
+        id: src.id,
+        name: src.name,
+        type: src.type,
+        user: src.user == null ? src.user : fromRawUserResponse(src.user)
+    };
+}
+export function toRawApplicationIncomingWebhookResponse(src: ApplicationIncomingWebhookResponse): RawTypes.ApplicationIncomingWebhookResponse {
+    return {
+        application_id: src.applicationId,
+        avatar: src.avatar,
+        channel_id: src.channelId,
+        guild_id: src.guildId,
+        id: src.id,
+        name: src.name,
+        type: src.type,
+        user: src.user == null ? src.user : toRawUserResponse(src.user)
+    };
+}
+export class ApplicationIncomingWebhookResponseBuilder implements ApplicationIncomingWebhookResponse {
+    #applicationId!: null | SnowflakeType;
+    #avatar!: string | null;
+    #channelId!: null | SnowflakeType;
+    #guildId?: null | SnowflakeType;
+    #id!: SnowflakeType;
+    #name!: string;
+    #type: WebhookTypes.APPLICATION_INCOMING = WebhookTypes.APPLICATION_INCOMING;
+    #user?: UserResponse;
+    constructor(options: {
+        applicationId: null | SnowflakeType;
+        avatar: string | null;
+        channelId: null | SnowflakeType;
+        guildId?: null | SnowflakeType;
+        id: SnowflakeType;
+        name: string;
+        user?: UserResponse;
+    }) {
+        this.applicationId = options.applicationId;
+        this.avatar = options.avatar;
+        this.channelId = options.channelId;
+        this.guildId = options.guildId;
+        this.id = options.id;
+        this.name = options.name;
+        this.user = options.user;
+    }
+    get applicationId(): null | SnowflakeType {
+        return this.#applicationId;
+    }
+    get avatar(): string | null {
+        return this.#avatar;
+    }
+    get channelId(): null | SnowflakeType {
+        return this.#channelId;
+    }
+    get guildId(): (null | SnowflakeType) | undefined {
+        return this.#guildId;
+    }
+    get id(): SnowflakeType {
+        return this.#id;
+    }
+    get name(): string {
+        return this.#name;
+    }
+    get type(): WebhookTypes.APPLICATION_INCOMING {
+        return this.#type;
+    }
+    get user(): UserResponse | undefined {
+        return this.#user;
+    }
+    set applicationId(value: null | SnowflakeType) {
+        this.#applicationId = value;
+    }
+    set avatar(value: string | null) {
+        this.#avatar = value;
+    }
+    set channelId(value: null | SnowflakeType) {
+        this.#channelId = value;
+    }
+    set guildId(value: (null | SnowflakeType) | undefined) {
+        this.#guildId = value;
+    }
+    set id(value: SnowflakeType) {
+        this.#id = value;
+    }
+    set name(value: string) {
+        this.#name = value;
+    }
+    set type(value: WebhookTypes.APPLICATION_INCOMING) {
+        this.#type = value;
+    }
+    set user(value: UserResponse | undefined) {
+        this.#user = value;
+    }
+}
+export function createApplicationIncomingWebhookResponse(applicationId: null | SnowflakeType, avatar: string | null, channelId: null | SnowflakeType, id: SnowflakeType, name: string, guildId?: null | SnowflakeType, user?: UserResponse): ApplicationIncomingWebhookResponse { return {
+    applicationId: applicationId,
+    avatar: avatar,
+    channelId: channelId,
+    id: id,
+    name: name,
+    type: WebhookTypes.APPLICATION_INCOMING,
+    guildId: guildId,
+    user: user
+}; }
+export enum ApplicationIntegrationType {
+    /**
+     * For Guild install.
+     */
+    GUILD_INSTALL = 0,
+    /**
+     * For User install.
+     */
+    USER_INSTALL = 1
+}
+export interface ApplicationIntegrationTypeConfiguration {
+    oauth2InstallParams?: null | ApplicationOAuth2InstallParams;
+}
+export function fromRawApplicationIntegrationTypeConfiguration(src: RawTypes.ApplicationIntegrationTypeConfiguration): ApplicationIntegrationTypeConfiguration {
+    return {
+        oauth2InstallParams: src.oauth2_install_params == null ? src.oauth2_install_params : fromRawApplicationOAuth2InstallParams(src.oauth2_install_params)
+    };
+}
+export function toRawApplicationIntegrationTypeConfiguration(src: ApplicationIntegrationTypeConfiguration): RawTypes.ApplicationIntegrationTypeConfiguration {
+    return {
+        oauth2_install_params: src.oauth2InstallParams == null ? src.oauth2InstallParams : toRawApplicationOAuth2InstallParams(src.oauth2InstallParams)
+    };
+}
+export class ApplicationIntegrationTypeConfigurationBuilder implements ApplicationIntegrationTypeConfiguration {
+    #oauth2InstallParams?: null | ApplicationOAuth2InstallParams;
+    constructor(options: {
+        oauth2InstallParams?: null | ApplicationOAuth2InstallParams;
+    }) {
+        this.oauth2InstallParams = options.oauth2InstallParams;
+    }
+    get oauth2InstallParams(): (null | ApplicationOAuth2InstallParams) | undefined {
+        return this.#oauth2InstallParams;
+    }
+    set oauth2InstallParams(value: (null | ApplicationOAuth2InstallParams) | undefined) {
+        this.#oauth2InstallParams = value;
+    }
+}
+export function createApplicationIntegrationTypeConfiguration(oauth2InstallParams?: null | ApplicationOAuth2InstallParams): ApplicationIntegrationTypeConfiguration { return {
+    oauth2InstallParams: oauth2InstallParams
+}; }
+export interface ApplicationIntegrationTypeConfigurationResponse {
+    oauth2InstallParams?: ApplicationOAuth2InstallParamsResponse;
+}
+export function fromRawApplicationIntegrationTypeConfigurationResponse(src: RawTypes.ApplicationIntegrationTypeConfigurationResponse): ApplicationIntegrationTypeConfigurationResponse {
+    return {
+        oauth2InstallParams: src.oauth2_install_params == null ? src.oauth2_install_params : fromRawApplicationOAuth2InstallParamsResponse(src.oauth2_install_params)
+    };
+}
+export function toRawApplicationIntegrationTypeConfigurationResponse(src: ApplicationIntegrationTypeConfigurationResponse): RawTypes.ApplicationIntegrationTypeConfigurationResponse {
+    return {
+        oauth2_install_params: src.oauth2InstallParams == null ? src.oauth2InstallParams : toRawApplicationOAuth2InstallParamsResponse(src.oauth2InstallParams)
+    };
+}
+export class ApplicationIntegrationTypeConfigurationResponseBuilder implements ApplicationIntegrationTypeConfigurationResponse {
+    #oauth2InstallParams?: ApplicationOAuth2InstallParamsResponse;
+    constructor(options: {
+        oauth2InstallParams?: ApplicationOAuth2InstallParamsResponse;
+    }) {
+        this.oauth2InstallParams = options.oauth2InstallParams;
+    }
+    get oauth2InstallParams(): ApplicationOAuth2InstallParamsResponse | undefined {
+        return this.#oauth2InstallParams;
+    }
+    set oauth2InstallParams(value: ApplicationOAuth2InstallParamsResponse | undefined) {
+        this.#oauth2InstallParams = value;
+    }
+}
+export function createApplicationIntegrationTypeConfigurationResponse(oauth2InstallParams?: ApplicationOAuth2InstallParamsResponse): ApplicationIntegrationTypeConfigurationResponse { return {
+    oauth2InstallParams: oauth2InstallParams
+}; }
+export interface ApplicationOAuth2InstallParams {
+    scopes?: Set<OAuth2Scopes.APPLICATIONS_COMMANDS | OAuth2Scopes.BOT> | null;
+    permissions?: number | null;
+}
+export function fromRawApplicationOAuth2InstallParams(src: RawTypes.ApplicationOAuth2InstallParams): ApplicationOAuth2InstallParams {
+    return {
+        scopes: src.scopes == null ? src.scopes : new Set(src.scopes),
+        permissions: src.permissions
+    };
+}
+export function toRawApplicationOAuth2InstallParams(src: ApplicationOAuth2InstallParams): RawTypes.ApplicationOAuth2InstallParams {
+    return {
+        scopes: src.scopes == null ? src.scopes : [...src.scopes],
+        permissions: src.permissions
+    };
+}
+export class ApplicationOAuth2InstallParamsBuilder implements ApplicationOAuth2InstallParams {
+    #scopes?: Set<OAuth2Scopes.APPLICATIONS_COMMANDS | OAuth2Scopes.BOT> | null;
+    #permissions?: number | null;
+    constructor(options: {
+        scopes?: (Set<OAuth2Scopes.APPLICATIONS_COMMANDS | OAuth2Scopes.BOT> | (OAuth2Scopes.APPLICATIONS_COMMANDS | OAuth2Scopes.BOT)[]) | null;
+        permissions?: number | null;
+    }) {
+        this.scopes = options.scopes;
+        this.permissions = options.permissions;
+    }
+    get scopes(): (Set<OAuth2Scopes.APPLICATIONS_COMMANDS | OAuth2Scopes.BOT> | null) | undefined {
+        return this.#scopes;
+    }
+    get permissions(): (number | null) | undefined {
+        return this.#permissions;
+    }
+    set scopes(value: ((Set<OAuth2Scopes.APPLICATIONS_COMMANDS | OAuth2Scopes.BOT> | (OAuth2Scopes.APPLICATIONS_COMMANDS | OAuth2Scopes.BOT)[]) | null) | undefined) {
+        this.#scopes = value == null ? value : new Set(value);
+    }
+    set permissions(value: (number | null) | undefined) {
+        this.#permissions = value;
+    }
+}
+export function createApplicationOAuth2InstallParams(scopes?: (Set<OAuth2Scopes.APPLICATIONS_COMMANDS | OAuth2Scopes.BOT> | (OAuth2Scopes.APPLICATIONS_COMMANDS | OAuth2Scopes.BOT)[]) | null, permissions?: number | null): ApplicationOAuth2InstallParams { return {
+    scopes: scopes == null ? scopes : new Set(scopes),
+    permissions: permissions
+}; }
+export interface ApplicationOAuth2InstallParamsResponse {
+    scopes: Set<OAuth2Scopes.APPLICATIONS_COMMANDS | OAuth2Scopes.BOT>;
+    permissions: string;
+}
+export function fromRawApplicationOAuth2InstallParamsResponse(src: RawTypes.ApplicationOAuth2InstallParamsResponse): ApplicationOAuth2InstallParamsResponse {
+    return {
+        scopes: new Set(src.scopes),
+        permissions: src.permissions
+    };
+}
+export function toRawApplicationOAuth2InstallParamsResponse(src: ApplicationOAuth2InstallParamsResponse): RawTypes.ApplicationOAuth2InstallParamsResponse {
+    return {
+        scopes: [...src.scopes],
+        permissions: src.permissions
+    };
+}
+export class ApplicationOAuth2InstallParamsResponseBuilder implements ApplicationOAuth2InstallParamsResponse {
+    #scopes!: Set<OAuth2Scopes.APPLICATIONS_COMMANDS | OAuth2Scopes.BOT>;
+    #permissions!: string;
+    constructor(options: {
+        scopes: Set<OAuth2Scopes.APPLICATIONS_COMMANDS | OAuth2Scopes.BOT> | (OAuth2Scopes.APPLICATIONS_COMMANDS | OAuth2Scopes.BOT)[];
+        permissions: string;
+    }) {
+        this.scopes = options.scopes;
+        this.permissions = options.permissions;
+    }
+    get scopes(): Set<OAuth2Scopes.APPLICATIONS_COMMANDS | OAuth2Scopes.BOT> {
+        return this.#scopes;
+    }
+    get permissions(): string {
+        return this.#permissions;
+    }
+    set scopes(value: Set<OAuth2Scopes.APPLICATIONS_COMMANDS | OAuth2Scopes.BOT> | (OAuth2Scopes.APPLICATIONS_COMMANDS | OAuth2Scopes.BOT)[]) {
+        this.#scopes = new Set(value);
+    }
+    set permissions(value: string) {
+        this.#permissions = value;
+    }
+}
+export function createApplicationOAuth2InstallParamsResponse(scopes: Set<OAuth2Scopes.APPLICATIONS_COMMANDS | OAuth2Scopes.BOT> | (OAuth2Scopes.APPLICATIONS_COMMANDS | OAuth2Scopes.BOT)[], permissions: string): ApplicationOAuth2InstallParamsResponse { return {
+    scopes: new Set(scopes),
+    permissions: permissions
+}; }
+export interface ApplicationResponse {
+    id: SnowflakeType;
+    name: string;
+    icon: string | null;
+    description: string;
+    type: null | ApplicationTypes;
+    coverImage?: string;
+    primarySkuId?: SnowflakeType;
+    flags: number;
+    flagsNew: string;
+    bot?: UserResponse;
+    slug?: string;
+    conjureProjectId?: SnowflakeType;
+    vibegrationsProjectId?: SnowflakeType;
+    guildId?: SnowflakeType;
+    rpcOrigins?: string[];
+    botPublic?: boolean;
+    botRequireCodeGrant?: boolean;
+    termsOfServiceUrl?: URL;
+    privacyPolicyUrl?: URL;
+    customInstallUrl?: URL;
+    installParams?: ApplicationOAuth2InstallParamsResponse;
+    integrationTypesConfig?: Map<string, ApplicationIntegrationTypeConfigurationResponse>;
+    verifyKey: string;
+    maxParticipants?: number | null;
+    tags?: Set<string>;
+}
+export function fromRawApplicationResponse(src: RawTypes.ApplicationResponse): ApplicationResponse {
+    return {
+        id: src.id,
+        name: src.name,
+        icon: src.icon,
+        description: src.description,
+        type: src.type,
+        coverImage: src.cover_image,
+        primarySkuId: src.primary_sku_id,
+        flags: src.flags,
+        flagsNew: src.flags_new,
+        bot: src.bot == null ? src.bot : fromRawUserResponse(src.bot),
+        slug: src.slug,
+        conjureProjectId: src.conjure_project_id,
+        vibegrationsProjectId: src.vibegrations_project_id,
+        guildId: src.guild_id,
+        rpcOrigins: src.rpc_origins,
+        botPublic: src.bot_public,
+        botRequireCodeGrant: src.bot_require_code_grant,
+        termsOfServiceUrl: src.terms_of_service_url == null ? src.terms_of_service_url : new URL(src.terms_of_service_url),
+        privacyPolicyUrl: src.privacy_policy_url == null ? src.privacy_policy_url : new URL(src.privacy_policy_url),
+        customInstallUrl: src.custom_install_url == null ? src.custom_install_url : new URL(src.custom_install_url),
+        installParams: src.install_params == null ? src.install_params : fromRawApplicationOAuth2InstallParamsResponse(src.install_params),
+        integrationTypesConfig: src.integration_types_config == null ? src.integration_types_config : new Map(Object.entries(src.integration_types_config).map(([key, value]) => [key, fromRawApplicationIntegrationTypeConfigurationResponse(value)])),
+        verifyKey: src.verify_key,
+        maxParticipants: src.max_participants,
+        tags: src.tags == null ? src.tags : new Set(src.tags)
+    };
+}
+export function toRawApplicationResponse(src: ApplicationResponse): RawTypes.ApplicationResponse {
+    return {
+        id: src.id,
+        name: src.name,
+        icon: src.icon,
+        description: src.description,
+        type: src.type,
+        cover_image: src.coverImage,
+        primary_sku_id: src.primarySkuId,
+        flags: src.flags,
+        flags_new: src.flagsNew,
+        bot: src.bot == null ? src.bot : toRawUserResponse(src.bot),
+        slug: src.slug,
+        conjure_project_id: src.conjureProjectId,
+        vibegrations_project_id: src.vibegrationsProjectId,
+        guild_id: src.guildId,
+        rpc_origins: src.rpcOrigins,
+        bot_public: src.botPublic,
+        bot_require_code_grant: src.botRequireCodeGrant,
+        terms_of_service_url: src.termsOfServiceUrl == null ? src.termsOfServiceUrl : src.termsOfServiceUrl.toString() as `${string}:${string}`,
+        privacy_policy_url: src.privacyPolicyUrl == null ? src.privacyPolicyUrl : src.privacyPolicyUrl.toString() as `${string}:${string}`,
+        custom_install_url: src.customInstallUrl == null ? src.customInstallUrl : src.customInstallUrl.toString() as `${string}:${string}`,
+        install_params: src.installParams == null ? src.installParams : toRawApplicationOAuth2InstallParamsResponse(src.installParams),
+        integration_types_config: src.integrationTypesConfig == null ? src.integrationTypesConfig : Object.fromEntries([...src.integrationTypesConfig].map(([key, value]) => [key, toRawApplicationIntegrationTypeConfigurationResponse(value)])),
+        verify_key: src.verifyKey,
+        max_participants: src.maxParticipants,
+        tags: src.tags == null ? src.tags : [...src.tags]
+    };
+}
+export class ApplicationResponseBuilder implements ApplicationResponse {
+    #id!: SnowflakeType;
+    #name!: string;
+    #icon!: string | null;
+    #description!: string;
+    #type!: null | ApplicationTypes;
+    #coverImage?: string;
+    #primarySkuId?: SnowflakeType;
+    #flags!: number;
+    #flagsNew!: string;
+    #bot?: UserResponse;
+    #slug?: string;
+    #conjureProjectId?: SnowflakeType;
+    #vibegrationsProjectId?: SnowflakeType;
+    #guildId?: SnowflakeType;
+    #rpcOrigins?: string[];
+    #botPublic?: boolean;
+    #botRequireCodeGrant?: boolean;
+    #termsOfServiceUrl?: URL;
+    #privacyPolicyUrl?: URL;
+    #customInstallUrl?: URL;
+    #installParams?: ApplicationOAuth2InstallParamsResponse;
+    #integrationTypesConfig?: Map<string, ApplicationIntegrationTypeConfigurationResponse>;
+    #verifyKey!: string;
+    #maxParticipants?: number | null;
+    #tags?: Set<string>;
+    constructor(options: {
+        id: SnowflakeType;
+        name: string;
+        icon: string | null;
+        description: string;
+        type: null | ApplicationTypes;
+        coverImage?: string;
+        primarySkuId?: SnowflakeType;
+        flags: number;
+        flagsNew: string;
+        bot?: UserResponse;
+        slug?: string;
+        conjureProjectId?: SnowflakeType;
+        vibegrationsProjectId?: SnowflakeType;
+        guildId?: SnowflakeType;
+        rpcOrigins?: string[];
+        botPublic?: boolean;
+        botRequireCodeGrant?: boolean;
+        termsOfServiceUrl?: URL | `${string}:${string}`;
+        privacyPolicyUrl?: URL | `${string}:${string}`;
+        customInstallUrl?: URL | `${string}:${string}`;
+        installParams?: ApplicationOAuth2InstallParamsResponse;
+        integrationTypesConfig?: Map<string, ApplicationIntegrationTypeConfigurationResponse> | {
+            [key: string]: RawTypes.ApplicationIntegrationTypeConfigurationResponse;
+        };
+        verifyKey: string;
+        maxParticipants?: number | null;
+        tags?: Set<string> | string[];
+    }) {
+        this.id = options.id;
+        this.name = options.name;
+        this.icon = options.icon;
+        this.description = options.description;
+        this.type = options.type;
+        this.coverImage = options.coverImage;
+        this.primarySkuId = options.primarySkuId;
+        this.flags = options.flags;
+        this.flagsNew = options.flagsNew;
+        this.bot = options.bot;
+        this.slug = options.slug;
+        this.conjureProjectId = options.conjureProjectId;
+        this.vibegrationsProjectId = options.vibegrationsProjectId;
+        this.guildId = options.guildId;
+        this.rpcOrigins = options.rpcOrigins;
+        this.botPublic = options.botPublic;
+        this.botRequireCodeGrant = options.botRequireCodeGrant;
+        this.termsOfServiceUrl = options.termsOfServiceUrl;
+        this.privacyPolicyUrl = options.privacyPolicyUrl;
+        this.customInstallUrl = options.customInstallUrl;
+        this.installParams = options.installParams;
+        this.integrationTypesConfig = options.integrationTypesConfig;
+        this.verifyKey = options.verifyKey;
+        this.maxParticipants = options.maxParticipants;
+        this.tags = options.tags;
+    }
+    get id(): SnowflakeType {
+        return this.#id;
+    }
+    get name(): string {
+        return this.#name;
+    }
+    get icon(): string | null {
+        return this.#icon;
+    }
+    get description(): string {
+        return this.#description;
+    }
+    get type(): null | ApplicationTypes {
+        return this.#type;
+    }
+    get coverImage(): string | undefined {
+        return this.#coverImage;
+    }
+    get primarySkuId(): SnowflakeType | undefined {
+        return this.#primarySkuId;
+    }
+    get flags(): number {
+        return this.#flags;
+    }
+    get flagsNew(): string {
+        return this.#flagsNew;
+    }
+    get bot(): UserResponse | undefined {
+        return this.#bot;
+    }
+    get slug(): string | undefined {
+        return this.#slug;
+    }
+    get conjureProjectId(): SnowflakeType | undefined {
+        return this.#conjureProjectId;
+    }
+    get vibegrationsProjectId(): SnowflakeType | undefined {
+        return this.#vibegrationsProjectId;
+    }
+    get guildId(): SnowflakeType | undefined {
+        return this.#guildId;
+    }
+    get rpcOrigins(): string[] | undefined {
+        return this.#rpcOrigins;
+    }
+    get botPublic(): boolean | undefined {
+        return this.#botPublic;
+    }
+    get botRequireCodeGrant(): boolean | undefined {
+        return this.#botRequireCodeGrant;
+    }
+    get termsOfServiceUrl(): URL | undefined {
+        return this.#termsOfServiceUrl;
+    }
+    get privacyPolicyUrl(): URL | undefined {
+        return this.#privacyPolicyUrl;
+    }
+    get customInstallUrl(): URL | undefined {
+        return this.#customInstallUrl;
+    }
+    get installParams(): ApplicationOAuth2InstallParamsResponse | undefined {
+        return this.#installParams;
+    }
+    get integrationTypesConfig(): Map<string, ApplicationIntegrationTypeConfigurationResponse> | undefined {
+        return this.#integrationTypesConfig;
+    }
+    get verifyKey(): string {
+        return this.#verifyKey;
+    }
+    get maxParticipants(): (number | null) | undefined {
+        return this.#maxParticipants;
+    }
+    get tags(): Set<string> | undefined {
+        return this.#tags;
+    }
+    set id(value: SnowflakeType) {
+        this.#id = value;
+    }
+    set name(value: string) {
+        this.#name = value;
+    }
+    set icon(value: string | null) {
+        this.#icon = value;
+    }
+    set description(value: string) {
+        this.#description = value;
+    }
+    set type(value: null | ApplicationTypes) {
+        this.#type = value;
+    }
+    set coverImage(value: string | undefined) {
+        this.#coverImage = value;
+    }
+    set primarySkuId(value: SnowflakeType | undefined) {
+        this.#primarySkuId = value;
+    }
+    set flags(value: number) {
+        this.#flags = value;
+    }
+    set flagsNew(value: string) {
+        this.#flagsNew = value;
+    }
+    set bot(value: UserResponse | undefined) {
+        this.#bot = value;
+    }
+    set slug(value: string | undefined) {
+        this.#slug = value;
+    }
+    set conjureProjectId(value: SnowflakeType | undefined) {
+        this.#conjureProjectId = value;
+    }
+    set vibegrationsProjectId(value: SnowflakeType | undefined) {
+        this.#vibegrationsProjectId = value;
+    }
+    set guildId(value: SnowflakeType | undefined) {
+        this.#guildId = value;
+    }
+    set rpcOrigins(value: string[] | undefined) {
+        this.#rpcOrigins = value;
+    }
+    set botPublic(value: boolean | undefined) {
+        this.#botPublic = value;
+    }
+    set botRequireCodeGrant(value: boolean | undefined) {
+        this.#botRequireCodeGrant = value;
+    }
+    set termsOfServiceUrl(value: (URL | `${string}:${string}`) | undefined) {
+        this.#termsOfServiceUrl = value == null ? value : new URL(value);
+    }
+    set privacyPolicyUrl(value: (URL | `${string}:${string}`) | undefined) {
+        this.#privacyPolicyUrl = value == null ? value : new URL(value);
+    }
+    set customInstallUrl(value: (URL | `${string}:${string}`) | undefined) {
+        this.#customInstallUrl = value == null ? value : new URL(value);
+    }
+    set installParams(value: ApplicationOAuth2InstallParamsResponse | undefined) {
+        this.#installParams = value;
+    }
+    set integrationTypesConfig(value: (Map<string, ApplicationIntegrationTypeConfigurationResponse> | {
+        [key: string]: RawTypes.ApplicationIntegrationTypeConfigurationResponse;
+    }) | undefined) {
+        this.#integrationTypesConfig = value == null ? value : value instanceof Map ? value : new Map(Object.entries(value).map(([key, value]) => [key, fromRawApplicationIntegrationTypeConfigurationResponse(value)]));
+    }
+    set verifyKey(value: string) {
+        this.#verifyKey = value;
+    }
+    set maxParticipants(value: (number | null) | undefined) {
+        this.#maxParticipants = value;
+    }
+    set tags(value: (Set<string> | string[]) | undefined) {
+        this.#tags = value == null ? value : new Set(value);
+    }
+}
+export function createApplicationResponse(id: SnowflakeType, name: string, icon: string | null, description: string, type: null | ApplicationTypes, flags: number, flagsNew: string, verifyKey: string, coverImage?: string, primarySkuId?: SnowflakeType, bot?: UserResponse, slug?: string, conjureProjectId?: SnowflakeType, vibegrationsProjectId?: SnowflakeType, guildId?: SnowflakeType, rpcOrigins?: string[], botPublic?: boolean, botRequireCodeGrant?: boolean, termsOfServiceUrl?: URL | `${string}:${string}`, privacyPolicyUrl?: URL | `${string}:${string}`, customInstallUrl?: URL | `${string}:${string}`, installParams?: ApplicationOAuth2InstallParamsResponse, integrationTypesConfig?: Map<string, ApplicationIntegrationTypeConfigurationResponse> | {
+    [key: string]: RawTypes.ApplicationIntegrationTypeConfigurationResponse;
+}, maxParticipants?: number | null, tags?: Set<string> | string[]): ApplicationResponse { return {
+    id: id,
+    name: name,
+    icon: icon,
+    description: description,
+    type: type,
+    flags: flags,
+    flagsNew: flagsNew,
+    verifyKey: verifyKey,
+    coverImage: coverImage,
+    primarySkuId: primarySkuId,
+    bot: bot,
+    slug: slug,
+    conjureProjectId: conjureProjectId,
+    vibegrationsProjectId: vibegrationsProjectId,
+    guildId: guildId,
+    rpcOrigins: rpcOrigins,
+    botPublic: botPublic,
+    botRequireCodeGrant: botRequireCodeGrant,
+    termsOfServiceUrl: termsOfServiceUrl == null ? termsOfServiceUrl : new URL(termsOfServiceUrl),
+    privacyPolicyUrl: privacyPolicyUrl == null ? privacyPolicyUrl : new URL(privacyPolicyUrl),
+    customInstallUrl: customInstallUrl == null ? customInstallUrl : new URL(customInstallUrl),
+    installParams: installParams,
+    integrationTypesConfig: integrationTypesConfig == null ? integrationTypesConfig : integrationTypesConfig instanceof Map ? integrationTypesConfig : new Map(Object.entries(integrationTypesConfig).map(([key, value]) => [key, fromRawApplicationIntegrationTypeConfigurationResponse(value)])),
+    maxParticipants: maxParticipants,
+    tags: tags == null ? tags : new Set(tags)
+}; }
+export interface ApplicationRoleConnectionsMetadataItemRequest {
+    type: MetadataItemTypes;
+    key: string;
+    name: string;
+    nameLocalizations?: null | NameLocalizations;
+    description: string;
+    descriptionLocalizations?: null | DescriptionLocalizations;
+}
+export function fromRawApplicationRoleConnectionsMetadataItemRequest(src: RawTypes.ApplicationRoleConnectionsMetadataItemRequest): ApplicationRoleConnectionsMetadataItemRequest {
+    return {
+        type: src.type,
+        key: src.key,
+        name: src.name,
+        nameLocalizations: src.name_localizations == null ? src.name_localizations : fromRawNameLocalizations(src.name_localizations),
+        description: src.description,
+        descriptionLocalizations: src.description_localizations == null ? src.description_localizations : fromRawDescriptionLocalizations(src.description_localizations)
+    };
+}
+export function toRawApplicationRoleConnectionsMetadataItemRequest(src: ApplicationRoleConnectionsMetadataItemRequest): RawTypes.ApplicationRoleConnectionsMetadataItemRequest {
+    return {
+        type: src.type,
+        key: src.key,
+        name: src.name,
+        name_localizations: src.nameLocalizations == null ? src.nameLocalizations : toRawNameLocalizations(src.nameLocalizations),
+        description: src.description,
+        description_localizations: src.descriptionLocalizations == null ? src.descriptionLocalizations : toRawDescriptionLocalizations(src.descriptionLocalizations)
+    };
+}
+export class ApplicationRoleConnectionsMetadataItemRequestBuilder implements ApplicationRoleConnectionsMetadataItemRequest {
+    #type!: MetadataItemTypes;
+    #key!: string;
+    #name!: string;
+    #nameLocalizations?: null | NameLocalizations;
+    #description!: string;
+    #descriptionLocalizations?: null | DescriptionLocalizations;
+    constructor(options: {
+        type: MetadataItemTypes;
+        key: string;
+        name: string;
+        nameLocalizations?: null | NameLocalizations;
+        description: string;
+        descriptionLocalizations?: null | DescriptionLocalizations;
+    }) {
+        this.type = options.type;
+        this.key = options.key;
+        this.name = options.name;
+        this.nameLocalizations = options.nameLocalizations;
+        this.description = options.description;
+        this.descriptionLocalizations = options.descriptionLocalizations;
+    }
+    get type(): MetadataItemTypes {
+        return this.#type;
+    }
+    get key(): string {
+        return this.#key;
+    }
+    get name(): string {
+        return this.#name;
+    }
+    get nameLocalizations(): (null | NameLocalizations) | undefined {
+        return this.#nameLocalizations;
+    }
+    get description(): string {
+        return this.#description;
+    }
+    get descriptionLocalizations(): (null | DescriptionLocalizations) | undefined {
+        return this.#descriptionLocalizations;
+    }
+    set type(value: MetadataItemTypes) {
+        this.#type = value;
+    }
+    set key(value: string) {
+        this.#key = value;
+    }
+    set name(value: string) {
+        this.#name = value;
+    }
+    set nameLocalizations(value: (null | NameLocalizations) | undefined) {
+        this.#nameLocalizations = value;
+    }
+    set description(value: string) {
+        this.#description = value;
+    }
+    set descriptionLocalizations(value: (null | DescriptionLocalizations) | undefined) {
+        this.#descriptionLocalizations = value;
+    }
+}
+export function createApplicationRoleConnectionsMetadataItemRequest(type: MetadataItemTypes, key: string, name: string, description: string, nameLocalizations?: null | NameLocalizations, descriptionLocalizations?: null | DescriptionLocalizations): ApplicationRoleConnectionsMetadataItemRequest { return {
+    type: type,
+    key: key,
+    name: name,
+    description: description,
+    nameLocalizations: nameLocalizations,
+    descriptionLocalizations: descriptionLocalizations
+}; }
+export interface ApplicationRoleConnectionsMetadataItemResponse {
+    type: MetadataItemTypes;
+    key: string;
+    name: string;
+    nameLocalizations?: null | NameLocalizations;
+    description: string;
+    descriptionLocalizations?: null | DescriptionLocalizations;
+}
+export function fromRawApplicationRoleConnectionsMetadataItemResponse(src: RawTypes.ApplicationRoleConnectionsMetadataItemResponse): ApplicationRoleConnectionsMetadataItemResponse {
+    return {
+        type: src.type,
+        key: src.key,
+        name: src.name,
+        nameLocalizations: src.name_localizations == null ? src.name_localizations : fromRawNameLocalizations(src.name_localizations),
+        description: src.description,
+        descriptionLocalizations: src.description_localizations == null ? src.description_localizations : fromRawDescriptionLocalizations(src.description_localizations)
+    };
+}
+export function toRawApplicationRoleConnectionsMetadataItemResponse(src: ApplicationRoleConnectionsMetadataItemResponse): RawTypes.ApplicationRoleConnectionsMetadataItemResponse {
+    return {
+        type: src.type,
+        key: src.key,
+        name: src.name,
+        name_localizations: src.nameLocalizations == null ? src.nameLocalizations : toRawNameLocalizations(src.nameLocalizations),
+        description: src.description,
+        description_localizations: src.descriptionLocalizations == null ? src.descriptionLocalizations : toRawDescriptionLocalizations(src.descriptionLocalizations)
+    };
+}
+export class ApplicationRoleConnectionsMetadataItemResponseBuilder implements ApplicationRoleConnectionsMetadataItemResponse {
+    #type!: MetadataItemTypes;
+    #key!: string;
+    #name!: string;
+    #nameLocalizations?: null | NameLocalizations;
+    #description!: string;
+    #descriptionLocalizations?: null | DescriptionLocalizations;
+    constructor(options: {
+        type: MetadataItemTypes;
+        key: string;
+        name: string;
+        nameLocalizations?: null | NameLocalizations;
+        description: string;
+        descriptionLocalizations?: null | DescriptionLocalizations;
+    }) {
+        this.type = options.type;
+        this.key = options.key;
+        this.name = options.name;
+        this.nameLocalizations = options.nameLocalizations;
+        this.description = options.description;
+        this.descriptionLocalizations = options.descriptionLocalizations;
+    }
+    get type(): MetadataItemTypes {
+        return this.#type;
+    }
+    get key(): string {
+        return this.#key;
+    }
+    get name(): string {
+        return this.#name;
+    }
+    get nameLocalizations(): (null | NameLocalizations) | undefined {
+        return this.#nameLocalizations;
+    }
+    get description(): string {
+        return this.#description;
+    }
+    get descriptionLocalizations(): (null | DescriptionLocalizations) | undefined {
+        return this.#descriptionLocalizations;
+    }
+    set type(value: MetadataItemTypes) {
+        this.#type = value;
+    }
+    set key(value: string) {
+        this.#key = value;
+    }
+    set name(value: string) {
+        this.#name = value;
+    }
+    set nameLocalizations(value: (null | NameLocalizations) | undefined) {
+        this.#nameLocalizations = value;
+    }
+    set description(value: string) {
+        this.#description = value;
+    }
+    set descriptionLocalizations(value: (null | DescriptionLocalizations) | undefined) {
+        this.#descriptionLocalizations = value;
+    }
+}
+export function createApplicationRoleConnectionsMetadataItemResponse(type: MetadataItemTypes, key: string, name: string, description: string, nameLocalizations?: null | NameLocalizations, descriptionLocalizations?: null | DescriptionLocalizations): ApplicationRoleConnectionsMetadataItemResponse { return {
+    type: type,
+    key: key,
+    name: name,
+    description: description,
+    nameLocalizations: nameLocalizations,
+    descriptionLocalizations: descriptionLocalizations
+}; }
+export enum ApplicationTypes {
+    GUILD_ROLE_SUBSCRIPTIONS = 4
+}
+export interface ApplicationUpdateFormPartial {
     description?: {
         default: string;
         localizations?: {
@@ -5382,7 +7206,7 @@ export interface ApplicationFormPartial {
     eventWebhooksUrl?: URL | null;
     eventWebhooksTypes?: Set<ActionTypes.APPLICATION_AUTHORIZED | ActionTypes.APPLICATION_DEAUTHORIZED | ActionTypes.ENTITLEMENT_CREATE | ActionTypes.ENTITLEMENT_DELETE | ActionTypes.ENTITLEMENT_UPDATE | ActionTypes.GAME_DIRECT_MESSAGE_CREATE | ActionTypes.GAME_DIRECT_MESSAGE_DELETE | ActionTypes.GAME_DIRECT_MESSAGE_UPDATE | ActionTypes.LOBBY_MESSAGE_CREATE | ActionTypes.LOBBY_MESSAGE_DELETE | ActionTypes.LOBBY_MESSAGE_UPDATE | ActionTypes.QUEST_USER_ENROLLMENT> | null;
 }
-export function fromRawApplicationFormPartial(src: RawTypes.ApplicationFormPartial): ApplicationFormPartial {
+export function fromRawApplicationUpdateFormPartial(src: RawTypes.ApplicationUpdateFormPartial): ApplicationUpdateFormPartial {
     return {
         description: src.description == null ? src.description : {
             default: src.description.default,
@@ -5441,7 +7265,7 @@ export function fromRawApplicationFormPartial(src: RawTypes.ApplicationFormParti
         eventWebhooksTypes: src.event_webhooks_types == null ? src.event_webhooks_types : new Set(src.event_webhooks_types)
     };
 }
-export function toRawApplicationFormPartial(src: ApplicationFormPartial): RawTypes.ApplicationFormPartial {
+export function toRawApplicationUpdateFormPartial(src: ApplicationUpdateFormPartial): RawTypes.ApplicationUpdateFormPartial {
     return {
         description: src.description == null ? src.description : {
             default: src.description.default,
@@ -5500,7 +7324,7 @@ export function toRawApplicationFormPartial(src: ApplicationFormPartial): RawTyp
         event_webhooks_types: src.eventWebhooksTypes == null ? src.eventWebhooksTypes : [...src.eventWebhooksTypes]
     };
 }
-export class ApplicationFormPartialBuilder implements ApplicationFormPartial {
+export class ApplicationUpdateFormPartialBuilder implements ApplicationUpdateFormPartial {
     #description?: {
         default: string;
         localizations?: {
@@ -6266,7 +8090,7 @@ export class ApplicationFormPartialBuilder implements ApplicationFormPartial {
         this.#eventWebhooksTypes = value == null ? value : new Set(value);
     }
 }
-export function createApplicationFormPartial(description?: {
+export function createApplicationUpdateFormPartial(description?: {
     default: string;
     localizations?: {
         /**
@@ -6408,7 +8232,7 @@ export function createApplicationFormPartial(description?: {
     } | null;
 } | null, icon?: string | null, coverImage?: string | null, teamId?: null | SnowflakeType, flags?: number | null, interactionsEndpointUrl?: (URL | `${string}:${string}`) | null, explicitContentFilter?: null | ApplicationExplicitContentFilterTypes, maxParticipants?: number | null, type?: null | ApplicationTypes, tags?: (Set<string> | string[]) | null, customInstallUrl?: (URL | `${string}:${string}`) | null, installParams?: null | ApplicationOAuth2InstallParams, roleConnectionsVerificationUrl?: (URL | `${string}:${string}`) | null, integrationTypesConfig?: (Map<string, null | ApplicationIntegrationTypeConfiguration> | {
     [key: string]: null | RawTypes.ApplicationIntegrationTypeConfiguration;
-}) | null, eventWebhooksStatus?: null | (ApplicationEventWebhooksStatus.DISABLED | ApplicationEventWebhooksStatus.ENABLED), eventWebhooksUrl?: (URL | `${string}:${string}`) | null, eventWebhooksTypes?: (Set<ActionTypes.APPLICATION_AUTHORIZED | ActionTypes.APPLICATION_DEAUTHORIZED | ActionTypes.ENTITLEMENT_CREATE | ActionTypes.ENTITLEMENT_DELETE | ActionTypes.ENTITLEMENT_UPDATE | ActionTypes.GAME_DIRECT_MESSAGE_CREATE | ActionTypes.GAME_DIRECT_MESSAGE_DELETE | ActionTypes.GAME_DIRECT_MESSAGE_UPDATE | ActionTypes.LOBBY_MESSAGE_CREATE | ActionTypes.LOBBY_MESSAGE_DELETE | ActionTypes.LOBBY_MESSAGE_UPDATE | ActionTypes.QUEST_USER_ENROLLMENT> | (ActionTypes.APPLICATION_AUTHORIZED | ActionTypes.APPLICATION_DEAUTHORIZED | ActionTypes.ENTITLEMENT_CREATE | ActionTypes.ENTITLEMENT_DELETE | ActionTypes.ENTITLEMENT_UPDATE | ActionTypes.GAME_DIRECT_MESSAGE_CREATE | ActionTypes.GAME_DIRECT_MESSAGE_DELETE | ActionTypes.GAME_DIRECT_MESSAGE_UPDATE | ActionTypes.LOBBY_MESSAGE_CREATE | ActionTypes.LOBBY_MESSAGE_DELETE | ActionTypes.LOBBY_MESSAGE_UPDATE | ActionTypes.QUEST_USER_ENROLLMENT)[]) | null): ApplicationFormPartial { return {
+}) | null, eventWebhooksStatus?: null | (ApplicationEventWebhooksStatus.DISABLED | ApplicationEventWebhooksStatus.ENABLED), eventWebhooksUrl?: (URL | `${string}:${string}`) | null, eventWebhooksTypes?: (Set<ActionTypes.APPLICATION_AUTHORIZED | ActionTypes.APPLICATION_DEAUTHORIZED | ActionTypes.ENTITLEMENT_CREATE | ActionTypes.ENTITLEMENT_DELETE | ActionTypes.ENTITLEMENT_UPDATE | ActionTypes.GAME_DIRECT_MESSAGE_CREATE | ActionTypes.GAME_DIRECT_MESSAGE_DELETE | ActionTypes.GAME_DIRECT_MESSAGE_UPDATE | ActionTypes.LOBBY_MESSAGE_CREATE | ActionTypes.LOBBY_MESSAGE_DELETE | ActionTypes.LOBBY_MESSAGE_UPDATE | ActionTypes.QUEST_USER_ENROLLMENT> | (ActionTypes.APPLICATION_AUTHORIZED | ActionTypes.APPLICATION_DEAUTHORIZED | ActionTypes.ENTITLEMENT_CREATE | ActionTypes.ENTITLEMENT_DELETE | ActionTypes.ENTITLEMENT_UPDATE | ActionTypes.GAME_DIRECT_MESSAGE_CREATE | ActionTypes.GAME_DIRECT_MESSAGE_DELETE | ActionTypes.GAME_DIRECT_MESSAGE_UPDATE | ActionTypes.LOBBY_MESSAGE_CREATE | ActionTypes.LOBBY_MESSAGE_DELETE | ActionTypes.LOBBY_MESSAGE_UPDATE | ActionTypes.QUEST_USER_ENROLLMENT)[]) | null): ApplicationUpdateFormPartial { return {
     description: description == null ? description : {
         default: description.default,
         localizations: description.localizations == null ? description.localizations : {
@@ -6465,819 +8289,6 @@ export function createApplicationFormPartial(description?: {
     eventWebhooksUrl: eventWebhooksUrl == null ? eventWebhooksUrl : new URL(eventWebhooksUrl),
     eventWebhooksTypes: eventWebhooksTypes == null ? eventWebhooksTypes : new Set(eventWebhooksTypes)
 }; }
-export enum ApplicationIdentityProviderAuthType {
-    OIDC = "OIDC",
-    EPIC_ONLINE_SERVICES_ACCESS_TOKEN = "EPIC_ONLINE_SERVICES_ACCESS_TOKEN",
-    EPIC_ONLINE_SERVICES_ID_TOKEN = "EPIC_ONLINE_SERVICES_ID_TOKEN",
-    STEAM_SESSION_TICKET = "STEAM_SESSION_TICKET",
-    UNITY_SERVICES_ID_TOKEN = "UNITY_SERVICES_ID_TOKEN",
-    DISCORD_BOT_ISSUED_ACCESS_TOKEN = "DISCORD_BOT_ISSUED_ACCESS_TOKEN",
-    APPLE_ID_TOKEN = "APPLE_ID_TOKEN",
-    PLAYSTATION_NETWORK_ID_TOKEN = "PLAYSTATION_NETWORK_ID_TOKEN"
-}
-export interface ApplicationIncomingWebhookResponse {
-    applicationId: null | SnowflakeType;
-    avatar: string | null;
-    channelId: null | SnowflakeType;
-    guildId?: null | SnowflakeType;
-    id: SnowflakeType;
-    name: string;
-    type: WebhookTypes.APPLICATION_INCOMING;
-    user?: UserResponse;
-}
-export function fromRawApplicationIncomingWebhookResponse(src: RawTypes.ApplicationIncomingWebhookResponse): ApplicationIncomingWebhookResponse {
-    return {
-        applicationId: src.application_id,
-        avatar: src.avatar,
-        channelId: src.channel_id,
-        guildId: src.guild_id,
-        id: src.id,
-        name: src.name,
-        type: src.type,
-        user: src.user == null ? src.user : fromRawUserResponse(src.user)
-    };
-}
-export function toRawApplicationIncomingWebhookResponse(src: ApplicationIncomingWebhookResponse): RawTypes.ApplicationIncomingWebhookResponse {
-    return {
-        application_id: src.applicationId,
-        avatar: src.avatar,
-        channel_id: src.channelId,
-        guild_id: src.guildId,
-        id: src.id,
-        name: src.name,
-        type: src.type,
-        user: src.user == null ? src.user : toRawUserResponse(src.user)
-    };
-}
-export class ApplicationIncomingWebhookResponseBuilder implements ApplicationIncomingWebhookResponse {
-    #applicationId!: null | SnowflakeType;
-    #avatar!: string | null;
-    #channelId!: null | SnowflakeType;
-    #guildId?: null | SnowflakeType;
-    #id!: SnowflakeType;
-    #name!: string;
-    #type: WebhookTypes.APPLICATION_INCOMING = WebhookTypes.APPLICATION_INCOMING;
-    #user?: UserResponse;
-    constructor(options: {
-        applicationId: null | SnowflakeType;
-        avatar: string | null;
-        channelId: null | SnowflakeType;
-        guildId?: null | SnowflakeType;
-        id: SnowflakeType;
-        name: string;
-        user?: UserResponse;
-    }) {
-        this.applicationId = options.applicationId;
-        this.avatar = options.avatar;
-        this.channelId = options.channelId;
-        this.guildId = options.guildId;
-        this.id = options.id;
-        this.name = options.name;
-        this.user = options.user;
-    }
-    get applicationId(): null | SnowflakeType {
-        return this.#applicationId;
-    }
-    get avatar(): string | null {
-        return this.#avatar;
-    }
-    get channelId(): null | SnowflakeType {
-        return this.#channelId;
-    }
-    get guildId(): (null | SnowflakeType) | undefined {
-        return this.#guildId;
-    }
-    get id(): SnowflakeType {
-        return this.#id;
-    }
-    get name(): string {
-        return this.#name;
-    }
-    get type(): WebhookTypes.APPLICATION_INCOMING {
-        return this.#type;
-    }
-    get user(): UserResponse | undefined {
-        return this.#user;
-    }
-    set applicationId(value: null | SnowflakeType) {
-        this.#applicationId = value;
-    }
-    set avatar(value: string | null) {
-        this.#avatar = value;
-    }
-    set channelId(value: null | SnowflakeType) {
-        this.#channelId = value;
-    }
-    set guildId(value: (null | SnowflakeType) | undefined) {
-        this.#guildId = value;
-    }
-    set id(value: SnowflakeType) {
-        this.#id = value;
-    }
-    set name(value: string) {
-        this.#name = value;
-    }
-    set type(value: WebhookTypes.APPLICATION_INCOMING) {
-        this.#type = value;
-    }
-    set user(value: UserResponse | undefined) {
-        this.#user = value;
-    }
-}
-export function createApplicationIncomingWebhookResponse(applicationId: null | SnowflakeType, avatar: string | null, channelId: null | SnowflakeType, id: SnowflakeType, name: string, guildId?: null | SnowflakeType, user?: UserResponse): ApplicationIncomingWebhookResponse { return {
-    applicationId: applicationId,
-    avatar: avatar,
-    channelId: channelId,
-    id: id,
-    name: name,
-    type: WebhookTypes.APPLICATION_INCOMING,
-    guildId: guildId,
-    user: user
-}; }
-export enum ApplicationIntegrationType {
-    /**
-     * For Guild install.
-     */
-    GUILD_INSTALL = 0,
-    /**
-     * For User install.
-     */
-    USER_INSTALL = 1
-}
-export interface ApplicationIntegrationTypeConfiguration {
-    oauth2InstallParams?: null | ApplicationOAuth2InstallParams;
-}
-export function fromRawApplicationIntegrationTypeConfiguration(src: RawTypes.ApplicationIntegrationTypeConfiguration): ApplicationIntegrationTypeConfiguration {
-    return {
-        oauth2InstallParams: src.oauth2_install_params == null ? src.oauth2_install_params : fromRawApplicationOAuth2InstallParams(src.oauth2_install_params)
-    };
-}
-export function toRawApplicationIntegrationTypeConfiguration(src: ApplicationIntegrationTypeConfiguration): RawTypes.ApplicationIntegrationTypeConfiguration {
-    return {
-        oauth2_install_params: src.oauth2InstallParams == null ? src.oauth2InstallParams : toRawApplicationOAuth2InstallParams(src.oauth2InstallParams)
-    };
-}
-export class ApplicationIntegrationTypeConfigurationBuilder implements ApplicationIntegrationTypeConfiguration {
-    #oauth2InstallParams?: null | ApplicationOAuth2InstallParams;
-    constructor(options: {
-        oauth2InstallParams?: null | ApplicationOAuth2InstallParams;
-    }) {
-        this.oauth2InstallParams = options.oauth2InstallParams;
-    }
-    get oauth2InstallParams(): (null | ApplicationOAuth2InstallParams) | undefined {
-        return this.#oauth2InstallParams;
-    }
-    set oauth2InstallParams(value: (null | ApplicationOAuth2InstallParams) | undefined) {
-        this.#oauth2InstallParams = value;
-    }
-}
-export function createApplicationIntegrationTypeConfiguration(oauth2InstallParams?: null | ApplicationOAuth2InstallParams): ApplicationIntegrationTypeConfiguration { return {
-    oauth2InstallParams: oauth2InstallParams
-}; }
-export interface ApplicationIntegrationTypeConfigurationResponse {
-    oauth2InstallParams?: ApplicationOAuth2InstallParamsResponse;
-}
-export function fromRawApplicationIntegrationTypeConfigurationResponse(src: RawTypes.ApplicationIntegrationTypeConfigurationResponse): ApplicationIntegrationTypeConfigurationResponse {
-    return {
-        oauth2InstallParams: src.oauth2_install_params == null ? src.oauth2_install_params : fromRawApplicationOAuth2InstallParamsResponse(src.oauth2_install_params)
-    };
-}
-export function toRawApplicationIntegrationTypeConfigurationResponse(src: ApplicationIntegrationTypeConfigurationResponse): RawTypes.ApplicationIntegrationTypeConfigurationResponse {
-    return {
-        oauth2_install_params: src.oauth2InstallParams == null ? src.oauth2InstallParams : toRawApplicationOAuth2InstallParamsResponse(src.oauth2InstallParams)
-    };
-}
-export class ApplicationIntegrationTypeConfigurationResponseBuilder implements ApplicationIntegrationTypeConfigurationResponse {
-    #oauth2InstallParams?: ApplicationOAuth2InstallParamsResponse;
-    constructor(options: {
-        oauth2InstallParams?: ApplicationOAuth2InstallParamsResponse;
-    }) {
-        this.oauth2InstallParams = options.oauth2InstallParams;
-    }
-    get oauth2InstallParams(): ApplicationOAuth2InstallParamsResponse | undefined {
-        return this.#oauth2InstallParams;
-    }
-    set oauth2InstallParams(value: ApplicationOAuth2InstallParamsResponse | undefined) {
-        this.#oauth2InstallParams = value;
-    }
-}
-export function createApplicationIntegrationTypeConfigurationResponse(oauth2InstallParams?: ApplicationOAuth2InstallParamsResponse): ApplicationIntegrationTypeConfigurationResponse { return {
-    oauth2InstallParams: oauth2InstallParams
-}; }
-export interface ApplicationOAuth2InstallParams {
-    scopes?: Set<OAuth2Scopes.APPLICATIONS_COMMANDS | OAuth2Scopes.BOT> | null;
-    permissions?: number | null;
-}
-export function fromRawApplicationOAuth2InstallParams(src: RawTypes.ApplicationOAuth2InstallParams): ApplicationOAuth2InstallParams {
-    return {
-        scopes: src.scopes == null ? src.scopes : new Set(src.scopes),
-        permissions: src.permissions
-    };
-}
-export function toRawApplicationOAuth2InstallParams(src: ApplicationOAuth2InstallParams): RawTypes.ApplicationOAuth2InstallParams {
-    return {
-        scopes: src.scopes == null ? src.scopes : [...src.scopes],
-        permissions: src.permissions
-    };
-}
-export class ApplicationOAuth2InstallParamsBuilder implements ApplicationOAuth2InstallParams {
-    #scopes?: Set<OAuth2Scopes.APPLICATIONS_COMMANDS | OAuth2Scopes.BOT> | null;
-    #permissions?: number | null;
-    constructor(options: {
-        scopes?: (Set<OAuth2Scopes.APPLICATIONS_COMMANDS | OAuth2Scopes.BOT> | (OAuth2Scopes.APPLICATIONS_COMMANDS | OAuth2Scopes.BOT)[]) | null;
-        permissions?: number | null;
-    }) {
-        this.scopes = options.scopes;
-        this.permissions = options.permissions;
-    }
-    get scopes(): (Set<OAuth2Scopes.APPLICATIONS_COMMANDS | OAuth2Scopes.BOT> | null) | undefined {
-        return this.#scopes;
-    }
-    get permissions(): (number | null) | undefined {
-        return this.#permissions;
-    }
-    set scopes(value: ((Set<OAuth2Scopes.APPLICATIONS_COMMANDS | OAuth2Scopes.BOT> | (OAuth2Scopes.APPLICATIONS_COMMANDS | OAuth2Scopes.BOT)[]) | null) | undefined) {
-        this.#scopes = value == null ? value : new Set(value);
-    }
-    set permissions(value: (number | null) | undefined) {
-        this.#permissions = value;
-    }
-}
-export function createApplicationOAuth2InstallParams(scopes?: (Set<OAuth2Scopes.APPLICATIONS_COMMANDS | OAuth2Scopes.BOT> | (OAuth2Scopes.APPLICATIONS_COMMANDS | OAuth2Scopes.BOT)[]) | null, permissions?: number | null): ApplicationOAuth2InstallParams { return {
-    scopes: scopes == null ? scopes : new Set(scopes),
-    permissions: permissions
-}; }
-export interface ApplicationOAuth2InstallParamsResponse {
-    scopes: Set<OAuth2Scopes.APPLICATIONS_COMMANDS | OAuth2Scopes.BOT>;
-    permissions: string;
-}
-export function fromRawApplicationOAuth2InstallParamsResponse(src: RawTypes.ApplicationOAuth2InstallParamsResponse): ApplicationOAuth2InstallParamsResponse {
-    return {
-        scopes: new Set(src.scopes),
-        permissions: src.permissions
-    };
-}
-export function toRawApplicationOAuth2InstallParamsResponse(src: ApplicationOAuth2InstallParamsResponse): RawTypes.ApplicationOAuth2InstallParamsResponse {
-    return {
-        scopes: [...src.scopes],
-        permissions: src.permissions
-    };
-}
-export class ApplicationOAuth2InstallParamsResponseBuilder implements ApplicationOAuth2InstallParamsResponse {
-    #scopes!: Set<OAuth2Scopes.APPLICATIONS_COMMANDS | OAuth2Scopes.BOT>;
-    #permissions!: string;
-    constructor(options: {
-        scopes: Set<OAuth2Scopes.APPLICATIONS_COMMANDS | OAuth2Scopes.BOT> | (OAuth2Scopes.APPLICATIONS_COMMANDS | OAuth2Scopes.BOT)[];
-        permissions: string;
-    }) {
-        this.scopes = options.scopes;
-        this.permissions = options.permissions;
-    }
-    get scopes(): Set<OAuth2Scopes.APPLICATIONS_COMMANDS | OAuth2Scopes.BOT> {
-        return this.#scopes;
-    }
-    get permissions(): string {
-        return this.#permissions;
-    }
-    set scopes(value: Set<OAuth2Scopes.APPLICATIONS_COMMANDS | OAuth2Scopes.BOT> | (OAuth2Scopes.APPLICATIONS_COMMANDS | OAuth2Scopes.BOT)[]) {
-        this.#scopes = new Set(value);
-    }
-    set permissions(value: string) {
-        this.#permissions = value;
-    }
-}
-export function createApplicationOAuth2InstallParamsResponse(scopes: Set<OAuth2Scopes.APPLICATIONS_COMMANDS | OAuth2Scopes.BOT> | (OAuth2Scopes.APPLICATIONS_COMMANDS | OAuth2Scopes.BOT)[], permissions: string): ApplicationOAuth2InstallParamsResponse { return {
-    scopes: new Set(scopes),
-    permissions: permissions
-}; }
-export interface ApplicationResponse {
-    id: SnowflakeType;
-    name: string;
-    icon: string | null;
-    description: string;
-    type: null | ApplicationTypes;
-    coverImage?: string;
-    primarySkuId?: SnowflakeType;
-    flags: number;
-    flagsNew: string;
-    bot?: UserResponse;
-    slug?: string;
-    vibegrationsProjectId?: SnowflakeType;
-    guildId?: SnowflakeType;
-    rpcOrigins?: string[];
-    botPublic?: boolean;
-    botRequireCodeGrant?: boolean;
-    termsOfServiceUrl?: URL;
-    privacyPolicyUrl?: URL;
-    customInstallUrl?: URL;
-    installParams?: ApplicationOAuth2InstallParamsResponse;
-    integrationTypesConfig?: Map<string, ApplicationIntegrationTypeConfigurationResponse>;
-    verifyKey: string;
-    maxParticipants?: number | null;
-    tags?: Set<string>;
-}
-export function fromRawApplicationResponse(src: RawTypes.ApplicationResponse): ApplicationResponse {
-    return {
-        id: src.id,
-        name: src.name,
-        icon: src.icon,
-        description: src.description,
-        type: src.type,
-        coverImage: src.cover_image,
-        primarySkuId: src.primary_sku_id,
-        flags: src.flags,
-        flagsNew: src.flags_new,
-        bot: src.bot == null ? src.bot : fromRawUserResponse(src.bot),
-        slug: src.slug,
-        vibegrationsProjectId: src.vibegrations_project_id,
-        guildId: src.guild_id,
-        rpcOrigins: src.rpc_origins,
-        botPublic: src.bot_public,
-        botRequireCodeGrant: src.bot_require_code_grant,
-        termsOfServiceUrl: src.terms_of_service_url == null ? src.terms_of_service_url : new URL(src.terms_of_service_url),
-        privacyPolicyUrl: src.privacy_policy_url == null ? src.privacy_policy_url : new URL(src.privacy_policy_url),
-        customInstallUrl: src.custom_install_url == null ? src.custom_install_url : new URL(src.custom_install_url),
-        installParams: src.install_params == null ? src.install_params : fromRawApplicationOAuth2InstallParamsResponse(src.install_params),
-        integrationTypesConfig: src.integration_types_config == null ? src.integration_types_config : new Map(Object.entries(src.integration_types_config).map(([key, value]) => [key, fromRawApplicationIntegrationTypeConfigurationResponse(value)])),
-        verifyKey: src.verify_key,
-        maxParticipants: src.max_participants,
-        tags: src.tags == null ? src.tags : new Set(src.tags)
-    };
-}
-export function toRawApplicationResponse(src: ApplicationResponse): RawTypes.ApplicationResponse {
-    return {
-        id: src.id,
-        name: src.name,
-        icon: src.icon,
-        description: src.description,
-        type: src.type,
-        cover_image: src.coverImage,
-        primary_sku_id: src.primarySkuId,
-        flags: src.flags,
-        flags_new: src.flagsNew,
-        bot: src.bot == null ? src.bot : toRawUserResponse(src.bot),
-        slug: src.slug,
-        vibegrations_project_id: src.vibegrationsProjectId,
-        guild_id: src.guildId,
-        rpc_origins: src.rpcOrigins,
-        bot_public: src.botPublic,
-        bot_require_code_grant: src.botRequireCodeGrant,
-        terms_of_service_url: src.termsOfServiceUrl == null ? src.termsOfServiceUrl : src.termsOfServiceUrl.toString() as `${string}:${string}`,
-        privacy_policy_url: src.privacyPolicyUrl == null ? src.privacyPolicyUrl : src.privacyPolicyUrl.toString() as `${string}:${string}`,
-        custom_install_url: src.customInstallUrl == null ? src.customInstallUrl : src.customInstallUrl.toString() as `${string}:${string}`,
-        install_params: src.installParams == null ? src.installParams : toRawApplicationOAuth2InstallParamsResponse(src.installParams),
-        integration_types_config: src.integrationTypesConfig == null ? src.integrationTypesConfig : Object.fromEntries([...src.integrationTypesConfig].map(([key, value]) => [key, toRawApplicationIntegrationTypeConfigurationResponse(value)])),
-        verify_key: src.verifyKey,
-        max_participants: src.maxParticipants,
-        tags: src.tags == null ? src.tags : [...src.tags]
-    };
-}
-export class ApplicationResponseBuilder implements ApplicationResponse {
-    #id!: SnowflakeType;
-    #name!: string;
-    #icon!: string | null;
-    #description!: string;
-    #type!: null | ApplicationTypes;
-    #coverImage?: string;
-    #primarySkuId?: SnowflakeType;
-    #flags!: number;
-    #flagsNew!: string;
-    #bot?: UserResponse;
-    #slug?: string;
-    #vibegrationsProjectId?: SnowflakeType;
-    #guildId?: SnowflakeType;
-    #rpcOrigins?: string[];
-    #botPublic?: boolean;
-    #botRequireCodeGrant?: boolean;
-    #termsOfServiceUrl?: URL;
-    #privacyPolicyUrl?: URL;
-    #customInstallUrl?: URL;
-    #installParams?: ApplicationOAuth2InstallParamsResponse;
-    #integrationTypesConfig?: Map<string, ApplicationIntegrationTypeConfigurationResponse>;
-    #verifyKey!: string;
-    #maxParticipants?: number | null;
-    #tags?: Set<string>;
-    constructor(options: {
-        id: SnowflakeType;
-        name: string;
-        icon: string | null;
-        description: string;
-        type: null | ApplicationTypes;
-        coverImage?: string;
-        primarySkuId?: SnowflakeType;
-        flags: number;
-        flagsNew: string;
-        bot?: UserResponse;
-        slug?: string;
-        vibegrationsProjectId?: SnowflakeType;
-        guildId?: SnowflakeType;
-        rpcOrigins?: string[];
-        botPublic?: boolean;
-        botRequireCodeGrant?: boolean;
-        termsOfServiceUrl?: URL | `${string}:${string}`;
-        privacyPolicyUrl?: URL | `${string}:${string}`;
-        customInstallUrl?: URL | `${string}:${string}`;
-        installParams?: ApplicationOAuth2InstallParamsResponse;
-        integrationTypesConfig?: Map<string, ApplicationIntegrationTypeConfigurationResponse> | {
-            [key: string]: RawTypes.ApplicationIntegrationTypeConfigurationResponse;
-        };
-        verifyKey: string;
-        maxParticipants?: number | null;
-        tags?: Set<string> | string[];
-    }) {
-        this.id = options.id;
-        this.name = options.name;
-        this.icon = options.icon;
-        this.description = options.description;
-        this.type = options.type;
-        this.coverImage = options.coverImage;
-        this.primarySkuId = options.primarySkuId;
-        this.flags = options.flags;
-        this.flagsNew = options.flagsNew;
-        this.bot = options.bot;
-        this.slug = options.slug;
-        this.vibegrationsProjectId = options.vibegrationsProjectId;
-        this.guildId = options.guildId;
-        this.rpcOrigins = options.rpcOrigins;
-        this.botPublic = options.botPublic;
-        this.botRequireCodeGrant = options.botRequireCodeGrant;
-        this.termsOfServiceUrl = options.termsOfServiceUrl;
-        this.privacyPolicyUrl = options.privacyPolicyUrl;
-        this.customInstallUrl = options.customInstallUrl;
-        this.installParams = options.installParams;
-        this.integrationTypesConfig = options.integrationTypesConfig;
-        this.verifyKey = options.verifyKey;
-        this.maxParticipants = options.maxParticipants;
-        this.tags = options.tags;
-    }
-    get id(): SnowflakeType {
-        return this.#id;
-    }
-    get name(): string {
-        return this.#name;
-    }
-    get icon(): string | null {
-        return this.#icon;
-    }
-    get description(): string {
-        return this.#description;
-    }
-    get type(): null | ApplicationTypes {
-        return this.#type;
-    }
-    get coverImage(): string | undefined {
-        return this.#coverImage;
-    }
-    get primarySkuId(): SnowflakeType | undefined {
-        return this.#primarySkuId;
-    }
-    get flags(): number {
-        return this.#flags;
-    }
-    get flagsNew(): string {
-        return this.#flagsNew;
-    }
-    get bot(): UserResponse | undefined {
-        return this.#bot;
-    }
-    get slug(): string | undefined {
-        return this.#slug;
-    }
-    get vibegrationsProjectId(): SnowflakeType | undefined {
-        return this.#vibegrationsProjectId;
-    }
-    get guildId(): SnowflakeType | undefined {
-        return this.#guildId;
-    }
-    get rpcOrigins(): string[] | undefined {
-        return this.#rpcOrigins;
-    }
-    get botPublic(): boolean | undefined {
-        return this.#botPublic;
-    }
-    get botRequireCodeGrant(): boolean | undefined {
-        return this.#botRequireCodeGrant;
-    }
-    get termsOfServiceUrl(): URL | undefined {
-        return this.#termsOfServiceUrl;
-    }
-    get privacyPolicyUrl(): URL | undefined {
-        return this.#privacyPolicyUrl;
-    }
-    get customInstallUrl(): URL | undefined {
-        return this.#customInstallUrl;
-    }
-    get installParams(): ApplicationOAuth2InstallParamsResponse | undefined {
-        return this.#installParams;
-    }
-    get integrationTypesConfig(): Map<string, ApplicationIntegrationTypeConfigurationResponse> | undefined {
-        return this.#integrationTypesConfig;
-    }
-    get verifyKey(): string {
-        return this.#verifyKey;
-    }
-    get maxParticipants(): (number | null) | undefined {
-        return this.#maxParticipants;
-    }
-    get tags(): Set<string> | undefined {
-        return this.#tags;
-    }
-    set id(value: SnowflakeType) {
-        this.#id = value;
-    }
-    set name(value: string) {
-        this.#name = value;
-    }
-    set icon(value: string | null) {
-        this.#icon = value;
-    }
-    set description(value: string) {
-        this.#description = value;
-    }
-    set type(value: null | ApplicationTypes) {
-        this.#type = value;
-    }
-    set coverImage(value: string | undefined) {
-        this.#coverImage = value;
-    }
-    set primarySkuId(value: SnowflakeType | undefined) {
-        this.#primarySkuId = value;
-    }
-    set flags(value: number) {
-        this.#flags = value;
-    }
-    set flagsNew(value: string) {
-        this.#flagsNew = value;
-    }
-    set bot(value: UserResponse | undefined) {
-        this.#bot = value;
-    }
-    set slug(value: string | undefined) {
-        this.#slug = value;
-    }
-    set vibegrationsProjectId(value: SnowflakeType | undefined) {
-        this.#vibegrationsProjectId = value;
-    }
-    set guildId(value: SnowflakeType | undefined) {
-        this.#guildId = value;
-    }
-    set rpcOrigins(value: string[] | undefined) {
-        this.#rpcOrigins = value;
-    }
-    set botPublic(value: boolean | undefined) {
-        this.#botPublic = value;
-    }
-    set botRequireCodeGrant(value: boolean | undefined) {
-        this.#botRequireCodeGrant = value;
-    }
-    set termsOfServiceUrl(value: (URL | `${string}:${string}`) | undefined) {
-        this.#termsOfServiceUrl = value == null ? value : new URL(value);
-    }
-    set privacyPolicyUrl(value: (URL | `${string}:${string}`) | undefined) {
-        this.#privacyPolicyUrl = value == null ? value : new URL(value);
-    }
-    set customInstallUrl(value: (URL | `${string}:${string}`) | undefined) {
-        this.#customInstallUrl = value == null ? value : new URL(value);
-    }
-    set installParams(value: ApplicationOAuth2InstallParamsResponse | undefined) {
-        this.#installParams = value;
-    }
-    set integrationTypesConfig(value: (Map<string, ApplicationIntegrationTypeConfigurationResponse> | {
-        [key: string]: RawTypes.ApplicationIntegrationTypeConfigurationResponse;
-    }) | undefined) {
-        this.#integrationTypesConfig = value == null ? value : value instanceof Map ? value : new Map(Object.entries(value).map(([key, value]) => [key, fromRawApplicationIntegrationTypeConfigurationResponse(value)]));
-    }
-    set verifyKey(value: string) {
-        this.#verifyKey = value;
-    }
-    set maxParticipants(value: (number | null) | undefined) {
-        this.#maxParticipants = value;
-    }
-    set tags(value: (Set<string> | string[]) | undefined) {
-        this.#tags = value == null ? value : new Set(value);
-    }
-}
-export function createApplicationResponse(id: SnowflakeType, name: string, icon: string | null, description: string, type: null | ApplicationTypes, flags: number, flagsNew: string, verifyKey: string, coverImage?: string, primarySkuId?: SnowflakeType, bot?: UserResponse, slug?: string, vibegrationsProjectId?: SnowflakeType, guildId?: SnowflakeType, rpcOrigins?: string[], botPublic?: boolean, botRequireCodeGrant?: boolean, termsOfServiceUrl?: URL | `${string}:${string}`, privacyPolicyUrl?: URL | `${string}:${string}`, customInstallUrl?: URL | `${string}:${string}`, installParams?: ApplicationOAuth2InstallParamsResponse, integrationTypesConfig?: Map<string, ApplicationIntegrationTypeConfigurationResponse> | {
-    [key: string]: RawTypes.ApplicationIntegrationTypeConfigurationResponse;
-}, maxParticipants?: number | null, tags?: Set<string> | string[]): ApplicationResponse { return {
-    id: id,
-    name: name,
-    icon: icon,
-    description: description,
-    type: type,
-    flags: flags,
-    flagsNew: flagsNew,
-    verifyKey: verifyKey,
-    coverImage: coverImage,
-    primarySkuId: primarySkuId,
-    bot: bot,
-    slug: slug,
-    vibegrationsProjectId: vibegrationsProjectId,
-    guildId: guildId,
-    rpcOrigins: rpcOrigins,
-    botPublic: botPublic,
-    botRequireCodeGrant: botRequireCodeGrant,
-    termsOfServiceUrl: termsOfServiceUrl == null ? termsOfServiceUrl : new URL(termsOfServiceUrl),
-    privacyPolicyUrl: privacyPolicyUrl == null ? privacyPolicyUrl : new URL(privacyPolicyUrl),
-    customInstallUrl: customInstallUrl == null ? customInstallUrl : new URL(customInstallUrl),
-    installParams: installParams,
-    integrationTypesConfig: integrationTypesConfig == null ? integrationTypesConfig : integrationTypesConfig instanceof Map ? integrationTypesConfig : new Map(Object.entries(integrationTypesConfig).map(([key, value]) => [key, fromRawApplicationIntegrationTypeConfigurationResponse(value)])),
-    maxParticipants: maxParticipants,
-    tags: tags == null ? tags : new Set(tags)
-}; }
-export interface ApplicationRoleConnectionsMetadataItemRequest {
-    type: MetadataItemTypes;
-    key: string;
-    name: string;
-    nameLocalizations?: null | NameLocalizations;
-    description: string;
-    descriptionLocalizations?: null | DescriptionLocalizations;
-}
-export function fromRawApplicationRoleConnectionsMetadataItemRequest(src: RawTypes.ApplicationRoleConnectionsMetadataItemRequest): ApplicationRoleConnectionsMetadataItemRequest {
-    return {
-        type: src.type,
-        key: src.key,
-        name: src.name,
-        nameLocalizations: src.name_localizations == null ? src.name_localizations : fromRawNameLocalizations(src.name_localizations),
-        description: src.description,
-        descriptionLocalizations: src.description_localizations == null ? src.description_localizations : fromRawDescriptionLocalizations(src.description_localizations)
-    };
-}
-export function toRawApplicationRoleConnectionsMetadataItemRequest(src: ApplicationRoleConnectionsMetadataItemRequest): RawTypes.ApplicationRoleConnectionsMetadataItemRequest {
-    return {
-        type: src.type,
-        key: src.key,
-        name: src.name,
-        name_localizations: src.nameLocalizations == null ? src.nameLocalizations : toRawNameLocalizations(src.nameLocalizations),
-        description: src.description,
-        description_localizations: src.descriptionLocalizations == null ? src.descriptionLocalizations : toRawDescriptionLocalizations(src.descriptionLocalizations)
-    };
-}
-export class ApplicationRoleConnectionsMetadataItemRequestBuilder implements ApplicationRoleConnectionsMetadataItemRequest {
-    #type!: MetadataItemTypes;
-    #key!: string;
-    #name!: string;
-    #nameLocalizations?: null | NameLocalizations;
-    #description!: string;
-    #descriptionLocalizations?: null | DescriptionLocalizations;
-    constructor(options: {
-        type: MetadataItemTypes;
-        key: string;
-        name: string;
-        nameLocalizations?: null | NameLocalizations;
-        description: string;
-        descriptionLocalizations?: null | DescriptionLocalizations;
-    }) {
-        this.type = options.type;
-        this.key = options.key;
-        this.name = options.name;
-        this.nameLocalizations = options.nameLocalizations;
-        this.description = options.description;
-        this.descriptionLocalizations = options.descriptionLocalizations;
-    }
-    get type(): MetadataItemTypes {
-        return this.#type;
-    }
-    get key(): string {
-        return this.#key;
-    }
-    get name(): string {
-        return this.#name;
-    }
-    get nameLocalizations(): (null | NameLocalizations) | undefined {
-        return this.#nameLocalizations;
-    }
-    get description(): string {
-        return this.#description;
-    }
-    get descriptionLocalizations(): (null | DescriptionLocalizations) | undefined {
-        return this.#descriptionLocalizations;
-    }
-    set type(value: MetadataItemTypes) {
-        this.#type = value;
-    }
-    set key(value: string) {
-        this.#key = value;
-    }
-    set name(value: string) {
-        this.#name = value;
-    }
-    set nameLocalizations(value: (null | NameLocalizations) | undefined) {
-        this.#nameLocalizations = value;
-    }
-    set description(value: string) {
-        this.#description = value;
-    }
-    set descriptionLocalizations(value: (null | DescriptionLocalizations) | undefined) {
-        this.#descriptionLocalizations = value;
-    }
-}
-export function createApplicationRoleConnectionsMetadataItemRequest(type: MetadataItemTypes, key: string, name: string, description: string, nameLocalizations?: null | NameLocalizations, descriptionLocalizations?: null | DescriptionLocalizations): ApplicationRoleConnectionsMetadataItemRequest { return {
-    type: type,
-    key: key,
-    name: name,
-    description: description,
-    nameLocalizations: nameLocalizations,
-    descriptionLocalizations: descriptionLocalizations
-}; }
-export interface ApplicationRoleConnectionsMetadataItemResponse {
-    type: MetadataItemTypes;
-    key: string;
-    name: string;
-    nameLocalizations?: null | NameLocalizations;
-    description: string;
-    descriptionLocalizations?: null | DescriptionLocalizations;
-}
-export function fromRawApplicationRoleConnectionsMetadataItemResponse(src: RawTypes.ApplicationRoleConnectionsMetadataItemResponse): ApplicationRoleConnectionsMetadataItemResponse {
-    return {
-        type: src.type,
-        key: src.key,
-        name: src.name,
-        nameLocalizations: src.name_localizations == null ? src.name_localizations : fromRawNameLocalizations(src.name_localizations),
-        description: src.description,
-        descriptionLocalizations: src.description_localizations == null ? src.description_localizations : fromRawDescriptionLocalizations(src.description_localizations)
-    };
-}
-export function toRawApplicationRoleConnectionsMetadataItemResponse(src: ApplicationRoleConnectionsMetadataItemResponse): RawTypes.ApplicationRoleConnectionsMetadataItemResponse {
-    return {
-        type: src.type,
-        key: src.key,
-        name: src.name,
-        name_localizations: src.nameLocalizations == null ? src.nameLocalizations : toRawNameLocalizations(src.nameLocalizations),
-        description: src.description,
-        description_localizations: src.descriptionLocalizations == null ? src.descriptionLocalizations : toRawDescriptionLocalizations(src.descriptionLocalizations)
-    };
-}
-export class ApplicationRoleConnectionsMetadataItemResponseBuilder implements ApplicationRoleConnectionsMetadataItemResponse {
-    #type!: MetadataItemTypes;
-    #key!: string;
-    #name!: string;
-    #nameLocalizations?: null | NameLocalizations;
-    #description!: string;
-    #descriptionLocalizations?: null | DescriptionLocalizations;
-    constructor(options: {
-        type: MetadataItemTypes;
-        key: string;
-        name: string;
-        nameLocalizations?: null | NameLocalizations;
-        description: string;
-        descriptionLocalizations?: null | DescriptionLocalizations;
-    }) {
-        this.type = options.type;
-        this.key = options.key;
-        this.name = options.name;
-        this.nameLocalizations = options.nameLocalizations;
-        this.description = options.description;
-        this.descriptionLocalizations = options.descriptionLocalizations;
-    }
-    get type(): MetadataItemTypes {
-        return this.#type;
-    }
-    get key(): string {
-        return this.#key;
-    }
-    get name(): string {
-        return this.#name;
-    }
-    get nameLocalizations(): (null | NameLocalizations) | undefined {
-        return this.#nameLocalizations;
-    }
-    get description(): string {
-        return this.#description;
-    }
-    get descriptionLocalizations(): (null | DescriptionLocalizations) | undefined {
-        return this.#descriptionLocalizations;
-    }
-    set type(value: MetadataItemTypes) {
-        this.#type = value;
-    }
-    set key(value: string) {
-        this.#key = value;
-    }
-    set name(value: string) {
-        this.#name = value;
-    }
-    set nameLocalizations(value: (null | NameLocalizations) | undefined) {
-        this.#nameLocalizations = value;
-    }
-    set description(value: string) {
-        this.#description = value;
-    }
-    set descriptionLocalizations(value: (null | DescriptionLocalizations) | undefined) {
-        this.#descriptionLocalizations = value;
-    }
-}
-export function createApplicationRoleConnectionsMetadataItemResponse(type: MetadataItemTypes, key: string, name: string, description: string, nameLocalizations?: null | NameLocalizations, descriptionLocalizations?: null | DescriptionLocalizations): ApplicationRoleConnectionsMetadataItemResponse { return {
-    type: type,
-    key: key,
-    name: name,
-    description: description,
-    nameLocalizations: nameLocalizations,
-    descriptionLocalizations: descriptionLocalizations
-}; }
-export enum ApplicationTypes {
-    GUILD_ROLE_SUBSCRIPTIONS = 4
-}
 export interface ApplicationUserRoleConnectionResponse {
     platformName?: string;
     platformUsername?: string | null;
@@ -7612,6 +8623,10 @@ export enum AuditLogActionTypes {
     CHANNEL_OVERWRITE_CREATE = 13,
     CHANNEL_OVERWRITE_UPDATE = 14,
     CHANNEL_OVERWRITE_DELETE = 15,
+    /**
+     * Channels were reordered
+     */
+    CHANNEL_POSITION_UPDATE = 16,
     MEMBER_KICK = 20,
     MEMBER_PRUNE = 21,
     MEMBER_BAN_ADD = 22,
@@ -7624,6 +8639,10 @@ export enum AuditLogActionTypes {
     ROLE_CREATE = 30,
     ROLE_UPDATE = 31,
     ROLE_DELETE = 32,
+    /**
+     * Roles were reordered
+     */
+    ROLE_POSITION_UPDATE = 33,
     INVITE_CREATE = 40,
     INVITE_UPDATE = 41,
     INVITE_DELETE = 42,
@@ -9144,6 +10163,7 @@ export interface BasicMessageResponse {
     interactionMetadata?: ApplicationCommandInteractionMetadataResponse | MessageComponentInteractionMetadataResponse | ModalSubmitInteractionMetadataResponse;
     messageSnapshots?: MessageSnapshotResponse[];
     lobbyMember?: MessageLobbyMemberResponse;
+    actor?: UserResponse;
 }
 export function fromRawBasicMessageResponse(src: RawTypes.BasicMessageResponse): BasicMessageResponse {
     return {
@@ -9200,7 +10220,8 @@ export function fromRawBasicMessageResponse(src: RawTypes.BasicMessageResponse):
             }
         })(),
         messageSnapshots: src.message_snapshots == null ? src.message_snapshots : src.message_snapshots.map(item => fromRawMessageSnapshotResponse(item)),
-        lobbyMember: src.lobby_member == null ? src.lobby_member : fromRawMessageLobbyMemberResponse(src.lobby_member)
+        lobbyMember: src.lobby_member == null ? src.lobby_member : fromRawMessageLobbyMemberResponse(src.lobby_member),
+        actor: src.actor == null ? src.actor : fromRawUserResponse(src.actor)
     };
 }
 export function toRawBasicMessageResponse(src: BasicMessageResponse): RawTypes.BasicMessageResponse {
@@ -9258,7 +10279,8 @@ export function toRawBasicMessageResponse(src: BasicMessageResponse): RawTypes.B
             }
         })(),
         message_snapshots: src.messageSnapshots == null ? src.messageSnapshots : src.messageSnapshots.map(item => toRawMessageSnapshotResponse(item)),
-        lobby_member: src.lobbyMember == null ? src.lobbyMember : toRawMessageLobbyMemberResponse(src.lobbyMember)
+        lobby_member: src.lobbyMember == null ? src.lobbyMember : toRawMessageLobbyMemberResponse(src.lobbyMember),
+        actor: src.actor == null ? src.actor : toRawUserResponse(src.actor)
     };
 }
 export class BasicMessageResponseBuilder implements BasicMessageResponse {
@@ -9299,6 +10321,7 @@ export class BasicMessageResponseBuilder implements BasicMessageResponse {
     #interactionMetadata?: ApplicationCommandInteractionMetadataResponse | MessageComponentInteractionMetadataResponse | ModalSubmitInteractionMetadataResponse;
     #messageSnapshots?: MessageSnapshotResponse[];
     #lobbyMember?: MessageLobbyMemberResponse;
+    #actor?: UserResponse;
     constructor(options: {
         type: MessageType;
         content: string;
@@ -9337,6 +10360,7 @@ export class BasicMessageResponseBuilder implements BasicMessageResponse {
         interactionMetadata?: ApplicationCommandInteractionMetadataResponse | MessageComponentInteractionMetadataResponse | ModalSubmitInteractionMetadataResponse;
         messageSnapshots?: MessageSnapshotResponse[];
         lobbyMember?: MessageLobbyMemberResponse;
+        actor?: UserResponse;
     }) {
         this.type = options.type;
         this.content = options.content;
@@ -9375,6 +10399,7 @@ export class BasicMessageResponseBuilder implements BasicMessageResponse {
         this.interactionMetadata = options.interactionMetadata;
         this.messageSnapshots = options.messageSnapshots;
         this.lobbyMember = options.lobbyMember;
+        this.actor = options.actor;
     }
     get type(): MessageType {
         return this.#type;
@@ -9486,6 +10511,9 @@ export class BasicMessageResponseBuilder implements BasicMessageResponse {
     }
     get lobbyMember(): MessageLobbyMemberResponse | undefined {
         return this.#lobbyMember;
+    }
+    get actor(): UserResponse | undefined {
+        return this.#actor;
     }
     set type(value: MessageType) {
         this.#type = value;
@@ -9615,8 +10643,11 @@ export class BasicMessageResponseBuilder implements BasicMessageResponse {
     set lobbyMember(value: MessageLobbyMemberResponse | undefined) {
         this.#lobbyMember = value;
     }
+    set actor(value: UserResponse | undefined) {
+        this.#actor = value;
+    }
 }
-export function createBasicMessageResponse(type: MessageType, content: string, mentions: UserResponse[], mentionRoles: Set<SnowflakeType> | RawTypes.SnowflakeType[], attachments: MessageAttachmentResponse[], embeds: MessageEmbedResponse[], timestamp: Date | number | string, editedTimestamp: (Date | number | string) | null, flags: number, components: (ActionRowComponentResponse | ContainerComponentResponse | FileComponentResponse | MediaGalleryComponentResponse | SectionComponentResponse | SeparatorComponentResponse | TextDisplayComponentResponse)[], id: SnowflakeType, channelId: SnowflakeType, author: UserResponse, pinned: boolean, mentionEveryone: boolean, tts: boolean, stickers?: (GuildStickerResponse | StandardStickerResponse)[], stickerItems?: MessageStickerItemResponse[], call?: MessageCallResponse, activity?: MessageActivityResponse, application?: BasicApplicationResponseWithBot, applicationId?: SnowflakeType, interaction?: MessageInteractionResponse, nonce?: number | string, webhookId?: SnowflakeType, messageReference?: MessageReferenceResponse, thread?: ThreadResponse, mentionChannels?: MessageMentionChannelResponse[], roleSubscriptionData?: MessageRoleSubscriptionDataResponse, purchaseNotification?: PurchaseNotificationResponse, position?: number, resolved?: ResolvedObjectsResponse, poll?: PollResponse, sharedClientTheme?: CustomClientThemeResponse, interactionMetadata?: ApplicationCommandInteractionMetadataResponse | MessageComponentInteractionMetadataResponse | ModalSubmitInteractionMetadataResponse, messageSnapshots?: MessageSnapshotResponse[], lobbyMember?: MessageLobbyMemberResponse): BasicMessageResponse { return {
+export function createBasicMessageResponse(type: MessageType, content: string, mentions: UserResponse[], mentionRoles: Set<SnowflakeType> | RawTypes.SnowflakeType[], attachments: MessageAttachmentResponse[], embeds: MessageEmbedResponse[], timestamp: Date | number | string, editedTimestamp: (Date | number | string) | null, flags: number, components: (ActionRowComponentResponse | ContainerComponentResponse | FileComponentResponse | MediaGalleryComponentResponse | SectionComponentResponse | SeparatorComponentResponse | TextDisplayComponentResponse)[], id: SnowflakeType, channelId: SnowflakeType, author: UserResponse, pinned: boolean, mentionEveryone: boolean, tts: boolean, stickers?: (GuildStickerResponse | StandardStickerResponse)[], stickerItems?: MessageStickerItemResponse[], call?: MessageCallResponse, activity?: MessageActivityResponse, application?: BasicApplicationResponseWithBot, applicationId?: SnowflakeType, interaction?: MessageInteractionResponse, nonce?: number | string, webhookId?: SnowflakeType, messageReference?: MessageReferenceResponse, thread?: ThreadResponse, mentionChannels?: MessageMentionChannelResponse[], roleSubscriptionData?: MessageRoleSubscriptionDataResponse, purchaseNotification?: PurchaseNotificationResponse, position?: number, resolved?: ResolvedObjectsResponse, poll?: PollResponse, sharedClientTheme?: CustomClientThemeResponse, interactionMetadata?: ApplicationCommandInteractionMetadataResponse | MessageComponentInteractionMetadataResponse | ModalSubmitInteractionMetadataResponse, messageSnapshots?: MessageSnapshotResponse[], lobbyMember?: MessageLobbyMemberResponse, actor?: UserResponse): BasicMessageResponse { return {
     type: type,
     content: content,
     mentions: mentions,
@@ -9670,7 +10701,8 @@ export function createBasicMessageResponse(type: MessageType, content: string, m
         }
     })(),
     messageSnapshots: messageSnapshots,
-    lobbyMember: lobbyMember
+    lobbyMember: lobbyMember,
+    actor: actor
 }; }
 export interface BlockMessageAction {
     type: AutomodActionType.BLOCK_MESSAGE;
@@ -12053,6 +13085,7 @@ export enum ConnectedAccountProviders {
     FACEBOOK = "facebook",
     GITHUB = "github",
     INSTAGRAM = "instagram",
+    LETTERBOXD = "letterboxd",
     MASTODON = "mastodon",
     LEAGUE_OF_LEGENDS = "leagueoflegends",
     PAYPAL = "paypal",
@@ -12436,6 +13469,36 @@ export function createContainerComponentResponse(id: number, accentColor: number
         case MessageComponentTypes.TEXT_DISPLAY: return item;
     } }),
     spoiler: spoiler
+}; }
+export interface ContentScanMetadataResponse {
+    flags: number;
+}
+export function fromRawContentScanMetadataResponse(src: RawTypes.ContentScanMetadataResponse): ContentScanMetadataResponse {
+    return {
+        flags: src.flags
+    };
+}
+export function toRawContentScanMetadataResponse(src: ContentScanMetadataResponse): RawTypes.ContentScanMetadataResponse {
+    return {
+        flags: src.flags
+    };
+}
+export class ContentScanMetadataResponseBuilder implements ContentScanMetadataResponse {
+    #flags!: number;
+    constructor(options: {
+        flags: number;
+    }) {
+        this.flags = options.flags;
+    }
+    get flags(): number {
+        return this.#flags;
+    }
+    set flags(value: number) {
+        this.#flags = value;
+    }
+}
+export function createContentScanMetadataResponse(flags: number): ContentScanMetadataResponse { return {
+    flags: flags
 }; }
 export interface CreateEntitlementRequestData {
     /**
@@ -25787,6 +26850,7 @@ export interface InviteApplicationResponse {
     flagsNew: string;
     bot?: UserResponse;
     slug?: string;
+    conjureProjectId?: SnowflakeType;
     vibegrationsProjectId?: SnowflakeType;
     guildId?: SnowflakeType;
     rpcOrigins?: string[];
@@ -25814,6 +26878,7 @@ export function fromRawInviteApplicationResponse(src: RawTypes.InviteApplication
         flagsNew: src.flags_new,
         bot: src.bot == null ? src.bot : fromRawUserResponse(src.bot),
         slug: src.slug,
+        conjureProjectId: src.conjure_project_id,
         vibegrationsProjectId: src.vibegrations_project_id,
         guildId: src.guild_id,
         rpcOrigins: src.rpc_origins,
@@ -25842,6 +26907,7 @@ export function toRawInviteApplicationResponse(src: InviteApplicationResponse): 
         flags_new: src.flagsNew,
         bot: src.bot == null ? src.bot : toRawUserResponse(src.bot),
         slug: src.slug,
+        conjure_project_id: src.conjureProjectId,
         vibegrations_project_id: src.vibegrationsProjectId,
         guild_id: src.guildId,
         rpc_origins: src.rpcOrigins,
@@ -25869,6 +26935,7 @@ export class InviteApplicationResponseBuilder implements InviteApplicationRespon
     #flagsNew!: string;
     #bot?: UserResponse;
     #slug?: string;
+    #conjureProjectId?: SnowflakeType;
     #vibegrationsProjectId?: SnowflakeType;
     #guildId?: SnowflakeType;
     #rpcOrigins?: string[];
@@ -25894,6 +26961,7 @@ export class InviteApplicationResponseBuilder implements InviteApplicationRespon
         flagsNew: string;
         bot?: UserResponse;
         slug?: string;
+        conjureProjectId?: SnowflakeType;
         vibegrationsProjectId?: SnowflakeType;
         guildId?: SnowflakeType;
         rpcOrigins?: string[];
@@ -25921,6 +26989,7 @@ export class InviteApplicationResponseBuilder implements InviteApplicationRespon
         this.flagsNew = options.flagsNew;
         this.bot = options.bot;
         this.slug = options.slug;
+        this.conjureProjectId = options.conjureProjectId;
         this.vibegrationsProjectId = options.vibegrationsProjectId;
         this.guildId = options.guildId;
         this.rpcOrigins = options.rpcOrigins;
@@ -25967,6 +27036,9 @@ export class InviteApplicationResponseBuilder implements InviteApplicationRespon
     }
     get slug(): string | undefined {
         return this.#slug;
+    }
+    get conjureProjectId(): SnowflakeType | undefined {
+        return this.#conjureProjectId;
     }
     get vibegrationsProjectId(): SnowflakeType | undefined {
         return this.#vibegrationsProjectId;
@@ -26040,6 +27112,9 @@ export class InviteApplicationResponseBuilder implements InviteApplicationRespon
     set slug(value: string | undefined) {
         this.#slug = value;
     }
+    set conjureProjectId(value: SnowflakeType | undefined) {
+        this.#conjureProjectId = value;
+    }
     set vibegrationsProjectId(value: SnowflakeType | undefined) {
         this.#vibegrationsProjectId = value;
     }
@@ -26082,7 +27157,7 @@ export class InviteApplicationResponseBuilder implements InviteApplicationRespon
         this.#tags = value == null ? value : new Set(value);
     }
 }
-export function createInviteApplicationResponse(id: SnowflakeType, name: string, icon: string | null, description: string, type: null | ApplicationTypes, flags: number, flagsNew: string, verifyKey: string, coverImage?: string, primarySkuId?: SnowflakeType, bot?: UserResponse, slug?: string, vibegrationsProjectId?: SnowflakeType, guildId?: SnowflakeType, rpcOrigins?: string[], botPublic?: boolean, botRequireCodeGrant?: boolean, termsOfServiceUrl?: URL | `${string}:${string}`, privacyPolicyUrl?: URL | `${string}:${string}`, customInstallUrl?: URL | `${string}:${string}`, installParams?: ApplicationOAuth2InstallParamsResponse, integrationTypesConfig?: Map<string, ApplicationIntegrationTypeConfigurationResponse> | {
+export function createInviteApplicationResponse(id: SnowflakeType, name: string, icon: string | null, description: string, type: null | ApplicationTypes, flags: number, flagsNew: string, verifyKey: string, coverImage?: string, primarySkuId?: SnowflakeType, bot?: UserResponse, slug?: string, conjureProjectId?: SnowflakeType, vibegrationsProjectId?: SnowflakeType, guildId?: SnowflakeType, rpcOrigins?: string[], botPublic?: boolean, botRequireCodeGrant?: boolean, termsOfServiceUrl?: URL | `${string}:${string}`, privacyPolicyUrl?: URL | `${string}:${string}`, customInstallUrl?: URL | `${string}:${string}`, installParams?: ApplicationOAuth2InstallParamsResponse, integrationTypesConfig?: Map<string, ApplicationIntegrationTypeConfigurationResponse> | {
     [key: string]: RawTypes.ApplicationIntegrationTypeConfigurationResponse;
 }, maxParticipants?: number | null, tags?: Set<string> | string[]): InviteApplicationResponse { return {
     id: id,
@@ -26097,6 +27172,7 @@ export function createInviteApplicationResponse(id: SnowflakeType, name: string,
     primarySkuId: primarySkuId,
     bot: bot,
     slug: slug,
+    conjureProjectId: conjureProjectId,
     vibegrationsProjectId: vibegrationsProjectId,
     guildId: guildId,
     rpcOrigins: rpcOrigins,
@@ -26171,6 +27247,7 @@ export interface InviteChannelResponse {
     type: ChannelTypes;
     name: string | null;
     icon?: string;
+    nsfw?: boolean;
     recipients?: InviteChannelRecipientResponse[];
 }
 export function fromRawInviteChannelResponse(src: RawTypes.InviteChannelResponse): InviteChannelResponse {
@@ -26179,6 +27256,7 @@ export function fromRawInviteChannelResponse(src: RawTypes.InviteChannelResponse
         type: src.type,
         name: src.name,
         icon: src.icon,
+        nsfw: src.nsfw,
         recipients: src.recipients == null ? src.recipients : src.recipients.map(item => fromRawInviteChannelRecipientResponse(item))
     };
 }
@@ -26188,6 +27266,7 @@ export function toRawInviteChannelResponse(src: InviteChannelResponse): RawTypes
         type: src.type,
         name: src.name,
         icon: src.icon,
+        nsfw: src.nsfw,
         recipients: src.recipients == null ? src.recipients : src.recipients.map(item => toRawInviteChannelRecipientResponse(item))
     };
 }
@@ -26196,18 +27275,21 @@ export class InviteChannelResponseBuilder implements InviteChannelResponse {
     #type!: ChannelTypes;
     #name!: string | null;
     #icon?: string;
+    #nsfw?: boolean;
     #recipients?: InviteChannelRecipientResponse[];
     constructor(options: {
         id: SnowflakeType;
         type: ChannelTypes;
         name: string | null;
         icon?: string;
+        nsfw?: boolean;
         recipients?: InviteChannelRecipientResponse[];
     }) {
         this.id = options.id;
         this.type = options.type;
         this.name = options.name;
         this.icon = options.icon;
+        this.nsfw = options.nsfw;
         this.recipients = options.recipients;
     }
     get id(): SnowflakeType {
@@ -26221,6 +27303,9 @@ export class InviteChannelResponseBuilder implements InviteChannelResponse {
     }
     get icon(): string | undefined {
         return this.#icon;
+    }
+    get nsfw(): boolean | undefined {
+        return this.#nsfw;
     }
     get recipients(): InviteChannelRecipientResponse[] | undefined {
         return this.#recipients;
@@ -26237,15 +27322,19 @@ export class InviteChannelResponseBuilder implements InviteChannelResponse {
     set icon(value: string | undefined) {
         this.#icon = value;
     }
+    set nsfw(value: boolean | undefined) {
+        this.#nsfw = value;
+    }
     set recipients(value: InviteChannelRecipientResponse[] | undefined) {
         this.#recipients = value;
     }
 }
-export function createInviteChannelResponse(id: SnowflakeType, type: ChannelTypes, name: string | null, icon?: string, recipients?: InviteChannelRecipientResponse[]): InviteChannelResponse { return {
+export function createInviteChannelResponse(id: SnowflakeType, type: ChannelTypes, name: string | null, icon?: string, nsfw?: boolean, recipients?: InviteChannelRecipientResponse[]): InviteChannelResponse { return {
     id: id,
     type: type,
     name: name,
     icon: icon,
+    nsfw: nsfw,
     recipients: recipients
 }; }
 export interface InviteGuildResponse {
@@ -28331,29 +29420,29 @@ export function createMLSpamUpsertRequestPartial(name?: string, eventType?: Auto
 export interface MediaGalleryComponentForMessageRequest {
     type: MessageComponentTypes.MEDIA_GALLERY;
     id?: number | null;
-    items: MediaGalleryItemRequest[];
+    items: MediaGalleryItemForMessageRequest[];
 }
 export function fromRawMediaGalleryComponentForMessageRequest(src: RawTypes.MediaGalleryComponentForMessageRequest): MediaGalleryComponentForMessageRequest {
     return {
         type: src.type,
         id: src.id,
-        items: src.items.map(item => fromRawMediaGalleryItemRequest(item))
+        items: src.items.map(item => fromRawMediaGalleryItemForMessageRequest(item))
     };
 }
 export function toRawMediaGalleryComponentForMessageRequest(src: MediaGalleryComponentForMessageRequest): RawTypes.MediaGalleryComponentForMessageRequest {
     return {
         type: src.type,
         id: src.id,
-        items: src.items.map(item => toRawMediaGalleryItemRequest(item))
+        items: src.items.map(item => toRawMediaGalleryItemForMessageRequest(item))
     };
 }
 export class MediaGalleryComponentForMessageRequestBuilder implements MediaGalleryComponentForMessageRequest {
     #type: MessageComponentTypes.MEDIA_GALLERY = MessageComponentTypes.MEDIA_GALLERY;
     #id?: number | null;
-    #items!: MediaGalleryItemRequest[];
+    #items!: MediaGalleryItemForMessageRequest[];
     constructor(options: {
         id?: number | null;
-        items: MediaGalleryItemRequest[];
+        items: MediaGalleryItemForMessageRequest[];
     }) {
         this.id = options.id;
         this.items = options.items;
@@ -28364,7 +29453,7 @@ export class MediaGalleryComponentForMessageRequestBuilder implements MediaGalle
     get id(): (number | null) | undefined {
         return this.#id;
     }
-    get items(): MediaGalleryItemRequest[] {
+    get items(): MediaGalleryItemForMessageRequest[] {
         return this.#items;
     }
     set type(value: MessageComponentTypes.MEDIA_GALLERY) {
@@ -28373,11 +29462,11 @@ export class MediaGalleryComponentForMessageRequestBuilder implements MediaGalle
     set id(value: (number | null) | undefined) {
         this.#id = value;
     }
-    set items(value: MediaGalleryItemRequest[]) {
+    set items(value: MediaGalleryItemForMessageRequest[]) {
         this.#items = value;
     }
 }
-export function createMediaGalleryComponentForMessageRequest(items: MediaGalleryItemRequest[], id?: number | null): MediaGalleryComponentForMessageRequest { return {
+export function createMediaGalleryComponentForMessageRequest(items: MediaGalleryItemForMessageRequest[], id?: number | null): MediaGalleryComponentForMessageRequest { return {
     type: MessageComponentTypes.MEDIA_GALLERY,
     items: items,
     id: id
@@ -28436,26 +29525,26 @@ export function createMediaGalleryComponentResponse(id: number, items: MediaGall
     id: id,
     items: items
 }; }
-export interface MediaGalleryItemRequest {
+export interface MediaGalleryItemForMessageRequest {
     description?: string | null;
     spoiler?: boolean | null;
     media: UnfurledMediaRequest;
 }
-export function fromRawMediaGalleryItemRequest(src: RawTypes.MediaGalleryItemRequest): MediaGalleryItemRequest {
+export function fromRawMediaGalleryItemForMessageRequest(src: RawTypes.MediaGalleryItemForMessageRequest): MediaGalleryItemForMessageRequest {
     return {
         description: src.description,
         spoiler: src.spoiler,
         media: fromRawUnfurledMediaRequest(src.media)
     };
 }
-export function toRawMediaGalleryItemRequest(src: MediaGalleryItemRequest): RawTypes.MediaGalleryItemRequest {
+export function toRawMediaGalleryItemForMessageRequest(src: MediaGalleryItemForMessageRequest): RawTypes.MediaGalleryItemForMessageRequest {
     return {
         description: src.description,
         spoiler: src.spoiler,
         media: toRawUnfurledMediaRequest(src.media)
     };
 }
-export class MediaGalleryItemRequestBuilder implements MediaGalleryItemRequest {
+export class MediaGalleryItemForMessageRequestBuilder implements MediaGalleryItemForMessageRequest {
     #description?: string | null;
     #spoiler?: boolean | null;
     #media!: UnfurledMediaRequest;
@@ -28487,7 +29576,7 @@ export class MediaGalleryItemRequestBuilder implements MediaGalleryItemRequest {
         this.#media = value;
     }
 }
-export function createMediaGalleryItemRequest(media: UnfurledMediaRequest, description?: string | null, spoiler?: boolean | null): MediaGalleryItemRequest { return {
+export function createMediaGalleryItemForMessageRequest(media: UnfurledMediaRequest, description?: string | null, spoiler?: boolean | null): MediaGalleryItemForMessageRequest { return {
     media: media,
     description: description,
     spoiler: spoiler
@@ -30598,6 +31687,75 @@ export function createMessageEditRequestPartial(content?: string | null, embeds?
     } }),
     attachments: attachments
 }; }
+export interface MessageEmbedAudioResponse {
+    url?: string;
+    proxyUrl?: URL;
+    contentType?: string;
+    description?: string;
+}
+export function fromRawMessageEmbedAudioResponse(src: RawTypes.MessageEmbedAudioResponse): MessageEmbedAudioResponse {
+    return {
+        url: src.url,
+        proxyUrl: src.proxy_url == null ? src.proxy_url : new URL(src.proxy_url),
+        contentType: src.content_type,
+        description: src.description
+    };
+}
+export function toRawMessageEmbedAudioResponse(src: MessageEmbedAudioResponse): RawTypes.MessageEmbedAudioResponse {
+    return {
+        url: src.url,
+        proxy_url: src.proxyUrl == null ? src.proxyUrl : src.proxyUrl.toString() as `${string}:${string}`,
+        content_type: src.contentType,
+        description: src.description
+    };
+}
+export class MessageEmbedAudioResponseBuilder implements MessageEmbedAudioResponse {
+    #url?: string;
+    #proxyUrl?: URL;
+    #contentType?: string;
+    #description?: string;
+    constructor(options: {
+        url?: string;
+        proxyUrl?: URL | `${string}:${string}`;
+        contentType?: string;
+        description?: string;
+    }) {
+        this.url = options.url;
+        this.proxyUrl = options.proxyUrl;
+        this.contentType = options.contentType;
+        this.description = options.description;
+    }
+    get url(): string | undefined {
+        return this.#url;
+    }
+    get proxyUrl(): URL | undefined {
+        return this.#proxyUrl;
+    }
+    get contentType(): string | undefined {
+        return this.#contentType;
+    }
+    get description(): string | undefined {
+        return this.#description;
+    }
+    set url(value: string | undefined) {
+        this.#url = value;
+    }
+    set proxyUrl(value: (URL | `${string}:${string}`) | undefined) {
+        this.#proxyUrl = value == null ? value : new URL(value);
+    }
+    set contentType(value: string | undefined) {
+        this.#contentType = value;
+    }
+    set description(value: string | undefined) {
+        this.#description = value;
+    }
+}
+export function createMessageEmbedAudioResponse(url?: string, proxyUrl?: URL | `${string}:${string}`, contentType?: string, description?: string): MessageEmbedAudioResponse { return {
+    url: url,
+    proxyUrl: proxyUrl == null ? proxyUrl : new URL(proxyUrl),
+    contentType: contentType,
+    description: description
+}; }
 export interface MessageEmbedAuthorResponse {
     name: string;
     url?: string;
@@ -30969,6 +32127,7 @@ export interface MessageEmbedResponse {
     image?: MessageEmbedImageResponse;
     thumbnail?: MessageEmbedImageResponse;
     video?: MessageEmbedVideoResponse;
+    audio?: MessageEmbedAudioResponse;
     footer?: MessageEmbedFooterResponse;
     flags?: number | null;
     components?: ContainerComponentResponse[];
@@ -30987,6 +32146,7 @@ export function fromRawMessageEmbedResponse(src: RawTypes.MessageEmbedResponse):
         image: src.image == null ? src.image : fromRawMessageEmbedImageResponse(src.image),
         thumbnail: src.thumbnail == null ? src.thumbnail : fromRawMessageEmbedImageResponse(src.thumbnail),
         video: src.video == null ? src.video : fromRawMessageEmbedVideoResponse(src.video),
+        audio: src.audio == null ? src.audio : fromRawMessageEmbedAudioResponse(src.audio),
         footer: src.footer == null ? src.footer : fromRawMessageEmbedFooterResponse(src.footer),
         flags: src.flags,
         components: src.components == null ? src.components : src.components.map(item => fromRawContainerComponentResponse(item))
@@ -31006,6 +32166,7 @@ export function toRawMessageEmbedResponse(src: MessageEmbedResponse): RawTypes.M
         image: src.image == null ? src.image : toRawMessageEmbedImageResponse(src.image),
         thumbnail: src.thumbnail == null ? src.thumbnail : toRawMessageEmbedImageResponse(src.thumbnail),
         video: src.video == null ? src.video : toRawMessageEmbedVideoResponse(src.video),
+        audio: src.audio == null ? src.audio : toRawMessageEmbedAudioResponse(src.audio),
         footer: src.footer == null ? src.footer : toRawMessageEmbedFooterResponse(src.footer),
         flags: src.flags,
         components: src.components == null ? src.components : src.components.map(item => toRawContainerComponentResponse(item))
@@ -31024,6 +32185,7 @@ export class MessageEmbedResponseBuilder implements MessageEmbedResponse {
     #image?: MessageEmbedImageResponse;
     #thumbnail?: MessageEmbedImageResponse;
     #video?: MessageEmbedVideoResponse;
+    #audio?: MessageEmbedAudioResponse;
     #footer?: MessageEmbedFooterResponse;
     #flags?: number | null;
     #components?: ContainerComponentResponse[];
@@ -31040,6 +32202,7 @@ export class MessageEmbedResponseBuilder implements MessageEmbedResponse {
         image?: MessageEmbedImageResponse;
         thumbnail?: MessageEmbedImageResponse;
         video?: MessageEmbedVideoResponse;
+        audio?: MessageEmbedAudioResponse;
         footer?: MessageEmbedFooterResponse;
         flags?: number | null;
         components?: ContainerComponentResponse[];
@@ -31056,6 +32219,7 @@ export class MessageEmbedResponseBuilder implements MessageEmbedResponse {
         this.image = options.image;
         this.thumbnail = options.thumbnail;
         this.video = options.video;
+        this.audio = options.audio;
         this.footer = options.footer;
         this.flags = options.flags;
         this.components = options.components;
@@ -31095,6 +32259,9 @@ export class MessageEmbedResponseBuilder implements MessageEmbedResponse {
     }
     get video(): MessageEmbedVideoResponse | undefined {
         return this.#video;
+    }
+    get audio(): MessageEmbedAudioResponse | undefined {
+        return this.#audio;
     }
     get footer(): MessageEmbedFooterResponse | undefined {
         return this.#footer;
@@ -31141,6 +32308,9 @@ export class MessageEmbedResponseBuilder implements MessageEmbedResponse {
     set video(value: MessageEmbedVideoResponse | undefined) {
         this.#video = value;
     }
+    set audio(value: MessageEmbedAudioResponse | undefined) {
+        this.#audio = value;
+    }
     set footer(value: MessageEmbedFooterResponse | undefined) {
         this.#footer = value;
     }
@@ -31151,7 +32321,7 @@ export class MessageEmbedResponseBuilder implements MessageEmbedResponse {
         this.#components = value;
     }
 }
-export function createMessageEmbedResponse(type: string, url?: URL | `${string}:${string}`, title?: string, description?: string, color?: number, timestamp?: Date | number | string, fields?: MessageEmbedFieldResponse[], author?: MessageEmbedAuthorResponse, provider?: MessageEmbedProviderResponse, image?: MessageEmbedImageResponse, thumbnail?: MessageEmbedImageResponse, video?: MessageEmbedVideoResponse, footer?: MessageEmbedFooterResponse, flags?: number | null, components?: ContainerComponentResponse[]): MessageEmbedResponse { return {
+export function createMessageEmbedResponse(type: string, url?: URL | `${string}:${string}`, title?: string, description?: string, color?: number, timestamp?: Date | number | string, fields?: MessageEmbedFieldResponse[], author?: MessageEmbedAuthorResponse, provider?: MessageEmbedProviderResponse, image?: MessageEmbedImageResponse, thumbnail?: MessageEmbedImageResponse, video?: MessageEmbedVideoResponse, audio?: MessageEmbedAudioResponse, footer?: MessageEmbedFooterResponse, flags?: number | null, components?: ContainerComponentResponse[]): MessageEmbedResponse { return {
     type: type,
     url: url == null ? url : new URL(url),
     title: title,
@@ -31164,6 +32334,7 @@ export function createMessageEmbedResponse(type: string, url?: URL | `${string}:
     image: image,
     thumbnail: thumbnail,
     video: video,
+    audio: audio,
     footer: footer,
     flags: flags,
     components: components
@@ -31872,6 +33043,7 @@ export interface MessageResponse {
     interactionMetadata?: ApplicationCommandInteractionMetadataResponse | MessageComponentInteractionMetadataResponse | ModalSubmitInteractionMetadataResponse;
     messageSnapshots?: MessageSnapshotResponse[];
     lobbyMember?: MessageLobbyMemberResponse;
+    actor?: UserResponse;
     reactions?: MessageReactionResponse[];
     referencedMessage?: null | BasicMessageResponse;
 }
@@ -31931,6 +33103,7 @@ export function fromRawMessageResponse(src: RawTypes.MessageResponse): MessageRe
         })(),
         messageSnapshots: src.message_snapshots == null ? src.message_snapshots : src.message_snapshots.map(item => fromRawMessageSnapshotResponse(item)),
         lobbyMember: src.lobby_member == null ? src.lobby_member : fromRawMessageLobbyMemberResponse(src.lobby_member),
+        actor: src.actor == null ? src.actor : fromRawUserResponse(src.actor),
         reactions: src.reactions == null ? src.reactions : src.reactions.map(item => fromRawMessageReactionResponse(item)),
         referencedMessage: src.referenced_message == null ? src.referenced_message : fromRawBasicMessageResponse(src.referenced_message)
     };
@@ -31991,6 +33164,7 @@ export function toRawMessageResponse(src: MessageResponse): RawTypes.MessageResp
         })(),
         message_snapshots: src.messageSnapshots == null ? src.messageSnapshots : src.messageSnapshots.map(item => toRawMessageSnapshotResponse(item)),
         lobby_member: src.lobbyMember == null ? src.lobbyMember : toRawMessageLobbyMemberResponse(src.lobbyMember),
+        actor: src.actor == null ? src.actor : toRawUserResponse(src.actor),
         reactions: src.reactions == null ? src.reactions : src.reactions.map(item => toRawMessageReactionResponse(item)),
         referenced_message: src.referencedMessage == null ? src.referencedMessage : toRawBasicMessageResponse(src.referencedMessage)
     };
@@ -32033,6 +33207,7 @@ export class MessageResponseBuilder implements MessageResponse {
     #interactionMetadata?: ApplicationCommandInteractionMetadataResponse | MessageComponentInteractionMetadataResponse | ModalSubmitInteractionMetadataResponse;
     #messageSnapshots?: MessageSnapshotResponse[];
     #lobbyMember?: MessageLobbyMemberResponse;
+    #actor?: UserResponse;
     #reactions?: MessageReactionResponse[];
     #referencedMessage?: null | BasicMessageResponse;
     constructor(options: {
@@ -32073,6 +33248,7 @@ export class MessageResponseBuilder implements MessageResponse {
         interactionMetadata?: ApplicationCommandInteractionMetadataResponse | MessageComponentInteractionMetadataResponse | ModalSubmitInteractionMetadataResponse;
         messageSnapshots?: MessageSnapshotResponse[];
         lobbyMember?: MessageLobbyMemberResponse;
+        actor?: UserResponse;
         reactions?: MessageReactionResponse[];
         referencedMessage?: null | BasicMessageResponse;
     }) {
@@ -32113,6 +33289,7 @@ export class MessageResponseBuilder implements MessageResponse {
         this.interactionMetadata = options.interactionMetadata;
         this.messageSnapshots = options.messageSnapshots;
         this.lobbyMember = options.lobbyMember;
+        this.actor = options.actor;
         this.reactions = options.reactions;
         this.referencedMessage = options.referencedMessage;
     }
@@ -32226,6 +33403,9 @@ export class MessageResponseBuilder implements MessageResponse {
     }
     get lobbyMember(): MessageLobbyMemberResponse | undefined {
         return this.#lobbyMember;
+    }
+    get actor(): UserResponse | undefined {
+        return this.#actor;
     }
     get reactions(): MessageReactionResponse[] | undefined {
         return this.#reactions;
@@ -32361,6 +33541,9 @@ export class MessageResponseBuilder implements MessageResponse {
     set lobbyMember(value: MessageLobbyMemberResponse | undefined) {
         this.#lobbyMember = value;
     }
+    set actor(value: UserResponse | undefined) {
+        this.#actor = value;
+    }
     set reactions(value: MessageReactionResponse[] | undefined) {
         this.#reactions = value;
     }
@@ -32368,7 +33551,7 @@ export class MessageResponseBuilder implements MessageResponse {
         this.#referencedMessage = value;
     }
 }
-export function createMessageResponse(type: MessageType, content: string, mentions: UserResponse[], mentionRoles: Set<SnowflakeType> | RawTypes.SnowflakeType[], attachments: MessageAttachmentResponse[], embeds: MessageEmbedResponse[], timestamp: Date | number | string, editedTimestamp: (Date | number | string) | null, flags: number, components: (ActionRowComponentResponse | ContainerComponentResponse | FileComponentResponse | MediaGalleryComponentResponse | SectionComponentResponse | SeparatorComponentResponse | TextDisplayComponentResponse)[], id: SnowflakeType, channelId: SnowflakeType, author: UserResponse, pinned: boolean, mentionEveryone: boolean, tts: boolean, stickers?: (GuildStickerResponse | StandardStickerResponse)[], stickerItems?: MessageStickerItemResponse[], call?: MessageCallResponse, activity?: MessageActivityResponse, application?: BasicApplicationResponseWithBot, applicationId?: SnowflakeType, interaction?: MessageInteractionResponse, nonce?: number | string, webhookId?: SnowflakeType, messageReference?: MessageReferenceResponse, thread?: ThreadResponse, mentionChannels?: MessageMentionChannelResponse[], roleSubscriptionData?: MessageRoleSubscriptionDataResponse, purchaseNotification?: PurchaseNotificationResponse, position?: number, resolved?: ResolvedObjectsResponse, poll?: PollResponse, sharedClientTheme?: CustomClientThemeResponse, interactionMetadata?: ApplicationCommandInteractionMetadataResponse | MessageComponentInteractionMetadataResponse | ModalSubmitInteractionMetadataResponse, messageSnapshots?: MessageSnapshotResponse[], lobbyMember?: MessageLobbyMemberResponse, reactions?: MessageReactionResponse[], referencedMessage?: null | BasicMessageResponse): MessageResponse { return {
+export function createMessageResponse(type: MessageType, content: string, mentions: UserResponse[], mentionRoles: Set<SnowflakeType> | RawTypes.SnowflakeType[], attachments: MessageAttachmentResponse[], embeds: MessageEmbedResponse[], timestamp: Date | number | string, editedTimestamp: (Date | number | string) | null, flags: number, components: (ActionRowComponentResponse | ContainerComponentResponse | FileComponentResponse | MediaGalleryComponentResponse | SectionComponentResponse | SeparatorComponentResponse | TextDisplayComponentResponse)[], id: SnowflakeType, channelId: SnowflakeType, author: UserResponse, pinned: boolean, mentionEveryone: boolean, tts: boolean, stickers?: (GuildStickerResponse | StandardStickerResponse)[], stickerItems?: MessageStickerItemResponse[], call?: MessageCallResponse, activity?: MessageActivityResponse, application?: BasicApplicationResponseWithBot, applicationId?: SnowflakeType, interaction?: MessageInteractionResponse, nonce?: number | string, webhookId?: SnowflakeType, messageReference?: MessageReferenceResponse, thread?: ThreadResponse, mentionChannels?: MessageMentionChannelResponse[], roleSubscriptionData?: MessageRoleSubscriptionDataResponse, purchaseNotification?: PurchaseNotificationResponse, position?: number, resolved?: ResolvedObjectsResponse, poll?: PollResponse, sharedClientTheme?: CustomClientThemeResponse, interactionMetadata?: ApplicationCommandInteractionMetadataResponse | MessageComponentInteractionMetadataResponse | ModalSubmitInteractionMetadataResponse, messageSnapshots?: MessageSnapshotResponse[], lobbyMember?: MessageLobbyMemberResponse, actor?: UserResponse, reactions?: MessageReactionResponse[], referencedMessage?: null | BasicMessageResponse): MessageResponse { return {
     type: type,
     content: content,
     mentions: mentions,
@@ -32423,6 +33606,7 @@ export function createMessageResponse(type: MessageType, content: string, mentio
     })(),
     messageSnapshots: messageSnapshots,
     lobbyMember: lobbyMember,
+    actor: actor,
     reactions: reactions,
     referencedMessage: referencedMessage
 }; }
@@ -33005,6 +34189,89 @@ export function createModalInteractionCallbackRequestData(customId: string, titl
         case MessageComponentTypes.LABEL: return item;
         case MessageComponentTypes.TEXT_DISPLAY: return item;
     } })
+}; }
+export interface ModalSubmitInteractionData {
+    /**
+     * custom_id of the modal.
+     */
+    customId: string;
+    /**
+     * Components submitted within the modal.
+     */
+    components?: (RawTypes.ModalSubmitInteractionActionRowComponent | RawTypes.ModalSubmitInteractionTextDisplayComponent | RawTypes.ModalSubmitInteractionLabelComponent)[];
+    /**
+     * Resolved entities included in the modal submit interaction.
+     */
+    resolved?: ResolvedObjectsResponse;
+}
+export function fromRawModalSubmitInteractionData(src: RawTypes.ModalSubmitInteractionData): ModalSubmitInteractionData {
+    return {
+        customId: src.custom_id,
+        components: src.components,
+        resolved: src.resolved == null ? src.resolved : fromRawResolvedObjectsResponse(src.resolved)
+    };
+}
+export function toRawModalSubmitInteractionData(src: ModalSubmitInteractionData): RawTypes.ModalSubmitInteractionData {
+    return {
+        custom_id: src.customId,
+        components: src.components,
+        resolved: src.resolved == null ? src.resolved : toRawResolvedObjectsResponse(src.resolved)
+    };
+}
+export class ModalSubmitInteractionDataBuilder implements ModalSubmitInteractionData {
+    /**
+     * custom_id of the modal.
+     */
+    #customId!: string;
+    /**
+     * Components submitted within the modal.
+     */
+    #components?: (RawTypes.ModalSubmitInteractionActionRowComponent | RawTypes.ModalSubmitInteractionTextDisplayComponent | RawTypes.ModalSubmitInteractionLabelComponent)[];
+    /**
+     * Resolved entities included in the modal submit interaction.
+     */
+    #resolved?: ResolvedObjectsResponse;
+    constructor(options: {
+        /**
+         * custom_id of the modal.
+         */
+        customId: string;
+        /**
+         * Components submitted within the modal.
+         */
+        components?: (RawTypes.ModalSubmitInteractionActionRowComponent | RawTypes.ModalSubmitInteractionTextDisplayComponent | RawTypes.ModalSubmitInteractionLabelComponent)[];
+        /**
+         * Resolved entities included in the modal submit interaction.
+         */
+        resolved?: ResolvedObjectsResponse;
+    }) {
+        this.customId = options.customId;
+        this.components = options.components;
+        this.resolved = options.resolved;
+    }
+    get customId(): string {
+        return this.#customId;
+    }
+    get components(): (RawTypes.ModalSubmitInteractionActionRowComponent | RawTypes.ModalSubmitInteractionTextDisplayComponent | RawTypes.ModalSubmitInteractionLabelComponent)[] | undefined {
+        return this.#components;
+    }
+    get resolved(): ResolvedObjectsResponse | undefined {
+        return this.#resolved;
+    }
+    set customId(value: string) {
+        this.#customId = value;
+    }
+    set components(value: (RawTypes.ModalSubmitInteractionActionRowComponent | RawTypes.ModalSubmitInteractionTextDisplayComponent | RawTypes.ModalSubmitInteractionLabelComponent)[] | undefined) {
+        this.#components = value;
+    }
+    set resolved(value: ResolvedObjectsResponse | undefined) {
+        this.#resolved = value;
+    }
+}
+export function createModalSubmitInteractionData(customId: string, components?: (RawTypes.ModalSubmitInteractionActionRowComponent | RawTypes.ModalSubmitInteractionTextDisplayComponent | RawTypes.ModalSubmitInteractionLabelComponent)[], resolved?: ResolvedObjectsResponse): ModalSubmitInteractionData { return {
+    customId: customId,
+    components: components,
+    resolved: resolved
 }; }
 export interface ModalSubmitInteractionMetadataResponse {
     id: SnowflakeType;
@@ -34900,6 +36167,45 @@ export function createPartialGuildSubscriptionIntegrationResponse(id: SnowflakeT
     name: name,
     account: account
 }; }
+export interface PermissionsResponse {
+    /**
+     * The computed permissions, as a stringified bitfield
+     */
+    permissions: string;
+}
+export function fromRawPermissionsResponse(src: RawTypes.PermissionsResponse): PermissionsResponse {
+    return {
+        permissions: src.permissions
+    };
+}
+export function toRawPermissionsResponse(src: PermissionsResponse): RawTypes.PermissionsResponse {
+    return {
+        permissions: src.permissions
+    };
+}
+export class PermissionsResponseBuilder implements PermissionsResponse {
+    /**
+     * The computed permissions, as a stringified bitfield
+     */
+    #permissions!: string;
+    constructor(options: {
+        /**
+         * The computed permissions, as a stringified bitfield
+         */
+        permissions: string;
+    }) {
+        this.permissions = options.permissions;
+    }
+    get permissions(): string {
+        return this.#permissions;
+    }
+    set permissions(value: string) {
+        this.#permissions = value;
+    }
+}
+export function createPermissionsResponse(permissions: string): PermissionsResponse { return {
+    permissions: permissions
+}; }
 export enum Permissions {
     /**
      * Allows creation of instant invites
@@ -36176,6 +37482,7 @@ export interface PrivateApplicationResponse {
     flagsNew: string;
     bot?: UserResponse;
     slug?: string;
+    conjureProjectId?: SnowflakeType;
     vibegrationsProjectId?: SnowflakeType;
     guildId?: SnowflakeType;
     rpcOrigins?: string[];
@@ -36216,6 +37523,7 @@ export function fromRawPrivateApplicationResponse(src: RawTypes.PrivateApplicati
         flagsNew: src.flags_new,
         bot: src.bot == null ? src.bot : fromRawUserResponse(src.bot),
         slug: src.slug,
+        conjureProjectId: src.conjure_project_id,
         vibegrationsProjectId: src.vibegrations_project_id,
         guildId: src.guild_id,
         rpcOrigins: src.rpc_origins,
@@ -36257,6 +37565,7 @@ export function toRawPrivateApplicationResponse(src: PrivateApplicationResponse)
         flags_new: src.flagsNew,
         bot: src.bot == null ? src.bot : toRawUserResponse(src.bot),
         slug: src.slug,
+        conjure_project_id: src.conjureProjectId,
         vibegrations_project_id: src.vibegrationsProjectId,
         guild_id: src.guildId,
         rpc_origins: src.rpcOrigins,
@@ -36297,6 +37606,7 @@ export class PrivateApplicationResponseBuilder implements PrivateApplicationResp
     #flagsNew!: string;
     #bot?: UserResponse;
     #slug?: string;
+    #conjureProjectId?: SnowflakeType;
     #vibegrationsProjectId?: SnowflakeType;
     #guildId?: SnowflakeType;
     #rpcOrigins?: string[];
@@ -36335,6 +37645,7 @@ export class PrivateApplicationResponseBuilder implements PrivateApplicationResp
         flagsNew: string;
         bot?: UserResponse;
         slug?: string;
+        conjureProjectId?: SnowflakeType;
         vibegrationsProjectId?: SnowflakeType;
         guildId?: SnowflakeType;
         rpcOrigins?: string[];
@@ -36375,6 +37686,7 @@ export class PrivateApplicationResponseBuilder implements PrivateApplicationResp
         this.flagsNew = options.flagsNew;
         this.bot = options.bot;
         this.slug = options.slug;
+        this.conjureProjectId = options.conjureProjectId;
         this.vibegrationsProjectId = options.vibegrationsProjectId;
         this.guildId = options.guildId;
         this.rpcOrigins = options.rpcOrigins;
@@ -36434,6 +37746,9 @@ export class PrivateApplicationResponseBuilder implements PrivateApplicationResp
     }
     get slug(): string | undefined {
         return this.#slug;
+    }
+    get conjureProjectId(): SnowflakeType | undefined {
+        return this.#conjureProjectId;
     }
     get vibegrationsProjectId(): SnowflakeType | undefined {
         return this.#vibegrationsProjectId;
@@ -36546,6 +37861,9 @@ export class PrivateApplicationResponseBuilder implements PrivateApplicationResp
     set slug(value: string | undefined) {
         this.#slug = value;
     }
+    set conjureProjectId(value: SnowflakeType | undefined) {
+        this.#conjureProjectId = value;
+    }
     set vibegrationsProjectId(value: SnowflakeType | undefined) {
         this.#vibegrationsProjectId = value;
     }
@@ -36627,7 +37945,7 @@ export class PrivateApplicationResponseBuilder implements PrivateApplicationResp
         this.#eligibleOauth2Scopes = value;
     }
 }
-export function createPrivateApplicationResponse(id: SnowflakeType, name: string, icon: string | null, description: string, type: null | ApplicationTypes, flags: number, flagsNew: string, verifyKey: string, redirectUris: (URL | `${string}:${string}`)[], interactionsEndpointUrl: (URL | `${string}:${string}`) | null, roleConnectionsVerificationUrl: (URL | `${string}:${string}`) | null, owner: UserResponse, approximateGuildCount: number, approximateUserInstallCount: number, approximateUserAuthorizationCount: number, explicitContentFilter: ApplicationExplicitContentFilterTypes, team: null | TeamResponse, eligibleOauth2Scopes: OAuth2Scopes[], coverImage?: string, primarySkuId?: SnowflakeType, bot?: UserResponse, slug?: string, vibegrationsProjectId?: SnowflakeType, guildId?: SnowflakeType, rpcOrigins?: string[], botPublic?: boolean, botRequireCodeGrant?: boolean, termsOfServiceUrl?: URL | `${string}:${string}`, privacyPolicyUrl?: URL | `${string}:${string}`, customInstallUrl?: URL | `${string}:${string}`, installParams?: ApplicationOAuth2InstallParamsResponse, integrationTypesConfig?: Map<string, ApplicationIntegrationTypeConfigurationResponse> | {
+export function createPrivateApplicationResponse(id: SnowflakeType, name: string, icon: string | null, description: string, type: null | ApplicationTypes, flags: number, flagsNew: string, verifyKey: string, redirectUris: (URL | `${string}:${string}`)[], interactionsEndpointUrl: (URL | `${string}:${string}`) | null, roleConnectionsVerificationUrl: (URL | `${string}:${string}`) | null, owner: UserResponse, approximateGuildCount: number, approximateUserInstallCount: number, approximateUserAuthorizationCount: number, explicitContentFilter: ApplicationExplicitContentFilterTypes, team: null | TeamResponse, eligibleOauth2Scopes: OAuth2Scopes[], coverImage?: string, primarySkuId?: SnowflakeType, bot?: UserResponse, slug?: string, conjureProjectId?: SnowflakeType, vibegrationsProjectId?: SnowflakeType, guildId?: SnowflakeType, rpcOrigins?: string[], botPublic?: boolean, botRequireCodeGrant?: boolean, termsOfServiceUrl?: URL | `${string}:${string}`, privacyPolicyUrl?: URL | `${string}:${string}`, customInstallUrl?: URL | `${string}:${string}`, installParams?: ApplicationOAuth2InstallParamsResponse, integrationTypesConfig?: Map<string, ApplicationIntegrationTypeConfigurationResponse> | {
     [key: string]: RawTypes.ApplicationIntegrationTypeConfigurationResponse;
 }, maxParticipants?: number | null, tags?: Set<string> | string[], eventWebhooksUrl?: (URL | `${string}:${string}`) | null, eventWebhooksStatus?: ApplicationEventWebhooksStatus, eventWebhooksTypes?: Set<ActionTypes.APPLICATION_AUTHORIZED | ActionTypes.APPLICATION_DEAUTHORIZED | ActionTypes.ENTITLEMENT_CREATE | ActionTypes.ENTITLEMENT_DELETE | ActionTypes.ENTITLEMENT_UPDATE | ActionTypes.GAME_DIRECT_MESSAGE_CREATE | ActionTypes.GAME_DIRECT_MESSAGE_DELETE | ActionTypes.GAME_DIRECT_MESSAGE_UPDATE | ActionTypes.LOBBY_MESSAGE_CREATE | ActionTypes.LOBBY_MESSAGE_DELETE | ActionTypes.LOBBY_MESSAGE_UPDATE | ActionTypes.QUEST_USER_ENROLLMENT> | (ActionTypes.APPLICATION_AUTHORIZED | ActionTypes.APPLICATION_DEAUTHORIZED | ActionTypes.ENTITLEMENT_CREATE | ActionTypes.ENTITLEMENT_DELETE | ActionTypes.ENTITLEMENT_UPDATE | ActionTypes.GAME_DIRECT_MESSAGE_CREATE | ActionTypes.GAME_DIRECT_MESSAGE_DELETE | ActionTypes.GAME_DIRECT_MESSAGE_UPDATE | ActionTypes.LOBBY_MESSAGE_CREATE | ActionTypes.LOBBY_MESSAGE_DELETE | ActionTypes.LOBBY_MESSAGE_UPDATE | ActionTypes.QUEST_USER_ENROLLMENT)[]): PrivateApplicationResponse { return {
     id: id,
@@ -36652,6 +37970,7 @@ export function createPrivateApplicationResponse(id: SnowflakeType, name: string
     primarySkuId: primarySkuId,
     bot: bot,
     slug: slug,
+    conjureProjectId: conjureProjectId,
     vibegrationsProjectId: vibegrationsProjectId,
     guildId: guildId,
     rpcOrigins: rpcOrigins,
@@ -38412,6 +39731,8 @@ export interface ResolvedObjectsResponse {
     members?: Map<string, BasicGuildMemberResponse> | null;
     channels?: Map<string, GuildChannelResponse | PrivateChannelResponse | PrivateGroupChannelResponse | ThreadResponse> | null;
     roles?: Map<string, GuildRoleResponse> | null;
+    messages?: Map<string, BasicMessageResponse> | null;
+    attachments?: Map<string, AttachmentResponse> | null;
 }
 export function fromRawResolvedObjectsResponse(src: RawTypes.ResolvedObjectsResponse): ResolvedObjectsResponse {
     return {
@@ -38433,7 +39754,9 @@ export function fromRawResolvedObjectsResponse(src: RawTypes.ResolvedObjectsResp
                     case RawTypes.ChannelTypes.PRIVATE_THREAD: return fromRawThreadResponse(value);
                 }
             })()])),
-        roles: src.roles == null ? src.roles : new Map(Object.entries(src.roles).map(([key, value]) => [key, fromRawGuildRoleResponse(value)]))
+        roles: src.roles == null ? src.roles : new Map(Object.entries(src.roles).map(([key, value]) => [key, fromRawGuildRoleResponse(value)])),
+        messages: src.messages == null ? src.messages : new Map(Object.entries(src.messages).map(([key, value]) => [key, fromRawBasicMessageResponse(value)])),
+        attachments: src.attachments == null ? src.attachments : new Map(Object.entries(src.attachments).map(([key, value]) => [key, fromRawAttachmentResponse(value)]))
     };
 }
 export function toRawResolvedObjectsResponse(src: ResolvedObjectsResponse): RawTypes.ResolvedObjectsResponse {
@@ -38456,7 +39779,9 @@ export function toRawResolvedObjectsResponse(src: ResolvedObjectsResponse): RawT
                     case ChannelTypes.PRIVATE_THREAD: return toRawThreadResponse(value);
                 }
             })()])),
-        roles: src.roles == null ? src.roles : Object.fromEntries([...src.roles].map(([key, value]) => [key, toRawGuildRoleResponse(value)]))
+        roles: src.roles == null ? src.roles : Object.fromEntries([...src.roles].map(([key, value]) => [key, toRawGuildRoleResponse(value)])),
+        messages: src.messages == null ? src.messages : Object.fromEntries([...src.messages].map(([key, value]) => [key, toRawBasicMessageResponse(value)])),
+        attachments: src.attachments == null ? src.attachments : Object.fromEntries([...src.attachments].map(([key, value]) => [key, toRawAttachmentResponse(value)]))
     };
 }
 export class ResolvedObjectsResponseBuilder implements ResolvedObjectsResponse {
@@ -38464,6 +39789,8 @@ export class ResolvedObjectsResponseBuilder implements ResolvedObjectsResponse {
     #members?: Map<string, BasicGuildMemberResponse> | null;
     #channels?: Map<string, GuildChannelResponse | PrivateChannelResponse | PrivateGroupChannelResponse | ThreadResponse> | null;
     #roles?: Map<string, GuildRoleResponse> | null;
+    #messages?: Map<string, BasicMessageResponse> | null;
+    #attachments?: Map<string, AttachmentResponse> | null;
     constructor(options: {
         users?: (Map<string, UserResponse> | {
             [key: string]: RawTypes.UserResponse;
@@ -38477,11 +39804,19 @@ export class ResolvedObjectsResponseBuilder implements ResolvedObjectsResponse {
         roles?: (Map<string, GuildRoleResponse> | {
             [key: string]: RawTypes.GuildRoleResponse;
         }) | null;
+        messages?: (Map<string, BasicMessageResponse> | {
+            [key: string]: RawTypes.BasicMessageResponse;
+        }) | null;
+        attachments?: (Map<string, AttachmentResponse> | {
+            [key: string]: RawTypes.AttachmentResponse;
+        }) | null;
     }) {
         this.users = options.users;
         this.members = options.members;
         this.channels = options.channels;
         this.roles = options.roles;
+        this.messages = options.messages;
+        this.attachments = options.attachments;
     }
     get users(): (Map<string, UserResponse> | null) | undefined {
         return this.#users;
@@ -38494,6 +39829,12 @@ export class ResolvedObjectsResponseBuilder implements ResolvedObjectsResponse {
     }
     get roles(): (Map<string, GuildRoleResponse> | null) | undefined {
         return this.#roles;
+    }
+    get messages(): (Map<string, BasicMessageResponse> | null) | undefined {
+        return this.#messages;
+    }
+    get attachments(): (Map<string, AttachmentResponse> | null) | undefined {
+        return this.#attachments;
     }
     set users(value: ((Map<string, UserResponse> | {
         [key: string]: RawTypes.UserResponse;
@@ -38530,6 +39871,16 @@ export class ResolvedObjectsResponseBuilder implements ResolvedObjectsResponse {
     }) | null) | undefined) {
         this.#roles = value == null ? value : value instanceof Map ? value : new Map(Object.entries(value).map(([key, value]) => [key, fromRawGuildRoleResponse(value)]));
     }
+    set messages(value: ((Map<string, BasicMessageResponse> | {
+        [key: string]: RawTypes.BasicMessageResponse;
+    }) | null) | undefined) {
+        this.#messages = value == null ? value : value instanceof Map ? value : new Map(Object.entries(value).map(([key, value]) => [key, fromRawBasicMessageResponse(value)]));
+    }
+    set attachments(value: ((Map<string, AttachmentResponse> | {
+        [key: string]: RawTypes.AttachmentResponse;
+    }) | null) | undefined) {
+        this.#attachments = value == null ? value : value instanceof Map ? value : new Map(Object.entries(value).map(([key, value]) => [key, fromRawAttachmentResponse(value)]));
+    }
 }
 export function createResolvedObjectsResponse(users?: (Map<string, UserResponse> | {
     [key: string]: RawTypes.UserResponse;
@@ -38539,6 +39890,10 @@ export function createResolvedObjectsResponse(users?: (Map<string, UserResponse>
     [key: string]: RawTypes.GuildChannelResponse | RawTypes.PrivateChannelResponse | RawTypes.PrivateGroupChannelResponse | RawTypes.ThreadResponse;
 }) | null, roles?: (Map<string, GuildRoleResponse> | {
     [key: string]: RawTypes.GuildRoleResponse;
+}) | null, messages?: (Map<string, BasicMessageResponse> | {
+    [key: string]: RawTypes.BasicMessageResponse;
+}) | null, attachments?: (Map<string, AttachmentResponse> | {
+    [key: string]: RawTypes.AttachmentResponse;
 }) | null): ResolvedObjectsResponse { return {
     users: users == null ? users : users instanceof Map ? users : new Map(Object.entries(users).map(([key, value]) => [key, fromRawUserResponse(value)])),
     members: members == null ? members : members instanceof Map ? members : new Map(Object.entries(members).map(([key, value]) => [key, fromRawBasicGuildMemberResponse(value)])),
@@ -38558,7 +39913,9 @@ export function createResolvedObjectsResponse(users?: (Map<string, UserResponse>
                 case RawTypes.ChannelTypes.PRIVATE_THREAD: return fromRawThreadResponse(value);
             }
         })()])),
-    roles: roles == null ? roles : roles instanceof Map ? roles : new Map(Object.entries(roles).map(([key, value]) => [key, fromRawGuildRoleResponse(value)]))
+    roles: roles == null ? roles : roles instanceof Map ? roles : new Map(Object.entries(roles).map(([key, value]) => [key, fromRawGuildRoleResponse(value)])),
+    messages: messages == null ? messages : messages instanceof Map ? messages : new Map(Object.entries(messages).map(([key, value]) => [key, fromRawBasicMessageResponse(value)])),
+    attachments: attachments == null ? attachments : attachments instanceof Map ? attachments : new Map(Object.entries(attachments).map(([key, value]) => [key, fromRawAttachmentResponse(value)]))
 }; }
 export interface ResourceChannelResponse {
     channelId: SnowflakeType;
@@ -38656,6 +40013,7 @@ export interface RichEmbed {
     fields?: RichEmbedField[] | null;
     provider?: null | RichEmbedProvider;
     video?: null | RichEmbedVideo;
+    audio?: null | RichEmbedAudio;
 }
 export function fromRawRichEmbed(src: RawTypes.RichEmbed): RichEmbed {
     return {
@@ -38671,7 +40029,8 @@ export function fromRawRichEmbed(src: RawTypes.RichEmbed): RichEmbed {
         footer: src.footer == null ? src.footer : fromRawRichEmbedFooter(src.footer),
         fields: src.fields == null ? src.fields : src.fields.map(item => fromRawRichEmbedField(item)),
         provider: src.provider == null ? src.provider : fromRawRichEmbedProvider(src.provider),
-        video: src.video == null ? src.video : fromRawRichEmbedVideo(src.video)
+        video: src.video == null ? src.video : fromRawRichEmbedVideo(src.video),
+        audio: src.audio == null ? src.audio : fromRawRichEmbedAudio(src.audio)
     };
 }
 export function toRawRichEmbed(src: RichEmbed): RawTypes.RichEmbed {
@@ -38688,7 +40047,8 @@ export function toRawRichEmbed(src: RichEmbed): RawTypes.RichEmbed {
         footer: src.footer == null ? src.footer : toRawRichEmbedFooter(src.footer),
         fields: src.fields == null ? src.fields : src.fields.map(item => toRawRichEmbedField(item)),
         provider: src.provider == null ? src.provider : toRawRichEmbedProvider(src.provider),
-        video: src.video == null ? src.video : toRawRichEmbedVideo(src.video)
+        video: src.video == null ? src.video : toRawRichEmbedVideo(src.video),
+        audio: src.audio == null ? src.audio : toRawRichEmbedAudio(src.audio)
     };
 }
 export class RichEmbedBuilder implements RichEmbed {
@@ -38705,6 +40065,7 @@ export class RichEmbedBuilder implements RichEmbed {
     #fields?: RichEmbedField[] | null;
     #provider?: null | RichEmbedProvider;
     #video?: null | RichEmbedVideo;
+    #audio?: null | RichEmbedAudio;
     constructor(options: {
         type?: string | null;
         url?: (URL | `${string}:${string}`) | null;
@@ -38719,6 +40080,7 @@ export class RichEmbedBuilder implements RichEmbed {
         fields?: RichEmbedField[] | null;
         provider?: null | RichEmbedProvider;
         video?: null | RichEmbedVideo;
+        audio?: null | RichEmbedAudio;
     }) {
         this.type = options.type;
         this.url = options.url;
@@ -38733,6 +40095,7 @@ export class RichEmbedBuilder implements RichEmbed {
         this.fields = options.fields;
         this.provider = options.provider;
         this.video = options.video;
+        this.audio = options.audio;
     }
     get type(): (string | null) | undefined {
         return this.#type;
@@ -38773,6 +40136,9 @@ export class RichEmbedBuilder implements RichEmbed {
     get video(): (null | RichEmbedVideo) | undefined {
         return this.#video;
     }
+    get audio(): (null | RichEmbedAudio) | undefined {
+        return this.#audio;
+    }
     set type(value: (string | null) | undefined) {
         this.#type = value;
     }
@@ -38812,8 +40178,11 @@ export class RichEmbedBuilder implements RichEmbed {
     set video(value: (null | RichEmbedVideo) | undefined) {
         this.#video = value;
     }
+    set audio(value: (null | RichEmbedAudio) | undefined) {
+        this.#audio = value;
+    }
 }
-export function createRichEmbed(type?: string | null, url?: (URL | `${string}:${string}`) | null, title?: string | null, color?: number | null, timestamp?: (Date | number | string) | null, description?: string | null, author?: null | RichEmbedAuthor, image?: null | RichEmbedImage, thumbnail?: null | RichEmbedThumbnail, footer?: null | RichEmbedFooter, fields?: RichEmbedField[] | null, provider?: null | RichEmbedProvider, video?: null | RichEmbedVideo): RichEmbed { return {
+export function createRichEmbed(type?: string | null, url?: (URL | `${string}:${string}`) | null, title?: string | null, color?: number | null, timestamp?: (Date | number | string) | null, description?: string | null, author?: null | RichEmbedAuthor, image?: null | RichEmbedImage, thumbnail?: null | RichEmbedThumbnail, footer?: null | RichEmbedFooter, fields?: RichEmbedField[] | null, provider?: null | RichEmbedProvider, video?: null | RichEmbedVideo, audio?: null | RichEmbedAudio): RichEmbed { return {
     type: type,
     url: url == null ? url : new URL(url),
     title: title,
@@ -38826,7 +40195,51 @@ export function createRichEmbed(type?: string | null, url?: (URL | `${string}:${
     footer: footer,
     fields: fields,
     provider: provider,
-    video: video
+    video: video,
+    audio: audio
+}; }
+export interface RichEmbedAudio {
+    url?: URL | null;
+    description?: string | null;
+}
+export function fromRawRichEmbedAudio(src: RawTypes.RichEmbedAudio): RichEmbedAudio {
+    return {
+        url: src.url == null ? src.url : new URL(src.url),
+        description: src.description
+    };
+}
+export function toRawRichEmbedAudio(src: RichEmbedAudio): RawTypes.RichEmbedAudio {
+    return {
+        url: src.url == null ? src.url : src.url.toString() as `${string}:${string}`,
+        description: src.description
+    };
+}
+export class RichEmbedAudioBuilder implements RichEmbedAudio {
+    #url?: URL | null;
+    #description?: string | null;
+    constructor(options: {
+        url?: (URL | `${string}:${string}`) | null;
+        description?: string | null;
+    }) {
+        this.url = options.url;
+        this.description = options.description;
+    }
+    get url(): (URL | null) | undefined {
+        return this.#url;
+    }
+    get description(): (string | null) | undefined {
+        return this.#description;
+    }
+    set url(value: ((URL | `${string}:${string}`) | null) | undefined) {
+        this.#url = value == null ? value : new URL(value);
+    }
+    set description(value: (string | null) | undefined) {
+        this.#description = value;
+    }
+}
+export function createRichEmbedAudio(url?: (URL | `${string}:${string}`) | null, description?: string | null): RichEmbedAudio { return {
+    url: url == null ? url : new URL(url),
+    description: description
 }; }
 export interface RichEmbedAuthor {
     name?: string | null;
@@ -40821,10 +42234,14 @@ export interface SearchMessageResponse {
     interactionMetadata?: ApplicationCommandInteractionMetadataResponse | MessageComponentInteractionMetadataResponse | ModalSubmitInteractionMetadataResponse;
     messageSnapshots?: MessageSnapshotResponse[];
     lobbyMember?: MessageLobbyMemberResponse;
+    actor?: UserResponse;
     reactions?: MessageReactionResponse[];
     referencedMessage?: null | BasicMessageResponse;
     hit: boolean;
     restrictionCount?: number;
+    authorRestrictionCount?: number;
+    sourceAuthorRestrictionCount?: number;
+    forwardSourceAuthorId?: SnowflakeType;
 }
 export function fromRawSearchMessageResponse(src: RawTypes.SearchMessageResponse): SearchMessageResponse {
     return {
@@ -40882,10 +42299,14 @@ export function fromRawSearchMessageResponse(src: RawTypes.SearchMessageResponse
         })(),
         messageSnapshots: src.message_snapshots == null ? src.message_snapshots : src.message_snapshots.map(item => fromRawMessageSnapshotResponse(item)),
         lobbyMember: src.lobby_member == null ? src.lobby_member : fromRawMessageLobbyMemberResponse(src.lobby_member),
+        actor: src.actor == null ? src.actor : fromRawUserResponse(src.actor),
         reactions: src.reactions == null ? src.reactions : src.reactions.map(item => fromRawMessageReactionResponse(item)),
         referencedMessage: src.referenced_message == null ? src.referenced_message : fromRawBasicMessageResponse(src.referenced_message),
         hit: src.hit,
-        restrictionCount: src.restriction_count
+        restrictionCount: src.restriction_count,
+        authorRestrictionCount: src.author_restriction_count,
+        sourceAuthorRestrictionCount: src.source_author_restriction_count,
+        forwardSourceAuthorId: src.forward_source_author_id
     };
 }
 export function toRawSearchMessageResponse(src: SearchMessageResponse): RawTypes.SearchMessageResponse {
@@ -40944,10 +42365,14 @@ export function toRawSearchMessageResponse(src: SearchMessageResponse): RawTypes
         })(),
         message_snapshots: src.messageSnapshots == null ? src.messageSnapshots : src.messageSnapshots.map(item => toRawMessageSnapshotResponse(item)),
         lobby_member: src.lobbyMember == null ? src.lobbyMember : toRawMessageLobbyMemberResponse(src.lobbyMember),
+        actor: src.actor == null ? src.actor : toRawUserResponse(src.actor),
         reactions: src.reactions == null ? src.reactions : src.reactions.map(item => toRawMessageReactionResponse(item)),
         referenced_message: src.referencedMessage == null ? src.referencedMessage : toRawBasicMessageResponse(src.referencedMessage),
         hit: src.hit,
-        restriction_count: src.restrictionCount
+        restriction_count: src.restrictionCount,
+        author_restriction_count: src.authorRestrictionCount,
+        source_author_restriction_count: src.sourceAuthorRestrictionCount,
+        forward_source_author_id: src.forwardSourceAuthorId
     };
 }
 export class SearchMessageResponseBuilder implements SearchMessageResponse {
@@ -40988,10 +42413,14 @@ export class SearchMessageResponseBuilder implements SearchMessageResponse {
     #interactionMetadata?: ApplicationCommandInteractionMetadataResponse | MessageComponentInteractionMetadataResponse | ModalSubmitInteractionMetadataResponse;
     #messageSnapshots?: MessageSnapshotResponse[];
     #lobbyMember?: MessageLobbyMemberResponse;
+    #actor?: UserResponse;
     #reactions?: MessageReactionResponse[];
     #referencedMessage?: null | BasicMessageResponse;
     #hit!: boolean;
     #restrictionCount?: number;
+    #authorRestrictionCount?: number;
+    #sourceAuthorRestrictionCount?: number;
+    #forwardSourceAuthorId?: SnowflakeType;
     constructor(options: {
         type: MessageType;
         content: string;
@@ -41030,10 +42459,14 @@ export class SearchMessageResponseBuilder implements SearchMessageResponse {
         interactionMetadata?: ApplicationCommandInteractionMetadataResponse | MessageComponentInteractionMetadataResponse | ModalSubmitInteractionMetadataResponse;
         messageSnapshots?: MessageSnapshotResponse[];
         lobbyMember?: MessageLobbyMemberResponse;
+        actor?: UserResponse;
         reactions?: MessageReactionResponse[];
         referencedMessage?: null | BasicMessageResponse;
         hit: boolean;
         restrictionCount?: number;
+        authorRestrictionCount?: number;
+        sourceAuthorRestrictionCount?: number;
+        forwardSourceAuthorId?: SnowflakeType;
     }) {
         this.type = options.type;
         this.content = options.content;
@@ -41072,10 +42505,14 @@ export class SearchMessageResponseBuilder implements SearchMessageResponse {
         this.interactionMetadata = options.interactionMetadata;
         this.messageSnapshots = options.messageSnapshots;
         this.lobbyMember = options.lobbyMember;
+        this.actor = options.actor;
         this.reactions = options.reactions;
         this.referencedMessage = options.referencedMessage;
         this.hit = options.hit;
         this.restrictionCount = options.restrictionCount;
+        this.authorRestrictionCount = options.authorRestrictionCount;
+        this.sourceAuthorRestrictionCount = options.sourceAuthorRestrictionCount;
+        this.forwardSourceAuthorId = options.forwardSourceAuthorId;
     }
     get type(): MessageType {
         return this.#type;
@@ -41188,6 +42625,9 @@ export class SearchMessageResponseBuilder implements SearchMessageResponse {
     get lobbyMember(): MessageLobbyMemberResponse | undefined {
         return this.#lobbyMember;
     }
+    get actor(): UserResponse | undefined {
+        return this.#actor;
+    }
     get reactions(): MessageReactionResponse[] | undefined {
         return this.#reactions;
     }
@@ -41199,6 +42639,15 @@ export class SearchMessageResponseBuilder implements SearchMessageResponse {
     }
     get restrictionCount(): number | undefined {
         return this.#restrictionCount;
+    }
+    get authorRestrictionCount(): number | undefined {
+        return this.#authorRestrictionCount;
+    }
+    get sourceAuthorRestrictionCount(): number | undefined {
+        return this.#sourceAuthorRestrictionCount;
+    }
+    get forwardSourceAuthorId(): SnowflakeType | undefined {
+        return this.#forwardSourceAuthorId;
     }
     set type(value: MessageType) {
         this.#type = value;
@@ -41328,6 +42777,9 @@ export class SearchMessageResponseBuilder implements SearchMessageResponse {
     set lobbyMember(value: MessageLobbyMemberResponse | undefined) {
         this.#lobbyMember = value;
     }
+    set actor(value: UserResponse | undefined) {
+        this.#actor = value;
+    }
     set reactions(value: MessageReactionResponse[] | undefined) {
         this.#reactions = value;
     }
@@ -41340,8 +42792,17 @@ export class SearchMessageResponseBuilder implements SearchMessageResponse {
     set restrictionCount(value: number | undefined) {
         this.#restrictionCount = value;
     }
+    set authorRestrictionCount(value: number | undefined) {
+        this.#authorRestrictionCount = value;
+    }
+    set sourceAuthorRestrictionCount(value: number | undefined) {
+        this.#sourceAuthorRestrictionCount = value;
+    }
+    set forwardSourceAuthorId(value: SnowflakeType | undefined) {
+        this.#forwardSourceAuthorId = value;
+    }
 }
-export function createSearchMessageResponse(type: MessageType, content: string, mentions: UserResponse[], mentionRoles: Set<SnowflakeType> | RawTypes.SnowflakeType[], attachments: MessageAttachmentResponse[], embeds: MessageEmbedResponse[], timestamp: Date | number | string, editedTimestamp: (Date | number | string) | null, flags: number, components: (ActionRowComponentResponse | ContainerComponentResponse | FileComponentResponse | MediaGalleryComponentResponse | SectionComponentResponse | SeparatorComponentResponse | TextDisplayComponentResponse)[], id: SnowflakeType, channelId: SnowflakeType, author: UserResponse, pinned: boolean, mentionEveryone: boolean, tts: boolean, hit: boolean, stickers?: (GuildStickerResponse | StandardStickerResponse)[], stickerItems?: MessageStickerItemResponse[], call?: MessageCallResponse, activity?: MessageActivityResponse, application?: BasicApplicationResponseWithBot, applicationId?: SnowflakeType, interaction?: MessageInteractionResponse, nonce?: number | string, webhookId?: SnowflakeType, messageReference?: MessageReferenceResponse, thread?: ThreadResponse, mentionChannels?: MessageMentionChannelResponse[], roleSubscriptionData?: MessageRoleSubscriptionDataResponse, purchaseNotification?: PurchaseNotificationResponse, position?: number, resolved?: ResolvedObjectsResponse, poll?: PollResponse, sharedClientTheme?: CustomClientThemeResponse, interactionMetadata?: ApplicationCommandInteractionMetadataResponse | MessageComponentInteractionMetadataResponse | ModalSubmitInteractionMetadataResponse, messageSnapshots?: MessageSnapshotResponse[], lobbyMember?: MessageLobbyMemberResponse, reactions?: MessageReactionResponse[], referencedMessage?: null | BasicMessageResponse, restrictionCount?: number): SearchMessageResponse { return {
+export function createSearchMessageResponse(type: MessageType, content: string, mentions: UserResponse[], mentionRoles: Set<SnowflakeType> | RawTypes.SnowflakeType[], attachments: MessageAttachmentResponse[], embeds: MessageEmbedResponse[], timestamp: Date | number | string, editedTimestamp: (Date | number | string) | null, flags: number, components: (ActionRowComponentResponse | ContainerComponentResponse | FileComponentResponse | MediaGalleryComponentResponse | SectionComponentResponse | SeparatorComponentResponse | TextDisplayComponentResponse)[], id: SnowflakeType, channelId: SnowflakeType, author: UserResponse, pinned: boolean, mentionEveryone: boolean, tts: boolean, hit: boolean, stickers?: (GuildStickerResponse | StandardStickerResponse)[], stickerItems?: MessageStickerItemResponse[], call?: MessageCallResponse, activity?: MessageActivityResponse, application?: BasicApplicationResponseWithBot, applicationId?: SnowflakeType, interaction?: MessageInteractionResponse, nonce?: number | string, webhookId?: SnowflakeType, messageReference?: MessageReferenceResponse, thread?: ThreadResponse, mentionChannels?: MessageMentionChannelResponse[], roleSubscriptionData?: MessageRoleSubscriptionDataResponse, purchaseNotification?: PurchaseNotificationResponse, position?: number, resolved?: ResolvedObjectsResponse, poll?: PollResponse, sharedClientTheme?: CustomClientThemeResponse, interactionMetadata?: ApplicationCommandInteractionMetadataResponse | MessageComponentInteractionMetadataResponse | ModalSubmitInteractionMetadataResponse, messageSnapshots?: MessageSnapshotResponse[], lobbyMember?: MessageLobbyMemberResponse, actor?: UserResponse, reactions?: MessageReactionResponse[], referencedMessage?: null | BasicMessageResponse, restrictionCount?: number, authorRestrictionCount?: number, sourceAuthorRestrictionCount?: number, forwardSourceAuthorId?: SnowflakeType): SearchMessageResponse { return {
     type: type,
     content: content,
     mentions: mentions,
@@ -41397,9 +42858,13 @@ export function createSearchMessageResponse(type: MessageType, content: string, 
     })(),
     messageSnapshots: messageSnapshots,
     lobbyMember: lobbyMember,
+    actor: actor,
     reactions: reactions,
     referencedMessage: referencedMessage,
-    restrictionCount: restrictionCount
+    restrictionCount: restrictionCount,
+    authorRestrictionCount: authorRestrictionCount,
+    sourceAuthorRestrictionCount: sourceAuthorRestrictionCount,
+    forwardSourceAuthorId: forwardSourceAuthorId
 }; }
 export enum SearchableEmbedType {
     IMAGE = "image",
@@ -46199,10 +47664,14 @@ export function createUnfurledMediaRequestWithAttachmentReferenceRequired(url: U
 export interface UnfurledMediaResponse {
     id: SnowflakeType;
     url: string;
-    proxyUrl: string;
+    proxyUrl?: string;
     width?: number | null;
     height?: number | null;
+    placeholder?: string | null;
+    placeholderVersion?: number | null;
+    contentScanMetadata?: ContentScanMetadataResponse;
     contentType?: string | null;
+    flags?: number;
     attachmentId?: SnowflakeType;
 }
 export function fromRawUnfurledMediaResponse(src: RawTypes.UnfurledMediaResponse): UnfurledMediaResponse {
@@ -46212,7 +47681,11 @@ export function fromRawUnfurledMediaResponse(src: RawTypes.UnfurledMediaResponse
         proxyUrl: src.proxy_url,
         width: src.width,
         height: src.height,
+        placeholder: src.placeholder,
+        placeholderVersion: src.placeholder_version,
+        contentScanMetadata: src.content_scan_metadata == null ? src.content_scan_metadata : fromRawContentScanMetadataResponse(src.content_scan_metadata),
         contentType: src.content_type,
+        flags: src.flags,
         attachmentId: src.attachment_id
     };
 }
@@ -46223,25 +47696,37 @@ export function toRawUnfurledMediaResponse(src: UnfurledMediaResponse): RawTypes
         proxy_url: src.proxyUrl,
         width: src.width,
         height: src.height,
+        placeholder: src.placeholder,
+        placeholder_version: src.placeholderVersion,
+        content_scan_metadata: src.contentScanMetadata == null ? src.contentScanMetadata : toRawContentScanMetadataResponse(src.contentScanMetadata),
         content_type: src.contentType,
+        flags: src.flags,
         attachment_id: src.attachmentId
     };
 }
 export class UnfurledMediaResponseBuilder implements UnfurledMediaResponse {
     #id!: SnowflakeType;
     #url!: string;
-    #proxyUrl!: string;
+    #proxyUrl?: string;
     #width?: number | null;
     #height?: number | null;
+    #placeholder?: string | null;
+    #placeholderVersion?: number | null;
+    #contentScanMetadata?: ContentScanMetadataResponse;
     #contentType?: string | null;
+    #flags?: number;
     #attachmentId?: SnowflakeType;
     constructor(options: {
         id: SnowflakeType;
         url: string;
-        proxyUrl: string;
+        proxyUrl?: string;
         width?: number | null;
         height?: number | null;
+        placeholder?: string | null;
+        placeholderVersion?: number | null;
+        contentScanMetadata?: ContentScanMetadataResponse;
         contentType?: string | null;
+        flags?: number;
         attachmentId?: SnowflakeType;
     }) {
         this.id = options.id;
@@ -46249,7 +47734,11 @@ export class UnfurledMediaResponseBuilder implements UnfurledMediaResponse {
         this.proxyUrl = options.proxyUrl;
         this.width = options.width;
         this.height = options.height;
+        this.placeholder = options.placeholder;
+        this.placeholderVersion = options.placeholderVersion;
+        this.contentScanMetadata = options.contentScanMetadata;
         this.contentType = options.contentType;
+        this.flags = options.flags;
         this.attachmentId = options.attachmentId;
     }
     get id(): SnowflakeType {
@@ -46258,7 +47747,7 @@ export class UnfurledMediaResponseBuilder implements UnfurledMediaResponse {
     get url(): string {
         return this.#url;
     }
-    get proxyUrl(): string {
+    get proxyUrl(): string | undefined {
         return this.#proxyUrl;
     }
     get width(): (number | null) | undefined {
@@ -46267,8 +47756,20 @@ export class UnfurledMediaResponseBuilder implements UnfurledMediaResponse {
     get height(): (number | null) | undefined {
         return this.#height;
     }
+    get placeholder(): (string | null) | undefined {
+        return this.#placeholder;
+    }
+    get placeholderVersion(): (number | null) | undefined {
+        return this.#placeholderVersion;
+    }
+    get contentScanMetadata(): ContentScanMetadataResponse | undefined {
+        return this.#contentScanMetadata;
+    }
     get contentType(): (string | null) | undefined {
         return this.#contentType;
+    }
+    get flags(): number | undefined {
+        return this.#flags;
     }
     get attachmentId(): SnowflakeType | undefined {
         return this.#attachmentId;
@@ -46279,7 +47780,7 @@ export class UnfurledMediaResponseBuilder implements UnfurledMediaResponse {
     set url(value: string) {
         this.#url = value;
     }
-    set proxyUrl(value: string) {
+    set proxyUrl(value: string | undefined) {
         this.#proxyUrl = value;
     }
     set width(value: (number | null) | undefined) {
@@ -46288,20 +47789,36 @@ export class UnfurledMediaResponseBuilder implements UnfurledMediaResponse {
     set height(value: (number | null) | undefined) {
         this.#height = value;
     }
+    set placeholder(value: (string | null) | undefined) {
+        this.#placeholder = value;
+    }
+    set placeholderVersion(value: (number | null) | undefined) {
+        this.#placeholderVersion = value;
+    }
+    set contentScanMetadata(value: ContentScanMetadataResponse | undefined) {
+        this.#contentScanMetadata = value;
+    }
     set contentType(value: (string | null) | undefined) {
         this.#contentType = value;
+    }
+    set flags(value: number | undefined) {
+        this.#flags = value;
     }
     set attachmentId(value: SnowflakeType | undefined) {
         this.#attachmentId = value;
     }
 }
-export function createUnfurledMediaResponse(id: SnowflakeType, url: string, proxyUrl: string, width?: number | null, height?: number | null, contentType?: string | null, attachmentId?: SnowflakeType): UnfurledMediaResponse { return {
+export function createUnfurledMediaResponse(id: SnowflakeType, url: string, proxyUrl?: string, width?: number | null, height?: number | null, placeholder?: string | null, placeholderVersion?: number | null, contentScanMetadata?: ContentScanMetadataResponse, contentType?: string | null, flags?: number, attachmentId?: SnowflakeType): UnfurledMediaResponse { return {
     id: id,
     url: url,
     proxyUrl: proxyUrl,
     width: width,
     height: height,
+    placeholder: placeholder,
+    placeholderVersion: placeholderVersion,
+    contentScanMetadata: contentScanMetadata,
     contentType: contentType,
+    flags: flags,
     attachmentId: attachmentId
 }; }
 export interface UpdateApplicationUserRoleConnectionRequest {

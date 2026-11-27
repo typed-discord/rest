@@ -143,13 +143,13 @@ export class Bot {
     getMyApplication() {
         return requestAndParse("get_my_application", null, "GET", "/applications/@me", this.#authorization, undefined, undefined) as Promise<RawTypes.PrivateApplicationResponse>;
     }
-    updateMyApplication(body: RawTypes.ApplicationFormPartial) {
+    updateMyApplication(body: RawTypes.ApplicationUpdateFormPartial) {
         return requestAndParse("update_application", null, "PATCH", "/applications/@me", this.#authorization, body, undefined) as Promise<RawTypes.PrivateApplicationResponse>;
     }
     getApplication(applicationId: RawTypes.SnowflakeType) {
         return requestAndParse("get_application", null, "GET", `/applications/${applicationId}`, this.#authorization, undefined, undefined) as Promise<RawTypes.PrivateApplicationResponse>;
     }
-    updateApplication(applicationId: RawTypes.SnowflakeType, body: RawTypes.ApplicationFormPartial) {
+    updateApplication(applicationId: RawTypes.SnowflakeType, body: RawTypes.ApplicationUpdateFormPartial) {
         return requestAndParse("update_application", null, "PATCH", `/applications/${applicationId}`, this.#authorization, body, undefined) as Promise<RawTypes.PrivateApplicationResponse>;
     }
     applicationsGetActivityInstance(applicationId: RawTypes.SnowflakeType, instanceId: string) {
@@ -348,6 +348,22 @@ export class Bot {
     }
     createThreadFromMessage(channelId: RawTypes.SnowflakeType, messageId: RawTypes.SnowflakeType, body: RawTypes.CreateTextThreadWithMessageRequest) {
         return requestAndParse("create_thread", channelId, "POST", `/channels/${channelId}/messages/${messageId}/threads`, this.#authorization, body, undefined) as Promise<RawTypes.ThreadResponse>;
+    }
+    /**
+     * Returns the fully cascaded permissions for a member in this channel, applying their roles and the channel's permission overwrites.
+     */
+    getChannelMemberPermissions(channelId: RawTypes.SnowflakeType, userId: RawTypes.SnowflakeType, parameters?: {
+        implicit?: boolean;
+    }) {
+        return requestAndParse("get_channel_member_permissions", channelId, "GET", `/channels/${channelId}/permissions/member/${userId}`, this.#authorization, undefined, parameters) as Promise<RawTypes.PermissionsResponse>;
+    }
+    /**
+     * Returns the permissions a role grants in this channel, applying the channel's permission overwrites on top of the role's guild-level permissions.
+     */
+    getChannelRolePermissions(channelId: RawTypes.SnowflakeType, roleId: RawTypes.SnowflakeType, parameters?: {
+        implicit?: boolean;
+    }) {
+        return requestAndParse("get_channel_role_permissions", channelId, "GET", `/channels/${channelId}/permissions/role/${roleId}`, this.#authorization, undefined, parameters) as Promise<RawTypes.PermissionsResponse>;
     }
     setChannelPermissionOverwrite(channelId: RawTypes.SnowflakeType, overwriteId: RawTypes.SnowflakeType, body: {
         type?: null | RawTypes.ChannelPermissionOverwrites;
@@ -661,6 +677,18 @@ export class Bot {
     putGuildsOnboarding(guildId: RawTypes.SnowflakeType, body: RawTypes.UpdateGuildOnboardingRequest, reason?: string) {
         return requestAndParse("put_guilds_onboarding", guildId, "PUT", `/guilds/${guildId}/onboarding`, this.#authorization, body, undefined, reason) as Promise<RawTypes.GuildOnboardingResponse>;
     }
+    /**
+     * Returns the fully cascaded guild-level permissions for a member, applying all of their roles including @everyone's
+     */
+    getGuildMemberPermissions(guildId: RawTypes.SnowflakeType, userId: RawTypes.SnowflakeType) {
+        return requestAndParse("get_guild_member_permissions", guildId, "GET", `/guilds/${guildId}/permissions/member/${userId}`, this.#authorization, undefined, undefined) as Promise<RawTypes.PermissionsResponse>;
+    }
+    /**
+     * Returns the permissions a role grants at the guild level, combining the role's own permissions with @everyone's.
+     */
+    getGuildRolePermissions(guildId: RawTypes.SnowflakeType, roleId: RawTypes.SnowflakeType) {
+        return requestAndParse("get_guild_role_permissions", guildId, "GET", `/guilds/${guildId}/permissions/role/${roleId}`, this.#authorization, undefined, undefined) as Promise<RawTypes.PermissionsResponse>;
+    }
     getGuildPreview(guildId: RawTypes.SnowflakeType) {
         return requestAndParse("get_guild_preview", guildId, "GET", `/guilds/${guildId}/preview`, this.#authorization, undefined, undefined) as Promise<RawTypes.GuildPreviewResponse>;
     }
@@ -952,6 +980,7 @@ export class Bot {
         } | null;
         secret: string;
         flags?: null | 1;
+        name?: string | null;
     }) {
         return requestAndParse("create_or_join_lobby", null, "PUT", "/lobbies", this.#authorization, body, undefined) as Promise<RawTypes.LobbyResponse>;
     }
@@ -963,6 +992,7 @@ export class Bot {
         } | null;
         flags?: null | 1;
         override_event_webhooks_url?: `${string}:${string}` | null;
+        name?: string | null;
     }) {
         return requestAndParse("create_lobby", null, "POST", "/lobbies", this.#authorization, body, undefined) as Promise<RawTypes.LobbyResponse>;
     }
@@ -983,6 +1013,7 @@ export class Bot {
         members?: RawTypes.LobbyMemberRequest[] | null;
         flags?: null | 1;
         override_event_webhooks_url?: `${string}:${string}` | null;
+        name?: string | null;
     }) {
         return requestAndParse("edit_lobby", null, "PATCH", `/lobbies/${lobbyId}`, this.#authorization, body, undefined) as Promise<RawTypes.LobbyResponse>;
     }
@@ -1125,6 +1156,7 @@ export class Bot {
         before?: RawTypes.SnowflakeType;
         after?: RawTypes.SnowflakeType;
         limit?: number;
+        shard?: number;
         with_counts?: boolean;
     }) {
         return requestAndParse("list_my_guilds", null, "GET", "/users/@me/guilds", this.#authorization, undefined, parameters) as Promise<RawTypes.MyGuildResponse[]>;
@@ -1238,8 +1270,44 @@ export class Bearer {
     }, reason?: string) {
         return requestAndParse("set_guild_application_command_permissions", guildId, "PUT", `/applications/${applicationId}/guilds/${guildId}/commands/${commandId}/permissions`, this.#authorization, body, undefined, reason) as Promise<RawTypes.CommandPermissionsResponse>;
     }
+    listMessages(channelId: RawTypes.SnowflakeType, parameters?: {
+        around?: RawTypes.SnowflakeType;
+        before?: RawTypes.SnowflakeType;
+        after?: RawTypes.SnowflakeType;
+        limit?: number;
+    }) {
+        return requestAndParse("list_messages", channelId, "GET", `/channels/${channelId}/messages`, this.#authorization, undefined, parameters) as Promise<RawTypes.MessageResponse[]>;
+    }
     listGuildChannels(guildId: RawTypes.SnowflakeType) {
         return requestAndParse("list_guild_channels", guildId, "GET", `/guilds/${guildId}/channels`, this.#authorization, undefined, undefined) as Promise<(RawTypes.GuildChannelResponse | RawTypes.PrivateChannelResponse | RawTypes.PrivateGroupChannelResponse | RawTypes.ThreadResponse)[]>;
+    }
+    guildSearch(guildId: RawTypes.SnowflakeType, parameters?: {
+        sort_by?: RawTypes.SortingMode;
+        sort_order?: RawTypes.SortingOrder;
+        content?: string;
+        slop?: number;
+        author_id?: RawTypes.SnowflakeType[];
+        author_type?: RawTypes.AuthorType[];
+        mentions?: RawTypes.SnowflakeType[];
+        mentions_role_id?: RawTypes.SnowflakeType[];
+        replied_to_user_id?: RawTypes.SnowflakeType[];
+        replied_to_message_id?: RawTypes.SnowflakeType[];
+        mention_everyone?: boolean;
+        min_id?: RawTypes.SnowflakeType;
+        max_id?: RawTypes.SnowflakeType;
+        limit?: number;
+        offset?: number;
+        has?: RawTypes.HasOption[];
+        link_hostname?: string[];
+        embed_provider?: string[];
+        embed_type?: RawTypes.SearchableEmbedType[];
+        attachment_extension?: string[];
+        attachment_filename?: string[];
+        pinned?: boolean;
+        include_nsfw?: boolean;
+        channel_id?: RawTypes.SnowflakeType[];
+    }) {
+        return requestAndParse("guild_search", guildId, "GET", `/guilds/${guildId}/messages/search`, this.#authorization, undefined, parameters) as Promise<RawTypes.GuildSearchResponse | RawTypes.SearchIndexNotReadyResponse>;
     }
     createOrJoinLobby(body: {
         idle_timeout_seconds?: number | null;
@@ -1251,6 +1319,7 @@ export class Bearer {
         } | null;
         secret: string;
         flags?: null | 1;
+        name?: string | null;
     }) {
         return requestAndParse("create_or_join_lobby", null, "PUT", "/lobbies", this.#authorization, body, undefined) as Promise<RawTypes.LobbyResponse>;
     }
@@ -1323,6 +1392,7 @@ export class Bearer {
         before?: RawTypes.SnowflakeType;
         after?: RawTypes.SnowflakeType;
         limit?: number;
+        shard?: number;
         with_counts?: boolean;
     }) {
         return requestAndParse("list_my_guilds", null, "GET", "/users/@me/guilds", this.#authorization, undefined, parameters) as Promise<RawTypes.MyGuildResponse[]>;
