@@ -10,7 +10,7 @@
     }
   },
   "scripts": {
-    "test": "node --test \"tests/**/*.mjs\"",
+    "test": "cd tests && node --env-file=discord.env --test --test-concurrency=1 \"bot.mjs\"",
     "doc": "typedoc --out docs --tsconfig src/tsconfig.json",
     "build:src": "cd src && tsc",
     "build:tests": "cd tests && tsc",

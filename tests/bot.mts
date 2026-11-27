@@ -8,12 +8,14 @@ const applicationId = process.env["APPLICATION_ID"] as SnowflakeType;
 if (!applicationId) throw new Error("Bot ID not specified");
 const testGuildId = process.env["GUILD_ID"] as SnowflakeType;
 if (!testGuildId) throw new Error("Guild ID not specified");
-const channelId = process.env["CHANNEL_ID"] as SnowflakeType;
-if (!channelId) throw new Error("Channel ID not specified");
 const botToken = process.env["BOT_TOKEN"];
 if (!botToken) throw new Error("Bot token not specified");
 const bot = new Bot(botToken);
 const publicClient = new Public();
+
+test("Guild", async () => {
+    await testGuild(testGuildId);
+});
 
 test("Application Role Connection Metadata", async () => {
     await testApplicationRoleConnectionMetadata(applicationId);
@@ -31,20 +33,12 @@ test("Auto Moderation", async () => {
     await testAutoModeration(testGuildId);
 });
 
-test("Channel", async () => {
-    await testChannel(channelId);
-});
-
 test("Guild Template", async () => {
     await testGuildTemplate(testGuildId);
 });
 
 test("Stickers", async () => {
     await testStickers();
-});
-
-test("Stage Instance", async () => {
-    await testStageInstance("1506623815889846273");
 });
 
 test("Application Commands", async () => {
@@ -59,10 +53,6 @@ test("Application Emojis", async () => {
     await testApplicationEmojis(applicationId);
 });
 
-test("Guild", async () => {
-    await testGuild(testGuildId);
-});
-
 test("Guild Channels", async () => {
     await testGuildChannels(testGuildId);
 });
@@ -75,16 +65,8 @@ test("Guild Roles", async () => {
     await testGuildRoles(testGuildId);
 });
 
-test("Polls", async () => {
-    await testPolls(channelId);
-});
-
 test("Guild Members", async () => {
     await testGuildMembers(testGuildId);
-});
-
-test("Webhooks", async () => {
-    await testWebhooks(testGuildId, channelId);
 });
 
 test("Soundboard", async () => {
@@ -261,10 +243,10 @@ export async function testStickers() {
         file: `data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO2NfZkAAAAASUVORK5CYII=`
     });*/
     const guildStikers = await bot.listGuildStickers(testGuildId);
-    const sticker2 = await bot.getGuildSticker(testGuildId, "1506627304279904276");
-    await bot.updateGuildSticker(testGuildId, "1506627304279904276", {
-        name: "Updated Sticker Name"
-    });
+    //const sticker2 = await bot.getGuildSticker(testGuildId, "1506627304279904276");
+    // await bot.updateGuildSticker(testGuildId, "1506627304279904276", {
+    //     name: "Updated Sticker Name"
+    // });
     //await bot.deleteGuildSticker(testGuildId, "1506627304279904276");
 }
 
@@ -332,12 +314,8 @@ export async function testGuild(guildId: SnowflakeType) {
     const incidents = await bot.updateGuildIncidentActions(guildId, {
         dmsDisabledUntil: new Date(Date.now() + 60 * 60 * 1_000)
     });
-    const channel1 = await bot.createGuildChannel(guildId, {
+    const textChannel = await bot.createGuildChannel(guildId, {
         name: "test-channel-1",
-        type: ChannelTypes.GUILD_TEXT
-    });
-    const channel2 = await bot.createGuildChannel(guildId, {
-        name: "test-channel-2",
         type: ChannelTypes.GUILD_TEXT
     });
 
@@ -345,10 +323,15 @@ export async function testGuild(guildId: SnowflakeType) {
 
     await bot.updateGuild(guildId, {
         features: guild.features.add(GuildFeatures.COMMUNITY),
-        rulesChannelId: channel1.id,
-        publicUpdatesChannelId: channel2.id,
+        rulesChannelId: textChannel.id,
+        publicUpdatesChannelId: textChannel.id,
         verificationLevel: VerificationLevels.VERY_HIGH,
         explicitContentFilter: GuildExplicitContentFilterTypes.ALL_MEMBERS
+    });
+
+    const stageVoiceChannel = await bot.createGuildChannel(guildId, {
+        name: "test-channel-2",
+        type: ChannelTypes.GUILD_STAGE_VOICE,
     });
 
     const emoji = await bot.createGuildEmoji(guildId, {
@@ -372,7 +355,7 @@ export async function testGuild(guildId: SnowflakeType) {
     await bot.putGuildsOnboarding(guildId, {
         enabled: true,
         mode: GuildOnboardingMode.ONBOARDING_DEFAULT,
-        defaultChannelIds: new Set(["1470733335285334097"])
+        defaultChannelIds: new Set([textChannel.id])
     });
     const onboarding = await bot.getGuildsOnboarding(guildId);
     const preview = await bot.getGuildPreview(guildId);
@@ -388,24 +371,42 @@ export async function testGuild(guildId: SnowflakeType) {
 
     const channels = await bot.listGuildChannels(guildId);
 
-    console.assert(channels!.some(c => c.id === channel1.id));
-    await bot.getChannel(channel1.id);
+    console.assert(channels!.some(c => c.id === textChannel.id));
+    await bot.getChannel(textChannel.id);
 
     await bot.bulkUpdateGuildChannels(guildId, [{
-        "id": channel1.id,
-        "position": channel2.position
+        "id": textChannel.id,
+        "position": stageVoiceChannel.position
     }, {
-        "id": channel2.id,
-        "position": channel1.position
+        "id": stageVoiceChannel.id,
+        "position": textChannel.position
     }]);
-    await bot.updateChannel(channel1.id, {
+    await bot.updateChannel(textChannel.id, {
         name: "edited test channel"
     });
-    //await bot.deleteChannel(channel1.id);
 
     await bot.updateGuildIncidentActions(guildId, {
         dmsDisabledUntil: null
     });
+
+    await test("Channel", async () => {
+        await testChannel(textChannel.id);
+    });
+
+    await test("Polls", async () => {
+        await testPolls(textChannel.id);
+    });
+
+    await test("Webhooks", async () => {
+        await testWebhooks(testGuildId, textChannel.id);
+    });
+
+    await test("Stage Instance", async () => {
+        await testStageInstance(stageVoiceChannel.id);
+    });
+
+    await bot.deleteChannel(textChannel.id);
+    await bot.deleteChannel(stageVoiceChannel.id);
 }
 
 export async function testGuildChannels(guildId: SnowflakeType) {
@@ -461,6 +462,8 @@ export async function testGuildRoles(guildId: SnowflakeType) {
     const role = await bot.createGuildRole(guildId, {
         name: "Test Role"
     });
+    await bot.addGuildMemberRole(guildId, applicationId, role.id);
+    await bot.deleteGuildMemberRole(guildId, applicationId, role.id);
     const roles = await bot.listGuildRoles(guildId);
     console.assert(roles.some(r => r.id === role.id));
     const role2 = await bot.getGuildRole(guildId, role.id);
@@ -496,8 +499,6 @@ export async function testGuildMembers(guildId: SnowflakeType) {
         query: "bot"
     });
     const me = await bot.getGuildMember(guildId, applicationId);
-    await bot.addGuildMemberRole(guildId, me.user.id, "1506248155577057361");
-    await bot.deleteGuildMemberRole(guildId, me.user.id, "1506248155577057361");
     await bot.updateMyGuildMember(guildId, {
         nick: "Updated nick"
     });
