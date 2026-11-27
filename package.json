@@ -1,6 +1,6 @@
 {
   "name": "@typed-discord/rest",
-  "version": "0.0.6",
+  "version": "0.0.7",
   "description": "Discord REST API client generated from the official Discord OpenAPI specification.",
   "type": "module",
   "exports": {
@@ -30,7 +30,7 @@
   "homepage": "https://typed-discord.github.io/rest/",
   "devDependencies": {
     "@types/node": "^25.9.1",
-    "typedoc": "^0.28.19",
+    "typedoc": "^0.23.25",
     "typescript": "^6.0.3"
   },
   "files": [
